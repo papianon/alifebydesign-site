@@ -1,0 +1,47 @@
+---
+import { getEntry, getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import Rich from "../components/Rich.astro";
+import Ctas from "../components/Ctas.astro";
+import Cta from "../components/Cta.astro";
+import YouTube from "../components/YouTube.astro";
+import FromBook from "../components/FromBook.astro";
+import Social from "../components/Social.astro";
+import { getSiteData, linkAttrs } from "../lib/site";
+import { pageJsonLd } from "../lib/jsonld";
+import { Image } from "astro:assets";
+import { images } from "../lib/images";
+const site = await getSiteData();
+const L = site.links as Record<string, string>;
+const p = (await getEntry("resources", "resources"))!.data;
+const jsonld = await pageJsonLd("resources", Astro.site!);
+---
+<Layout title={p.seo.title} description={p.seo.description} ogImage="hero" jsonld={jsonld}>
+  <section class="hero" style="padding-bottom:10px">
+    <div class="wrap narrow">
+      <span class="eyebrow">{p.hero.eyebrow}</span>
+      <h1><Rich text={p.hero.heading} links={L} /></h1>
+      <p class="lede">{p.hero.lede}</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="filters" id="rf" role="group" aria-label="Filter resources">{p.filters.map((f, i) => <button type="button" class:list={[{ on: i === 0 }]} data-c={f.id}>{f.label}</button>)}</div>
+      <div class="grid3" id="res">
+        {p.items.map((r) => (
+          <div class="card res" data-c={r.category}>
+            {r.image ? <Image src={images[r.image as keyof typeof images]} alt="" width={240} widths={[240, 480]} sizes="240px" loading="lazy" /> : <div class="ico" aria-hidden="true">{r.icon}</div>}
+            <h2 class="h3">{r.title}</h2><p>{r.text}</p>
+            <Cta cta={r.cta} links={L} variant="ghost" small />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+  (function(){var g=document.getElementById("rf");if(!g)return;g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    g.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});var c=b.dataset.c;
+    document.querySelectorAll("#res .res").forEach(function(el){el.style.display=(c==="all"||el.dataset.c===c)?"":"none"})})})();
+  </script>
+</Layout>

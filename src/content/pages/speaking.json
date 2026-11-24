@@ -1,0 +1,102 @@
+{
+  "seo": {
+    "title": "Speaking | Derek McNulty, A Life by Design",
+    "description": "Storytelling, humor and real audience engagement. Keynotes, workshops and panels for conferences, universities, companies and community groups."
+  },
+  "hero": {
+    "eyebrow": "Speaking",
+    "heading": "Talks that make people {think differently}",
+    "quote": "“I create experiences that encourage people to think differently and recognize possibilities they may not have previously considered.”",
+    "text": "Storytelling, humor and real audience engagement, aimed at the assumptions we carry about ourselves and the world. Keynotes, workshops and panels for conferences, universities, companies and community groups.",
+    "ctas": [
+      {
+        "label": "Request Derek for your event",
+        "href": "/contact?reason=speaking"
+      },
+      {
+        "label": "Download the speaker kit",
+        "href": "link:kit"
+      }
+    ],
+    "video": {
+      "video": "FkAVbVDL89M",
+      "label": "Breaking the Spell",
+      "caption": "Highlight · The Power of Being Yourself · Breaking the Spell"
+    },
+    "reelNote": "Preview: Derek's highlight reel replaces this video when it's ready."
+  },
+  "talks": {
+    "eyebrow": "Watch full talks",
+    "heading": "See it before you book it",
+    "intro": "You can read a description of a speaker, or you can watch one work a room. Here are a few recent ones."
+  },
+  "shorts": {
+    "eyebrow": "In 60 seconds or so",
+    "heading": "Shorts",
+    "intro": "I post a short video almost every day. These are the ones people watch most.",
+    "more": {
+      "label": "All shorts on YouTube →",
+      "href": "link:youtubeShorts"
+    }
+  },
+  "keynotes": {
+    "eyebrow": "Signature keynotes",
+    "heading": "What I talk about",
+    "intro": "Every talk can be a keynote, a workshop or a breakout, shaped around your audience."
+  },
+  "style": {
+    "eyebrow": "How I speak",
+    "heading": "Stories first. Then the science. Then a laugh.",
+    "paragraphs": [
+      "Audiences tend to describe my talks as grounded, thought-provoking and relatable. I lean on storytelling, emotional intelligence, practical wisdom, and humor. As I like to put it: humor is an unexpected ending to an expected story.",
+      "My style is built around one thing: getting people to question the assumptions they didn't know they had."
+    ],
+    "idealForLabel": "Ideal for",
+    "idealFor": [
+      "Leadership conferences",
+      "Universities & student events",
+      "Corporate teams",
+      "Entrepreneur groups",
+      "Wellness & mindfulness events",
+      "Personal growth events",
+      "Podcasts & media"
+    ],
+    "image": {
+      "key": "speak",
+      "alt": "Derek speaking at a Toastmasters event",
+      "position": "50% 25%"
+    }
+  },
+  "testimonials": {
+    "eyebrow": "What people are saying",
+    "heading": "Testimonials",
+    "placeholder": "Preview: testimonials from event organizers and attendees go here as they come in. This section stays hidden on the live site until the first one is added."
+  },
+  "kit": {
+    "eyebrow": "For event planners",
+    "heading": "The speaker kit",
+    "text": "Bio, signature keynotes, audiences and contact details in one short PDF. Share it with your committee, read it on your own time, and reach out when you're ready to talk dates.",
+    "cta": {
+      "label": "Download the speaker kit (PDF)",
+      "href": "link:kit"
+    },
+    "booking": {
+      "heading": "Bring Derek to your event",
+      "text": "Conferences, universities, corporate retreats and community events.",
+      "ctas": [
+        {
+          "label": "Send a booking request",
+          "href": "/contact?reason=speaking"
+        },
+        {
+          "label": "Pick a time to talk",
+          "href": "link:schedule"
+        }
+      ]
+    }
+  },
+  "fromBook": {
+    "source": "From the book · Chapter 1, Vision",
+    "text": "What you consistently focus on expands. Your brain quietly filters out almost everything else. Change what you look for, and you change what you see."
+  }
+}

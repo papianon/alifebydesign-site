@@ -1,0 +1,115 @@
+{
+  "seo": {
+    "title": "Resources | Derek McNulty, A Life by Design",
+    "description": "The book, the yoga, the talks, and a few ways to stay in touch. All in one place."
+  },
+  "hero": {
+    "eyebrow": "Resources",
+    "heading": "Tools for living {on purpose}",
+    "lede": "The book, the yoga, the talks, and a few ways to stay in touch. All in one place."
+  },
+  "filters": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "read",
+      "label": "Read"
+    },
+    {
+      "id": "practice",
+      "label": "Practice"
+    },
+    {
+      "id": "watch",
+      "label": "Watch"
+    },
+    {
+      "id": "connect",
+      "label": "Connect"
+    }
+  ],
+  "items": [
+    {
+      "category": "read",
+      "image": "book_cover",
+      "title": "A Life by Design: the book",
+      "text": "Wake Up to Your Purpose. The philosophy, the science and the practice behind everything here.",
+      "cta": {
+        "label": "Get it on Amazon",
+        "href": "link:amazon"
+      }
+    },
+    {
+      "category": "practice",
+      "icon": "🧘",
+      "title": "The 90-Day Yoga Challenge",
+      "text": "Free guided sessions that put the book into your body. Play them right here.",
+      "cta": {
+        "label": "Start Day 1",
+        "href": "/yoga-challenge"
+      }
+    },
+    {
+      "category": "watch",
+      "icon": "🎤",
+      "title": "Talks and workshops",
+      "text": "Full talks from Toastmasters, FAU and panels. See how Derek works a room.",
+      "cta": {
+        "label": "Watch talks",
+        "href": "/speaking"
+      }
+    },
+    {
+      "category": "watch",
+      "icon": "▶️",
+      "title": "Derek on YouTube",
+      "text": "A short video almost every day on awareness, purpose, relationships and reinvention.",
+      "cta": {
+        "label": "Visit the channel",
+        "href": "link:youtube"
+      }
+    },
+    {
+      "category": "read",
+      "icon": "📄",
+      "title": "Speaker kit",
+      "text": "Bio, signature keynotes and audiences for event planners. PDF.",
+      "cta": {
+        "label": "Download",
+        "href": "link:kit"
+      }
+    },
+    {
+      "category": "connect",
+      "icon": "💬",
+      "title": "A coaching conversation",
+      "text": "Personal development, communication, confidence, leadership, direction or a big presentation.",
+      "cta": {
+        "label": "Start a conversation",
+        "href": "/coaching"
+      }
+    },
+    {
+      "category": "connect",
+      "icon": "✉️",
+      "title": "Newsletter",
+      "text": "New talks and reflections. Unsubscribe anytime.",
+      "cta": {
+        "label": "Subscribe",
+        "href": "/contact?reason=newsletter"
+      }
+    },
+    {
+      "category": "practice",
+      "icon": "🌿",
+      "title": "everydayyogijourney.com",
+      "text": "Derek's yoga home: full workouts, the yogi lifestyle, retreats and more.",
+      "cta": {
+        "label": "Visit the site",
+        "href": "link:eyj"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "seo": {
+    "title": "The 90-Day Yoga Challenge | Derek McNulty, A Life by Design",
+    "description": "Free guided yoga sessions, one for each day, each tied to a chapter of the book. Start at Day 1 and press play."
+  },
+  "hero": {
+    "eyebrow": "Everyday Yogi Journey",
+    "heading": "The 90-Day {Yoga Challenge}",
+    "lede": "Free guided yoga sessions, one for each day, each tied to a chapter of the book. Start at Day 1 and press play.",
+    "text": "Every session opens in stillness and breath, moves through short sequences, and ends in savasana with a short meditation and a thought for the day. Beginner to moderate, building gently as you go."
+  },
+  "fromBook": {
+    "source": "From the book · Chapter 23",
+    "text": "The body is the doorway to the mind, and the mind is the doorway to the soul."
+  },
+  "disclaimer": {
+    "lead": "Before you start:",
+    "text": "these sessions are general guidance, not medical advice. Check with your doctor before starting any new exercise program, listen to your body, and stop if anything hurts.",
+    "agree": "I have read and agree to this.",
+    "hint": "Please tick the box above to start a session.",
+    "full": {
+      "label": "Read the full disclaimer",
+      "href": "link:eyjDisclaimer"
+    }
+  },
+  "dayLabel": "Day",
+  "more": "All sessions are also on the [Everyday Yogi Journey YouTube channel](link:eyjYoutube) and at [everydayyogijourney.com](link:eyj)."
+}

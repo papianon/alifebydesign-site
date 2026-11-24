@@ -1,0 +1,155 @@
+{
+  "name": "A Life by Design",
+  "person": "Derek McNulty",
+  "tagline": "Stop living on autopilot. Design your life.",
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Speaking",
+      "href": "/speaking"
+    },
+    {
+      "label": "Coaching",
+      "href": "/coaching"
+    },
+    {
+      "label": "The Book",
+      "href": "/book"
+    },
+    {
+      "label": "Yoga",
+      "href": "/yoga-challenge"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "menuLabel": "Menu",
+  "footer": {
+    "explore": {
+      "heading": "Explore",
+      "links": [
+        {
+          "label": "About Derek",
+          "href": "/about"
+        },
+        {
+          "label": "Speaking",
+          "href": "/speaking"
+        },
+        {
+          "label": "Coaching",
+          "href": "/coaching"
+        },
+        {
+          "label": "The Book",
+          "href": "/book"
+        },
+        {
+          "label": "Yoga Challenge",
+          "href": "/yoga-challenge"
+        }
+      ]
+    },
+    "quick": {
+      "heading": "Quick links",
+      "links": [
+        {
+          "label": "The book on Amazon",
+          "href": "link:amazon"
+        },
+        {
+          "label": "Speaker kit (PDF)",
+          "href": "link:kit"
+        },
+        {
+          "label": "everydayyogijourney.com",
+          "href": "link:eyj"
+        },
+        {
+          "label": "Resources",
+          "href": "/resources"
+        }
+      ]
+    },
+    "newsletter": {
+      "heading": "Newsletter",
+      "text": "New talks, reflections and the odd little nugget.",
+      "cta": {
+        "label": "Subscribe",
+        "href": "/contact?reason=newsletter"
+      }
+    },
+    "copyright": "© Derek McNulty · A Life by Design",
+    "privacy": {
+      "label": "Privacy",
+      "href": "/privacy"
+    }
+  },
+  "links": {
+    "amazon": "https://www.amazon.com/dp/B0FYHVR348",
+    "kit": "/speaker-kit.pdf",
+    "schedule": "https://alifebydesign.online/speaking",
+    "eyj": "https://everydayyogijourney.com",
+    "eyjYoutube": "https://www.youtube.com/@everydayyogijourney",
+    "eyjDisclaimer": "https://everydayyogijourney.com/disclaimer",
+    "youtube": "https://www.youtube.com/@alifeby_design",
+    "youtubeShorts": "https://www.youtube.com/@alifeby_design/shorts"
+  },
+  "socials": [
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@alifeby_design"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/a.life.by.design/"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61582773673965"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/derek-mcnulty-12953b31/"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@a.life.by.design"
+    }
+  ],
+  "personLd": {
+    "jobTitle": "Speaker, Storyteller, Mentor",
+    "description": "Author of A Life by Design. Helping people design lives of purpose, clarity, courage, and impact.",
+    "image": "hero"
+  },
+  "bookLd": {
+    "name": "A Life by Design: Wake Up to Your Purpose",
+    "image": "book_cover",
+    "datePublished": "2025-11"
+  },
+  "notFound": {
+    "seo": {
+      "title": "Page not found | A Life by Design",
+      "description": "This page doesn't exist. Head back to the start."
+    },
+    "heading": "Page not found",
+    "text": "This page doesn't exist. Head back to the start.",
+    "cta": {
+      "label": "Back to home",
+      "href": "/"
+    }
+  }
+}

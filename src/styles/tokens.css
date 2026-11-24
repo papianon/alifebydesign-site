@@ -1,0 +1,11 @@
+/* Design tokens (colours, fonts, sizes). Only these custom properties change for a design edit. */
+:root{
+  --navy:#1a2332; --navy-2:#2d3e50; --navy-3:#24334a; --ink:#141b27;
+  --gold:#f4a261; --warm:#e9c46a; --deep-gold:#daa520; --sky:#8fb8c9; --sage:#9cc5a1;
+  --text:#e8e6e3; --text-2:#d4d2ce; --muted:#b8b5b0; --footer:#8a8780;
+  --line:rgba(233,196,106,.18); --card:rgba(255,255,255,.04); --card-2:rgba(255,255,255,.07);
+  --grad:linear-gradient(135deg,#f4a261 0%,#e9c46a 50%,#daa520 100%);
+  --r:14px; --max:1180px;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}

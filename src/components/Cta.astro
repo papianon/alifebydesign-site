@@ -1,0 +1,7 @@
+---
+import { linkAttrs } from "../lib/site";
+interface Props { cta: { label: string; href: string }; links: Record<string, string>; variant?: "primary" | "ghost"; small?: boolean }
+const { cta, links, variant = "primary", small = false } = Astro.props;
+const attrs = linkAttrs(cta.href, links);
+---
+<a class:list={["btn", variant === "primary" ? "btn-primary" : "btn-ghost", { "btn-sm": small }]} {...attrs}>{cta.label}</a>

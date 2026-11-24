@@ -1,0 +1,8 @@
+---
+// {video: ref->videos, label, caption} -> facade
+import YouTube from "./YouTube.astro";
+interface Props { block: { video: { id: string } | string; label: string; caption?: string }; eager?: boolean }
+const { block, eager } = Astro.props;
+const id = typeof block.video === "string" ? block.video : block.video.id;
+---
+<YouTube id={id} title={block.label} caption={block.caption} eager={eager} />

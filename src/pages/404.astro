@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getSiteData, linkAttrs } from "../lib/site";
+const site = await getSiteData();
+const nf = site.notFound;
+---
+<Layout title={nf.seo.title} description={nf.seo.description} noindex>
+  <section class="hero center"><div class="wrap narrow" style="margin:0 auto">
+    <h1>{nf.heading}</h1>
+    <p class="lede">{nf.text}</p>
+    <div class="btns"><a class="btn btn-primary" {...linkAttrs(nf.cta.href, site.links as Record<string, string>)}>{nf.cta.label}</a></div>
+  </div></section>
+</Layout>

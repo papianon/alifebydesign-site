@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Life by Design · Derek McNulty</title>
+<meta name="description" content="Derek McNulty: speaker, storyteller, mentor and author of A Life by Design. Stop living on autopilot. Design your life.">
+<style>
+:root{
+  --navy:#1a2332; --navy-2:#2d3e50; --navy-3:#24334a; --ink:#141b27;
+  --gold:#f4a261; --warm:#e9c46a; --deep-gold:#daa520; --sky:#8fb8c9; --sage:#9cc5a1;
+  --text:#e8e6e3; --text-2:#d4d2ce; --muted:#b8b5b0; --footer:#8a8780;
+  --line:rgba(233,196,106,.18); --card:rgba(255,255,255,.04); --card-2:rgba(255,255,255,.07);
+  --grad:linear-gradient(135deg,#f4a261 0%,#e9c46a 50%,#daa520 100%);
+  --r:14px; --max:1180px;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--navy)}
+body{margin:0;font-family:var(--serif);font-size:18px;line-height:1.65;color:var(--text);
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--warm)} a:hover{color:var(--gold)}
+h1,h2,h3{font-weight:400;line-height:1.18;margin:0 0 .5em;color:#fff}
+h1{font-size:clamp(2.3rem,5.4vw,3.9rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:1.3rem}
+p{margin:0 0 1em;color:var(--text-2)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+.eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--warm);margin-bottom:.9rem;display:block}
+.gold-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+section{padding:84px 0}
+.tight{padding-top:24px}
+.center{text-align:center} .center .btns{justify-content:center}
+.lede{font-size:1.22rem;color:var(--text)}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(26,35,50,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{font-size:1.1rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:300;white-space:nowrap}
+.nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0;align-items:center}
+.nav a.link{font-family:var(--sans);font-size:.84rem;color:var(--text-2);text-decoration:none;padding:8px 11px;border-radius:999px;transition:.2s;white-space:nowrap}
+.nav a.link:hover,.nav a.link.active{color:var(--navy);background:var(--warm)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-family:var(--sans);cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--sans);font-size:.95rem;font-weight:600;padding:14px 26px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;color:var(--navy)}
+.btn-primary{background:linear-gradient(135deg,#f4a261,#e9c46a);color:var(--navy)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(244,162,97,.3);color:var(--navy)}
+.btn-ghost{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn-ghost:hover{background:var(--gold);color:var(--navy)}
+.btn-sm{padding:10px 18px;font-size:.85rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.tag{display:inline-block;font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+/* hero */
+.hero{padding:70px 0 60px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+.portrait{border-radius:24px;object-fit:cover;width:100%;aspect-ratio:4/5;object-position:50% 30%;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.portrait-wrap{position:relative}
+.portrait-wrap::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--line);border-radius:28px;z-index:-1}
+.sig{font-family:var(--serif);font-style:italic;color:var(--warm);font-size:1.05rem}
+
+/* bands */
+.band{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.05));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split.wide-left{grid-template-columns:1.2fr .8fr}
+.rounded{border-radius:20px;object-fit:cover;width:100%}
+.big-quote{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.35;color:#fff;font-style:italic;margin:0 0 .6em}
+.from-book{display:flex;gap:16px;align-items:flex-start;margin:34px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.from-book img{width:54px;border-radius:4px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.from-book p{margin:0;font-style:italic;color:var(--text)}
+.from-book small{display:block;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);margin-bottom:4px}
+blockquote.pull{margin:14px 0 18px;padding:14px 18px;border-left:3px solid var(--gold);background:rgba(244,162,97,.07);border-radius:0 10px 10px 0;font-style:italic;color:var(--text)}
+
+/* four ways */
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.way{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+.way:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.35);border-color:var(--accent)}
+.way::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent)}
+.way .pic{aspect-ratio:4/3;width:100%;object-fit:cover;border-bottom:1px solid var(--line)}
+.way .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.way .num{font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.way h3{font-size:1.4rem;margin:.35em 0 .4em}
+.way p{font-size:.98rem}
+.way .go{margin-top:auto;font-family:var(--sans);font-weight:600;font-size:.88rem;color:var(--accent)}
+.way.speak{--accent:var(--gold)} .way.coach{--accent:var(--warm)} .way.book{--accent:var(--deep-gold)} .way.yoga{--accent:var(--sage)}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{margin-bottom:.35em}
+.card p{font-size:1rem;margin-bottom:.6em}
+.card .meta{font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;color:var(--warm);text-transform:uppercase}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{position:relative;padding:26px 24px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:var(--grad);color:var(--navy);font-family:var(--sans);font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{font-family:var(--sans);font-size:.88rem;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+
+/* video (click to load) */
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000 center/cover no-repeat;border:1px solid var(--line);cursor:pointer;padding:0}
+.vid.tall{aspect-ratio:9/16}
+.vid::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.65))}
+.vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(244,162,97,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s}
+.vid:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.vid .play::after{content:"";border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent var(--navy);margin-left:5px}
+.vid .cap{position:absolute;left:14px;right:14px;bottom:12px;color:#fff;font-family:var(--sans);font-size:.85rem;text-align:left;line-height:1.35}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmeta h3{margin:.7em 0 .2em;font-size:1.15rem} .vmeta p{font-size:.95rem;margin:0}
+.reel-note{font-family:var(--sans);font-size:.8rem;color:var(--warm);border:1px dashed rgba(233,196,106,.5);border-radius:10px;padding:8px 12px;display:inline-block;margin-top:12px}
+.shorts{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.shorts>div{scroll-snap-align:start}
+.shorts .cap{font-size:.78rem}
+
+/* placeholder */
+.ph{border:1px dashed rgba(233,196,106,.45);border-radius:var(--r);padding:22px;color:var(--muted);font-family:var(--sans);font-size:.88rem;background:rgba(255,255,255,.02)}
+
+/* yoga page */
+.lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.disclaimer{background:rgba(156,197,161,.08);border:1px solid rgba(156,197,161,.35);border-radius:14px;padding:16px 18px;font-family:var(--sans);font-size:.88rem;color:var(--text-2)}
+
+/* forms */
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-family:var(--sans);font-size:.85rem;color:var(--text-2)}
+.field input,.field textarea,.field select{font-family:var(--sans);font-size:1rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text)}
+.field textarea{min-height:120px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{font-family:var(--sans);font-size:.86rem;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.notice{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;border:1px dashed rgba(233,196,106,.6);font-family:var(--sans);font-size:.9rem;color:var(--warm)}
+.notice.show{display:block}
+
+/* about timeline */
+.chapter{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:34px 0;border-top:1px solid var(--line)}
+.chapter:first-of-type{border-top:0}
+.chapter .k{font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);padding-top:8px}
+.lives{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.lives span{font-family:var(--sans);font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--text-2)}
+.stat{font-size:clamp(3rem,8vw,5rem);line-height:1}
+
+/* book */
+.cover{width:100%;max-width:360px;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.chap-list{columns:3;column-gap:28px;font-size:.98rem;padding-left:0;list-style:none;margin:0}
+.chap-list li{break-inside:avoid;padding:7px 0;border-bottom:1px solid rgba(233,196,106,.1);color:var(--text-2)}
+.chap-list b{font-family:var(--sans);font-size:.75rem;color:var(--warm);margin-right:8px}
+
+/* resources */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.filters button{font-family:var(--sans);font-size:.85rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text-2);cursor:pointer}
+.filters button.on{background:var(--warm);color:var(--navy);border-color:var(--warm)}
+.res{display:flex;flex-direction:column}
+.res .ico{font-size:1.8rem;margin-bottom:8px}
+.res img{border-radius:10px;margin-bottom:14px;max-height:180px;width:auto}
+.res .btn{margin-top:auto;align-self:flex-start}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);padding:56px 0 30px;margin-top:40px;background:rgba(0,0,0,.18)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px}
+footer h4{font-family:var(--sans);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--warm);margin:0 0 12px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0} footer li{margin:6px 0}
+footer a{color:var(--text-2);text-decoration:none;font-family:var(--sans);font-size:.92rem} footer a:hover{color:var(--warm)}
+.social{display:flex;gap:10px;margin-top:14px}
+.social a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.social svg{width:17px;height:17px;fill:var(--text-2)}
+.copy{margin-top:36px;font-family:var(--sans);font-size:.8rem;color:var(--footer);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.page{display:none} .page.on{display:block}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s} .reveal.in{opacity:1;transform:none}
+
+@media (max-width:1060px){
+  .nav ul{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--navy);border-bottom:1px solid var(--line);padding:12px}
+  .nav ul.open{display:flex}
+  .menu-btn{display:block}
+  .ways{grid-template-columns:repeat(2,1fr)}
+  .lib-grid,.grid4{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:780px){
+  body{font-size:17px}
+  section{padding:60px 0}
+  .wrap{padding:0 16px}
+  .hero-grid,.split,.split.wide-left,.grid2,.grid3,.steps{grid-template-columns:1fr;gap:30px}
+  .hero-grid .portrait-wrap{order:-1;max-width:420px}
+  .ways{grid-template-columns:1fr}
+  .lib-grid,.grid4{grid-template-columns:repeat(2,1fr)}
+  .chapter{grid-template-columns:1fr;gap:6px}
+  .chap-list{columns:1}
+  form .row{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:460px){ .grid4{grid-template-columns:1fr} #lib .vmeta h3{font-size:.9rem!important} .fgrid{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo gold-text" href="#/">A Life by Design</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="navlist">Menu</button>
+    <ul id="navlist">
+      <li><a class="link" href="#/">Home</a></li>
+      <li><a class="link" href="#/about">About</a></li>
+      <li><a class="link" href="#/speaking">Speaking</a></li>
+      <li><a class="link" href="#/coaching">Coaching</a></li>
+      <li><a class="link" href="#/book">The Book</a></li>
+      <li><a class="link" href="#/yoga">Yoga</a></li>
+      <li><a class="link" href="#/resources">Resources</a></li>
+      <li><a class="link" href="#/contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ═════════════ HOME ═════════════ -->
+<div class="page" data-page="/">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Derek McNulty · Speaker · Storyteller · Mentor</span>
+        <h1>A Life <span class="gold-text">by Design</span></h1>
+        <p class="lede">Most of us don't choose our lives. We react our way through them, on autopilot, and call it normal. I spend my days helping people do the opposite: live by design, not by accident.</p>
+        <div class="roles">
+          <span class="tag">Speaker</span><span class="tag">Coach &amp; Mentor</span><span class="tag">Author</span><span class="tag">Yogi</span>
+        </div>
+        <div class="btns">
+          <a class="btn btn-primary" href="#/speaking">Book Derek to speak</a>
+          <a class="btn btn-ghost" href="#/coaching">Start a conversation</a>
+        </div>
+      </div>
+      <div class="portrait-wrap reveal"><img class="portrait" src="{{IMG:hero}}" alt="Derek McNulty"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split wide-left">
+      <div class="reveal">
+        <span class="eyebrow">Let me ask you something</span>
+        <p class="big-quote">“Are you happy?”</p>
+        <p>Not busy. Not fine. Happy. I had to ask myself that after years of what looked like success: houses, cars, even an airplane. They were real achievements, and they weren't fulfilling. So I asked a better question: <em>what makes me feel deeply alive?</em></p>
+        <p>The answer turned out to be understanding life itself. What actually makes people happy, and why so many of us drift away from it. Everything on this site comes from that question.</p>
+        <p class="sig">Think about that. Then come and have a look around.</p>
+      </div>
+      <div class="reveal">
+        <button class="vid" data-yt="KeQxXTq8wWE" aria-label="Play: Welcome to A Life by Design"><span class="play"></span><span class="cap">Welcome to A Life by Design · 1:29</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal"><img class="rounded" src="{{IMG:puzzle}}" alt="Two hands holding a glowing sphere, the cover artwork of A Life by Design" style="aspect-ratio:1/1"></div>
+      <div class="reveal">
+        <span class="eyebrow">The philosophy behind everything</span>
+        <h2>We are a living <span class="gold-text">trilogy</span>: mind, body and spirit.</h2>
+        <p>When the three are out of step, life happens <em>to</em> you. When they're aligned, you start designing it. That's the whole idea, and it's the foundation of my book, <em>A Life by Design: Wake Up to Your Purpose</em>.</p>
+        <p>The speaking, the coaching and the yoga aren't separate products. They're different doors into the same house. The book is the floor plan.</p>
+        <div class="btns"><a class="btn btn-ghost" href="#/book">Read about the book</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="center narrow" style="margin:0 auto 40px">
+        <span class="eyebrow">Four ways in</span>
+        <h2>Where would you like to begin?</h2>
+        <p>Pick the door that fits where you are today. They all lead to the same place.</p>
+      </div>
+      <div class="ways">
+        <a class="way speak reveal" href="#/speaking">
+          <img class="pic" src="{{IMG:speak}}" alt="Derek speaking to an audience">
+          <div class="body"><span class="num">01 · Speaking</span><h3>On stage</h3><p>Stories, humor and a few uncomfortable questions about the assumptions we carry. Keynotes and workshops.</p><span class="go">See Derek speak →</span></div>
+        </a>
+        <a class="way coach reveal" href="#/coaching">
+          <img class="pic" src="{{IMG:about}}" alt="Derek McNulty portrait">
+          <div class="body"><span class="num">02 · Coaching</span><h3>One conversation</h3><p>Sometimes a different perspective is all it takes to change direction. Let's talk.</p><span class="go">Start a conversation →</span></div>
+        </a>
+        <a class="way book reveal" href="#/book">
+          <img class="pic" src="{{IMG:book_cover}}" alt="A Life by Design book cover" style="object-fit:contain;background:#111823;padding:14px">
+          <div class="body"><span class="num">03 · The Book</span><h3>The foundation</h3><p>The philosophy, the science and the practice behind everything I teach. Not just another self-help book.</p><span class="go">Explore the book →</span></div>
+        </a>
+        <a class="way yoga reveal" href="#/yoga">
+          <div class="pic" style="background:radial-gradient(circle at 30% 30%,rgba(156,197,161,.45),transparent 60%),linear-gradient(160deg,#24334a,#1a2332);display:flex;align-items:center;justify-content:center;font-size:3rem">🧘</div>
+          <div class="body"><span class="num">04 · Everyday Yogi Journey</span><h3>On the mat</h3><p>A free 90-day yoga challenge that puts the book into your body, one day at a time.</p><span class="go">Start Day 1 →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Watch Derek on stage</span>
+        <h2>The power of being yourself</h2>
+        <p>“Breaking the Spell” is a recent talk that audiences really responded to. Watch a few minutes and you'll know whether I'm the right speaker for your room.</p>
+        <div class="btns"><a class="btn btn-ghost" href="#/speaking">More talks and workshops</a></div>
+      </div>
+      <div class="reveal"><button class="vid" data-yt="FkAVbVDL89M" aria-label="Play: Breaking the Spell"><span class="play"></span><span class="cap">The Power of Being Yourself · Breaking the Spell · 7:42</span></button></div>
+    </div>
+  </section>
+
+  <section class="band center">
+    <div class="wrap narrow" style="margin:0 auto">
+      <span class="eyebrow">Stay in the loop</span>
+      <h2>A little nugget in your inbox</h2>
+      <p>New talks, reflections, and the occasional little nugget. No noise. Unsubscribe anytime.</p>
+      <div class="btns"><a class="btn btn-primary" href="#/contact?reason=newsletter">Join the newsletter</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════════ ABOUT ═════════════ -->
+<div class="page" data-page="/about">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">About Derek</span>
+        <h1>I didn't invent this wisdom. <span class="gold-text">I collected it.</span></h1>
+        <p class="lede">From a childhood in Ireland to 16,000 conversations in the front seat of a car, my life has been one long experiment in figuring out what actually makes people happy. Here's how it went.</p>
+      </div>
+      <div class="portrait-wrap reveal"><img class="portrait" src="{{IMG:about}}" alt="Derek McNulty" style="object-position:50% 20%"></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap narrow" style="margin:0 auto">
+      <div class="chapter reveal"><div class="k">Three lenses</div><div>
+        <h3>Ireland</h3>
+        <p>I was born and raised in Ireland, in a place the industrial revolution had mostly passed by. Clean air, fierce pride, and a patience that seemed to belong to another century. I grew up speaking Irish.</p>
+        <p>Our television came from three directions at once: Irish, British and American. Without knowing it, I was learning to look at the same world through three different lenses. That's where my fascination with perception started, and I've never really gotten over it.</p>
+      </div></div>
+      <div class="chapter reveal"><div class="k">My father</div><div>
+        <h3>The life he never got to live</h3>
+        <p>My father left school at twelve to help his family through the hard years after the war. He taught himself everything he knew. He died at forty-two, when I was eighteen.</p>
+        <p>Not long after, I left Ireland and began a journey that lasted forty years and took me through several countries before I settled in Florida. In many ways my life became the one he never had the chance to live. His early death is the reason I wrote the book.</p>
+      </div></div>
+      <div class="chapter reveal"><div class="k">The work</div><div>
+        <h3>Refineries, then America</h3>
+        <p>My first trade took me across Europe as a roving electrical technician, working in chemical plants and oil refineries. Then I came to the United States, a country built on optimism and the idea that imagination can actually meet action. I took that idea personally.</p>
+      </div></div>
+      <div class="chapter reveal"><div class="k">A life of exploration</div><div>
+        <h3>I said yes to almost everything</h3>
+        <p>If something made me curious, I tried it:</p>
+        <div class="lives"><span>electrical contractor</span><span>general contractor</span><span>structural building inspector</span><span>scuba instructor trainer</span><span>instrument-rated pilot</span><span>store owner</span><span>land developer</span><span>investor</span><span>restaurateur</span><span>sailor</span><span>marathon runner</span><span>mountaineer</span><span>musician</span><span>survivalist</span><span>public speaker</span></div>
+        <p class="muted small">Each one was a new lens on what a life could be.</p>
+      </div></div>
+      <div class="chapter reveal"><div class="k">The question</div><div>
+        <h3>Something was missing</h3>
+        <p>By most measures I'd reached the American dream. And something was missing. Not more of anything. Meaning, simplicity, connection.</p>
+        <p>So I sold everything. The houses, the cars, even the airplane. Then I set out to rediscover the human experience from the ground up.</p>
+      </div></div>
+      <div class="chapter reveal"><div class="k">16,000 conversations</div><div>
+        <p class="stat gold-text">16,000</p>
+        <p>For three years I lived minimally and drove for Uber, all across America. I talked with more than 16,000 passengers. The car became a kind of confessional, a safe space where people opened up and shared their truth.</p>
+        <p>In between rides I listened to audiobooks on psychology, philosophy, science, religion and the lives of remarkable people. And a pattern kept showing up, in every city and every kind of person: everyone wanted the same three things. Meaning, peace, and alignment.</p>
+      </div></div>
+      <div class="chapter reveal"><div class="k">The realization</div><div>
+        <h3>A living trilogy</h3>
+        <p>We're not just minds, and we're not just bodies. We're a living trilogy of mind, body and spirit. When the three are aligned, they unlock the design for a truly fulfilled life. When they're not, we live by accident.</p>
+        <p>That realization became <a href="#/book"><em>A Life by Design</em></a>, and its companion, the free <a href="#/yoga">90-Day Yoga Challenge</a>.</p>
+      </div></div>
+      <div class="chapter reveal"><div class="k">Today</div><div>
+        <h3>Author, yogi, speaker</h3>
+        <p>I live in Fort Lauderdale. I speak to universities, clubs and organizations, mentor people one conversation at a time, and post a short video almost every day. I'm a proud Toastmaster, and I still love comedy and improv, snowboarding through the trees, and a good long run.</p>
+        <p>My mission is simple: to help people live not by accident, but by design. I don't think I created this wisdom so much as received it. I'm just passing it on.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="band center">
+    <div class="wrap narrow" style="margin:0 auto">
+      <h2>Want to hear the rest of the story?</h2>
+      <p>Bring me to your event, or let's just talk.</p>
+      <div class="btns"><a class="btn btn-primary" href="#/speaking">Speaking</a><a class="btn btn-ghost" href="#/coaching">Coaching &amp; mentoring</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════════ SPEAKING ═════════════ -->
+<div class="page" data-page="/speaking">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Speaking</span>
+        <h1>Talks that make people <span class="gold-text">think differently</span></h1>
+        <blockquote class="pull">“I create experiences that encourage people to think differently and recognize possibilities they may not have previously considered.”</blockquote>
+        <p>Storytelling, humor and real audience engagement, aimed at the assumptions we carry about ourselves and the world. Keynotes, workshops and panels for conferences, universities, companies and community groups.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#/contact?reason=speaking">Request Derek for your event</a>
+          <a class="btn btn-ghost" href="{{KIT}}" target="_blank" rel="noopener">Download the speaker kit</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <button class="vid" data-yt="FkAVbVDL89M" aria-label="Play: Breaking the Spell"><span class="play"></span><span class="cap">Highlight · The Power of Being Yourself · Breaking the Spell</span></button>
+        <span class="reel-note">Preview: Derek's highlight reel replaces this video when it's ready.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">Watch full talks</span>
+      <h2>See it before you book it</h2>
+      <p class="narrow">You can read a description of a speaker, or you can watch one work a room. Here are a few recent ones.</p>
+      <div class="grid2" style="margin-top:28px">
+        <div class="reveal"><button class="vid" data-yt="XI76Hsmgzg4" aria-label="Play: Master Stage Presence"><span class="play"></span><span class="cap">35 min</span></button>
+          <div class="vmeta"><h3>Master Stage Presence</h3><p class="muted">Workshop for Miami Advanced Toastmasters. How to slow down, breathe and actually connect with a room.</p></div></div>
+        <div class="reveal"><button class="vid" data-yt="DLlEg8yDtTs" aria-label="Play: The Power of Communication"><span class="play"></span><span class="cap">22 min</span></button>
+          <div class="vmeta"><h3>The Power of Communication</h3><p class="muted">From a 45-minute communication workshop for about 60 student leaders at FAU.</p></div></div>
+        <div class="reveal"><button class="vid" data-yt="QS-L_wR67l0" aria-label="Play: Lost in the Right Direction"><span class="play"></span><span class="cap">19 min</span></button>
+          <div class="vmeta"><h3>Lost in the Right Direction</h3><p class="muted">Why happiness never lasts, and what to chase instead.</p></div></div>
+        <div class="reveal"><button class="vid" data-yt="5Y-vVaEnoj8" aria-label="Play: Mind, Body and Spirit panel"><span class="play"></span><span class="cap">38 min</span></button>
+          <div class="vmeta"><h3>Mind, Body &amp; Spirit</h3><p class="muted">Panel discussion on leadership, purpose and personal growth.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">In 60 seconds or so</span>
+      <h2>Shorts</h2>
+      <p class="narrow">I post a short video almost every day. These are the ones people watch most.</p>
+      <div class="shorts" style="margin-top:22px">{{SHORTS}}</div>
+      <p class="small" style="margin-top:12px"><a href="https://www.youtube.com/@alifeby_design/shorts" target="_blank" rel="noopener">All shorts on YouTube →</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">Signature keynotes</span>
+      <h2>What I talk about</h2>
+      <p class="narrow">Every talk can be a keynote, a workshop or a breakout, shaped around your audience.</p>
+      <div class="grid2" style="margin-top:26px">
+        <div class="card reveal"><span class="meta">Keynote 01</span><h3>A Life by Design</h3><p>How to stop living on autopilot and start living intentionally. Why we react our way through life, and the small, deliberate choices that change the direction of it.</p></div>
+        <div class="card reveal"><span class="meta">Keynote 02</span><h3>Responsibility Creates Power</h3><p>Reclaiming agency, confidence and sovereignty. The most attractive quality in any person is ownership.</p></div>
+        <div class="card reveal"><span class="meta">Keynote 03</span><h3>The Courage to Become</h3><p>Growth, vulnerability and identity. Reinvention isn't becoming someone else. It's becoming more of who you already are.</p></div>
+        <div class="card reveal"><span class="meta">Keynote 04</span><h3>Purpose Is a Practice</h3><p>Daily habits that create meaningful lives. Purpose isn't something you find once. It's something you practice, a little, every day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">How I speak</span>
+        <h2>Stories first. Then the science. Then a laugh.</h2>
+        <p>Audiences tend to describe my talks as grounded, thought-provoking and relatable. I lean on storytelling, emotional intelligence, practical wisdom, and humor. As I like to put it: humor is an unexpected ending to an expected story.</p>
+        <p>My style is built around one thing: getting people to question the assumptions they didn't know they had.</p>
+        <span class="eyebrow" style="margin-top:22px">Ideal for</span>
+        <div class="chips"><span class="chip">Leadership conferences</span><span class="chip">Universities &amp; student events</span><span class="chip">Corporate teams</span><span class="chip">Entrepreneur groups</span><span class="chip">Wellness &amp; mindfulness events</span><span class="chip">Personal growth events</span><span class="chip">Podcasts &amp; media</span></div>
+      </div>
+      <div class="reveal"><img class="rounded" src="{{IMG:speak}}" alt="Derek speaking at a Toastmasters event" style="aspect-ratio:4/5;object-position:50% 25%"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">What people are saying</span>
+      <h2>Testimonials</h2>
+      <div class="ph">Preview: testimonials from event organizers and attendees go here as they come in. This section stays hidden on the live site until the first one is added.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">For event planners</span>
+        <h2>The speaker kit</h2>
+        <p>Bio, signature keynotes, audiences and contact details in one short PDF. Share it with your committee, read it on your own time, and reach out when you're ready to talk dates.</p>
+        <div class="btns"><a class="btn btn-ghost" href="{{KIT}}" target="_blank" rel="noopener">Download the speaker kit (PDF)</a></div>
+      </div>
+      <div class="card reveal center">
+        <h3>Bring Derek to your event</h3>
+        <p>Conferences, universities, corporate retreats and community events.</p>
+        <div class="btns"><a class="btn btn-primary" href="#/contact?reason=speaking">Send a booking request</a><a class="btn btn-ghost" href="{{SCHEDULE}}" target="_blank" rel="noopener">Pick a time to talk</a></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="from-book reveal"><img src="{{IMG:book_cover}}" alt=""><p><small>From the book · Chapter 1, Vision</small>What you consistently focus on expands. Your brain quietly filters out almost everything else. Change what you look for, and you change what you see.</p></div></div>
+  </section>
+</div>
+
+<!-- ═════════════ COACHING ═════════════ -->
+<div class="page" data-page="/coaching">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Coaching &amp; mentoring</span>
+        <h1>Let's have a <span class="gold-text">conversation</span></h1>
+        <p class="lede">“Sometimes all it takes is a different perspective to change the direction of your life. Whether you're navigating a transition, looking for greater purpose, or simply ready to explore what's possible, I'd welcome the opportunity to have a conversation.”</p>
+        <p class="sig">Derek</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#coach-form" data-scroll>Tell me what's on your mind</a>
+          <a class="btn btn-ghost" href="{{SCHEDULE}}" target="_blank" rel="noopener">Book a conversation</a>
+        </div>
+      </div>
+      <div class="portrait-wrap reveal"><img class="portrait" src="{{IMG:hero}}" alt="Derek McNulty" style="object-position:50% 25%"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">What we can talk about</span>
+      <h2>One-on-one, about whatever matters most right now</h2>
+      <p class="narrow">No curriculum, no twelve-week program. Just you, me, and an honest conversation about:</p>
+      <div class="chips">
+        <span class="chip">Personal development</span><span class="chip">Communication</span><span class="chip">Confidence</span><span class="chip">Leadership</span><span class="chip">Finding direction</span><span class="chip">Public speaking for a presentation</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple on purpose</h2>
+      <div class="steps" style="margin-top:24px">
+        <div class="step reveal"><h3>Tell me a little</h3><p>A few lines about where you are and what you'd like to change. Use the form below, or pick a time on my calendar.</p></div>
+        <div class="step reveal"><h3>We talk</h3><p>A real conversation. I'll listen more than I talk, ask a few questions, and offer a different perspective.</p></div>
+        <div class="step reveal"><h3>You decide what's next</h3><p>Maybe one conversation is enough. Maybe we keep going. Either way, you leave with a clearer view of the road.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="coach-form">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Start here</span>
+        <h2>What's on your mind?</h2>
+        <p>You don't need to have it figured out. That's sort of the point.</p>
+        <div class="from-book"><img src="{{IMG:book_cover}}" alt=""><p><small>From Derek's video “Reinvention Has No Limit”</small>You're not stuck. You are simply one new decision away from a different life.</p></div>
+      </div>
+      <form class="card reveal" data-form novalidate>
+        <div class="row">
+          <div class="field"><label for="c1">Name *</label><input id="c1" required></div>
+          <div class="field"><label for="c2">Email *</label><input id="c2" type="email" required></div>
+        </div>
+        <div class="field"><label>I'd like to talk about</label>
+          <div class="checks"><label><input type="checkbox">Personal development</label><label><input type="checkbox">Communication</label><label><input type="checkbox">Confidence</label><label><input type="checkbox">Leadership</label><label><input type="checkbox">Finding direction</label><label><input type="checkbox">Public speaking</label></div></div>
+        <div class="field"><label for="c3">A few words about where you are</label><textarea id="c3"></textarea></div>
+        <div class="btns"><button class="btn btn-primary" type="submit">Send</button><a class="btn btn-ghost" href="{{SCHEDULE}}" target="_blank" rel="noopener">Or book a time</a></div>
+        <div class="notice">Preview: this form gets connected before launch, so nothing was sent.</div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════════ BOOK ═════════════ -->
+<div class="page" data-page="/book">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">The foundation</span>
+        <h1>A Life by Design: <span class="gold-text">Wake Up to Your Purpose</span></h1>
+        <p class="lede">Everything I do, on stage, in a coaching conversation or on a yoga mat, comes back to this book. It's the floor plan. The rest are rooms.</p>
+        <p>Most of us live reactively, shaped by outside noise, unconscious habits and buried fear. The book is a way back to intentional living: understanding the biological, neurological and psychological systems that run our lives without our permission, and taking the wheel back through deliberate practice. Each chapter builds on the last.</p>
+        <div class="btns"><a class="btn btn-primary" href="{{AMAZON}}" target="_blank" rel="noopener">Get the book on Amazon</a><a class="btn btn-ghost" href="#/yoga">Start the 90-day yoga companion</a></div>
+      </div>
+      <div class="reveal center"><img class="cover" src="{{IMG:book_cover}}" alt="A Life by Design: Wake Up to Your Purpose, by Derek McNulty" style="margin:0 auto"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">What's inside</span>
+      <h2>Philosophy, neuroscience and timeless wisdom. In plain English.</h2>
+      <div class="grid4" style="margin-top:24px">
+        <div class="card reveal"><span class="meta">Daily guidance</span><h3>A daily practice</h3><p>Grounded in philosophy, neuroscience and timeless wisdom, to help you design each day on purpose.</p></div>
+        <div class="card reveal"><span class="meta">Dharma Discovery</span><h3>Your purpose</h3><p>Tools and reflections to reconnect with your authentic purpose and live in line with it.</p></div>
+        <div class="card reveal"><span class="meta">Mind Mastery</span><h3>Your brain</h3><p>How your brain works, and how to rewire the unconscious patterns that keep you stuck.</p></div>
+        <div class="card reveal"><span class="meta">Embodiment</span><h3>Your body</h3><p>A free 90-day yoga series, so the ideas move from your head into your life.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">What the chapters explore</span>
+      <h2>Twenty-three steps, one direction</h2>
+      <ol class="chap-list" style="margin-top:22px">
+        <li><b>01</b>Vision: what you focus on expands</li><li><b>02</b>The Word: say what you <em>do</em> want</li><li><b>03</b>Good or Bad: “we shall see”</li>
+        <li><b>04</b>Time: only now lets you choose</li><li><b>05</b>The Journey, not the destination</li><li><b>06</b>Attachment and letting go</li>
+        <li><b>07</b>Quitting what no longer serves you</li><li><b>08</b>Intuition: compass and map</li><li><b>09</b>Sleep and the roots of vitality</li>
+        <li><b>10</b>The Vortex: choose what fills it</li><li><b>11</b>Forgiveness is compassion</li><li><b>12</b>How to apologize</li>
+        <li><b>13</b>Perfectly imperfect</li><li><b>14</b>Vulnerability as courage</li><li><b>15</b>Mirroring: “tell me more”</li>
+        <li><b>16</b>Vision boards that feel real</li><li><b>17</b>Alone is not lonely</li><li><b>18</b>“Yes, and…”</li>
+        <li><b>19</b>Mind, body and spirit</li><li><b>20</b>Love the paddling, not just the wave</li><li><b>21</b>Newness and growth</li>
+        <li><b>22</b>What to expect when life changes</li><li><b>23</b>Everyday Yogi Journey</li>
+      </ol>
+      <p class="muted small" style="margin-top:14px">Short themes, not the chapter titles.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap grid3">
+      <blockquote class="pull reveal" style="margin:0">Happiness is your current situation minus expectations.</blockquote>
+      <blockquote class="pull reveal" style="margin:0">Think of multitasking like a sofa bed; it's neither a good sofa nor a good bed.</blockquote>
+      <blockquote class="pull reveal" style="margin:0">Yoga is not merely about touching your toes, but about what you learn on the way down.</blockquote>
+    </div>
+    <div class="wrap center" style="margin-top:34px"><a class="btn btn-primary" href="{{AMAZON}}" target="_blank" rel="noopener">Get the book on Amazon</a></div>
+  </section>
+</div>
+
+<!-- ═════════════ YOGA ═════════════ -->
+<div class="page" data-page="/yoga">
+  <section class="hero" style="padding-bottom:20px">
+    <div class="wrap split wide-left">
+      <div>
+        <span class="eyebrow">Everyday Yogi Journey</span>
+        <h1>The 90-Day <span class="gold-text">Yoga Challenge</span></h1>
+        <p class="lede">Free guided yoga sessions, one for each day, each tied to a chapter of the book. Start at Day 1 and press play.</p>
+        <p>Every session opens in stillness and breath, moves through short sequences, and ends in savasana with a short meditation and a thought for the day. Beginner to moderate, building gently as you go.</p>
+      </div>
+      <div class="from-book reveal" style="margin:0"><img src="{{IMG:book_cover}}" alt=""><p><small>From the book · Chapter 23</small>The body is the doorway to the mind, and the mind is the doorway to the soul.</p></div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="disclaimer" style="margin-bottom:26px"><b>Before you start:</b> these sessions are general guidance, not medical advice. Check with your doctor before starting any new exercise program, listen to your body, and stop if anything hurts.<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer;color:var(--text)"><input type="checkbox" id="agree"> I have read and agree to this.</label><span id="agreeHint" style="display:none;color:var(--warm);margin-top:6px">Please tick the box above to start a session.</span></div>
+      <div class="lib-grid" id="lib"></div>
+      <p class="small muted" style="margin-top:24px">All sessions are also on the <a href="https://www.youtube.com/@everydayyogijourney" target="_blank" rel="noopener">Everyday Yogi Journey YouTube channel</a> and at <a href="https://everydayyogijourney.com" target="_blank" rel="noopener">everydayyogijourney.com</a>.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════════ RESOURCES ═════════════ -->
+<div class="page" data-page="/resources">
+  <section class="hero" style="padding-bottom:10px">
+    <div class="wrap narrow">
+      <span class="eyebrow">Resources</span>
+      <h1>Tools for living <span class="gold-text">on purpose</span></h1>
+      <p class="lede">The book, the yoga, the talks, and a few ways to stay in touch. All in one place.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="filters" id="rf"><button class="on" data-c="all">All</button><button data-c="read">Read</button><button data-c="practice">Practice</button><button data-c="watch">Watch</button><button data-c="connect">Connect</button></div>
+      <div class="grid3" id="res"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════════ CONTACT ═════════════ -->
+<div class="page" data-page="/contact">
+  <section class="hero" style="padding-bottom:20px">
+    <div class="wrap narrow">
+      <span class="eyebrow">Contact</span>
+      <h1>Let's <span class="gold-text">connect</span></h1>
+      <p class="lede">Speaking, a coaching conversation, the newsletter, or just a question. Tell me what you're looking for and I'll get back to you.</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap split" style="align-items:start">
+      <form class="card" data-form novalidate>
+        <div class="row">
+          <div class="field"><label for="f1">First name *</label><input id="f1" required></div>
+          <div class="field"><label for="f2">Last name *</label><input id="f2" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f3">Email *</label><input id="f3" type="email" required></div>
+          <div class="field"><label for="f4">Organization (optional)</label><input id="f4"></div>
+        </div>
+        <div class="field"><label>What's this about? *</label>
+          <div class="checks" id="reasons"><label><input type="checkbox" value="speaking">Speaking</label><label><input type="checkbox" value="coaching">Coaching conversation</label><label><input type="checkbox" value="newsletter">Newsletter</label><label><input type="checkbox" value="other">Something else</label></div></div>
+        <div class="field"><label for="f5">Message</label><textarea id="f5"></textarea></div>
+        <label class="small" style="display:flex;gap:10px;font-family:var(--sans);margin-bottom:16px"><input type="checkbox">I'm happy to receive emails from A Life by Design. I can unsubscribe anytime.</label>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <div class="notice">Preview: this form gets connected before launch, so nothing was sent.</div>
+      </form>
+      <div>
+        <div class="card" style="margin-bottom:18px"><span class="meta">Schedule directly</span><h3>Pick a time</h3><p>Grab a slot on my calendar.</p><a class="btn btn-ghost btn-sm" href="{{SCHEDULE}}" target="_blank" rel="noopener">Open my calendar</a></div>
+        <div class="card" style="margin-bottom:18px"><span class="meta">Event planners</span><h3>Speaker kit</h3><p>Bio, keynotes and audiences in one PDF.</p><a class="btn btn-ghost btn-sm" href="{{KIT}}" target="_blank" rel="noopener">Download PDF</a></div>
+        <div class="card"><span class="meta">Follow along</span><div class="social" data-social></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════════ PRIVACY ═════════════ -->
+<div class="page" data-page="/privacy">
+  <section class="hero"><div class="wrap narrow">
+    <h1>Privacy</h1>
+    <p>A Life by Design collects only what you send through the forms on this site (your name, email, organization if you give one, what you'd like to talk about, and your message) so I can reply and, if you agree, send the occasional update.</p>
+    <p>Your information is never sold. Every newsletter has an unsubscribe link, and you can ask for your details to be changed or deleted at any time through the <a href="#/contact">contact form</a>.</p>
+    <p class="muted small">Preview: final policy text to be reviewed before launch.</p>
+  </div></section>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo gold-text" href="#/">A Life by Design</a><p class="small" style="margin-top:12px">Stop living on autopilot. Design your life.</p><div class="social" data-social></div></div>
+      <div><h4>Explore</h4><ul><li><a href="#/about">About Derek</a></li><li><a href="#/speaking">Speaking</a></li><li><a href="#/coaching">Coaching</a></li><li><a href="#/book">The Book</a></li><li><a href="#/yoga">Yoga Challenge</a></li></ul></div>
+      <div><h4>Quick links</h4><ul><li><a href="{{AMAZON}}" target="_blank" rel="noopener">The book on Amazon</a></li><li><a href="{{KIT}}" target="_blank" rel="noopener">Speaker kit (PDF)</a></li><li><a href="https://everydayyogijourney.com" target="_blank" rel="noopener">everydayyogijourney.com</a></li><li><a href="#/resources">Resources</a></li></ul></div>
+      <div><h4>Newsletter</h4><p class="small">New talks, reflections and the odd little nugget.</p><a class="btn btn-primary btn-sm" href="#/contact?reason=newsletter">Subscribe</a></div>
+    </div>
+    <div class="copy"><span>© Derek McNulty · A Life by Design</span><span><a href="#/privacy">Privacy</a></span></div>
+  </div>
+</footer>
+
+<script>
+const LINKS={amazon:"{{AMAZON}}",kit:"{{KIT}}"};
+const SOCIAL=[
+ {n:"YouTube",u:"https://www.youtube.com/@alifeby_design",d:"M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"},
+ {n:"Instagram",u:"https://www.instagram.com/a.life.by.design/",d:"M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"},
+ {n:"Facebook",u:"https://www.facebook.com/profile.php?id=61582773673965",d:"M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"},
+ {n:"LinkedIn",u:"https://www.linkedin.com/in/derek-mcnulty-12953b31/",d:"M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"},
+ {n:"TikTok",u:"https://www.tiktok.com/@a.life.by.design",d:"M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.5a6.3 6.3 0 1 0 5.4 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9a4.8 4.8 0 0 1-1-.2z"}
+];
+const RESOURCES=[
+ {c:"read",img:"{{IMG:book_cover}}",t:"A Life by Design: the book",d:"Wake Up to Your Purpose. The philosophy, the science and the practice behind everything here.",cta:"Get it on Amazon",u:LINKS.amazon,ext:1},
+ {c:"practice",ico:"🧘",t:"The 90-Day Yoga Challenge",d:"Free guided sessions that put the book into your body. Play them right here.",cta:"Start Day 1",u:"#/yoga"},
+ {c:"watch",ico:"🎤",t:"Talks and workshops",d:"Full talks from Toastmasters, FAU and panels. See how Derek works a room.",cta:"Watch talks",u:"#/speaking"},
+ {c:"watch",ico:"▶️",t:"Derek on YouTube",d:"A short video almost every day on awareness, purpose, relationships and reinvention.",cta:"Visit the channel",u:"https://www.youtube.com/@alifeby_design",ext:1},
+ {c:"read",ico:"📄",t:"Speaker kit",d:"Bio, signature keynotes and audiences for event planners. PDF.",cta:"Download",u:LINKS.kit,ext:1},
+ {c:"connect",ico:"💬",t:"A coaching conversation",d:"Personal development, communication, confidence, leadership, direction or a big presentation.",cta:"Start a conversation",u:"#/coaching"},
+ {c:"connect",ico:"✉️",t:"Newsletter",d:"New talks and reflections. Unsubscribe anytime.",cta:"Subscribe",u:"#/contact?reason=newsletter"},
+ {c:"practice",ico:"🌿",t:"everydayyogijourney.com",d:"Derek's yoga home: full workouts, the yogi lifestyle, retreats and more.",cta:"Visit the site",u:"https://everydayyogijourney.com",ext:1}
+];
+const YOGA={{YOGA}};
+
+/* social icons */
+const svg=s=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.d}"/></svg>`;
+document.querySelectorAll("[data-social]").forEach(el=>{el.innerHTML=SOCIAL.map(s=>`<a href="${s.u}" target="_blank" rel="noopener" aria-label="${s.n}">${svg(s)}</a>`).join("")});
+
+/* resources */
+function drawRes(c){document.getElementById("res").innerHTML=RESOURCES.filter(r=>c==="all"||r.c===c).map(r=>`<div class="card res reveal in">${r.img?`<img src="${r.img}" alt="">`:`<div class="ico">${r.ico}</div>`}<h3>${r.t}</h3><p>${r.d}</p><a class="btn btn-ghost btn-sm" href="${r.u}" ${r.ext?'target="_blank" rel="noopener"':''}>${r.cta}</a></div>`).join("")}
+document.getElementById("rf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#rf button").forEach(x=>x.classList.toggle("on",x===b));drawRes(b.dataset.c)});
+drawRes("all");
+
+/* click-to-load YouTube */
+function thumb(id){return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+function embed(el,id){el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="YouTube video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;el.onclick=null}
+function wireVids(root){(root||document).querySelectorAll(".vid[data-yt]").forEach(el=>{const id=el.dataset.yt;el.style.backgroundImage=`url(${thumb(id)})`;el.onclick=()=>embed(el,id)})}
+wireVids();
+
+/* yoga page: one embedded video per day (click to load) */
+document.getElementById("lib").innerHTML=YOGA.map(s=>`<div><button class="vid" data-yt="${s.id}" aria-label="Play Day ${s.n}: ${s.title}"><span class="play"></span><span class="cap">${s.min} min</span></button><div class="vmeta"><h3 style="font-size:1rem">Day ${s.n} · ${s.title}</h3><p class="muted small">${s.level}</p></div></div>`).join("");
+let agreed=false; try{agreed=localStorage.getItem("eyj_ok")==="1"}catch(e){}
+const ag=document.getElementById("agree"); ag.checked=agreed;
+ag.onchange=()=>{agreed=ag.checked;document.getElementById("agreeHint").style.display="none";try{localStorage.setItem("eyj_ok",agreed?"1":"0")}catch(e){}};
+document.querySelectorAll("#lib .vid[data-yt]").forEach(el=>{const id=el.dataset.yt;el.style.backgroundImage=`url(${thumb(id)})`;el.onclick=()=>{if(!agreed){document.getElementById("agreeHint").style.display="block";ag.scrollIntoView({behavior:"smooth",block:"center"});return}embed(el,id)}});
+
+/* forms (design preview) */
+document.querySelectorAll("[data-form]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();f.querySelector(".notice").classList.add("show")}));
+
+/* router */
+const menu=document.querySelector(".menu-btn"), list=document.getElementById("navlist");
+menu.onclick=()=>{const o=list.classList.toggle("open");menu.setAttribute("aria-expanded",o)};
+function route(){
+  const h=location.hash.replace(/^#/,"")||"/"; const [path,qs]=h.split("?");
+  const p=document.querySelector(`.page[data-page="${path}"]`)?path:"/";
+  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("on",x.dataset.page===p));
+  document.querySelectorAll(".nav a.link").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+p));
+  list.classList.remove("open");
+  if(qs){const r=new URLSearchParams(qs).get("reason");if(r)document.querySelectorAll(`#reasons input[value="${r}"]`).forEach(i=>i.checked=true)}
+  window.scrollTo(0,0); reveal();
+}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-scroll]");if(a){e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"})}});
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12}):null;
+function reveal(){document.querySelectorAll(".page.on .reveal:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"))}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+---
+import Cta from "./Cta.astro";
+interface Props { ctas: { label: string; href: string }[]; links: Record<string, string>; style?: string }
+const { ctas, links, style } = Astro.props;
+---
+<div class="btns" style={style}>{ctas.map((c, i) => <Cta cta={c} links={links} variant={i === 0 ? "primary" : "ghost"} />)}</div>

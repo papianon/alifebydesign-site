@@ -1,0 +1,52 @@
+---
+import { getEntry, getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import Rich from "../components/Rich.astro";
+import Ctas from "../components/Ctas.astro";
+import Cta from "../components/Cta.astro";
+import YouTube from "../components/YouTube.astro";
+import FromBook from "../components/FromBook.astro";
+import Social from "../components/Social.astro";
+import { getSiteData, linkAttrs } from "../lib/site";
+import { pageJsonLd } from "../lib/jsonld";
+import { Image } from "astro:assets";
+import { images } from "../lib/images";
+const site = await getSiteData();
+const L = site.links as Record<string, string>;
+const p = (await getEntry("book", "book"))!.data;
+const jsonld = await pageJsonLd("book", Astro.site!);
+---
+<Layout title={p.seo.title} description={p.seo.description} ogImage="book_cover" jsonld={jsonld}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{p.hero.eyebrow}</span>
+        <h1><Rich text={p.hero.heading} links={L} /></h1>
+        <p class="lede">{p.hero.lede}</p>
+        <p>{p.hero.text}</p>
+        <Ctas ctas={p.hero.ctas} links={L} />
+      </div>
+      <div class="reveal center"><Img image={p.hero.image} class="cover" eager widths={[360, 720]} sizes="360px" style="margin:0 auto" /></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{p.inside.eyebrow}</span>
+      <h2>{p.inside.heading}</h2>
+      <div class="grid4" style="margin-top:24px">{p.inside.items.map((i) => <div class="card reveal"><span class="meta">{i.meta}</span><h3>{i.heading}</h3><p>{i.text}</p></div>)}</div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">{p.chapters.eyebrow}</span>
+      <h2>{p.chapters.heading}</h2>
+      <ol class="chap-list" style="margin-top:22px">{p.chapters.items.map((c, i) => <li><b>{String(i + 1).padStart(2, "0")}</b><Rich text={c} links={L} /></li>)}</ol>
+      <p class="muted small" style="margin-top:14px">{p.chapters.note}</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap grid3">{p.quotes.map((q) => <blockquote class="pull reveal" style="margin:0">{q.text}</blockquote>)}</div>
+    <div class="wrap center" style="margin-top:34px"><Cta cta={p.cta} links={L} /></div>
+  </section>
+</Layout>

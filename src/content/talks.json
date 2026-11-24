@@ -1,0 +1,34 @@
+[
+  {
+    "id": "master-stage-presence",
+    "order": 1,
+    "video": "XI76Hsmgzg4",
+    "title": "Master Stage Presence",
+    "minutes": 35,
+    "text": "Workshop for Miami Advanced Toastmasters. How to slow down, breathe and actually connect with a room."
+  },
+  {
+    "id": "power-of-communication",
+    "order": 2,
+    "video": "DLlEg8yDtTs",
+    "title": "The Power of Communication",
+    "minutes": 22,
+    "text": "From a 45-minute communication workshop for about 60 student leaders at FAU."
+  },
+  {
+    "id": "lost-in-the-right-direction",
+    "order": 3,
+    "video": "QS-L_wR67l0",
+    "title": "Lost in the Right Direction",
+    "minutes": 19,
+    "text": "Why happiness never lasts, and what to chase instead."
+  },
+  {
+    "id": "mind-body-spirit-panel",
+    "order": 4,
+    "video": "5Y-vVaEnoj8",
+    "title": "Mind, Body & Spirit",
+    "minutes": 38,
+    "text": "Panel discussion on leadership, purpose and personal growth."
+  }
+]

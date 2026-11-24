@@ -1,0 +1,30 @@
+[
+  {
+    "id": "keynote-01",
+    "order": 1,
+    "meta": "Keynote 01",
+    "title": "A Life by Design",
+    "text": "How to stop living on autopilot and start living intentionally. Why we react our way through life, and the small, deliberate choices that change the direction of it."
+  },
+  {
+    "id": "keynote-02",
+    "order": 2,
+    "meta": "Keynote 02",
+    "title": "Responsibility Creates Power",
+    "text": "Reclaiming agency, confidence and sovereignty. The most attractive quality in any person is ownership."
+  },
+  {
+    "id": "keynote-03",
+    "order": 3,
+    "meta": "Keynote 03",
+    "title": "The Courage to Become",
+    "text": "Growth, vulnerability and identity. Reinvention isn't becoming someone else. It's becoming more of who you already are."
+  },
+  {
+    "id": "keynote-04",
+    "order": 4,
+    "meta": "Keynote 04",
+    "title": "Purpose Is a Practice",
+    "text": "Daily habits that create meaningful lives. Purpose isn't something you find once. It's something you practice, a little, every day."
+  }
+]

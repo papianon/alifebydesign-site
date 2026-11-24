@@ -1,0 +1,100 @@
+{
+  "seo": {
+    "title": "The Book: A Life by Design | Derek McNulty",
+    "description": "Everything I do, on stage, in a coaching conversation or on a yoga mat, comes back to this book. It's the floor plan. The rest are rooms."
+  },
+  "hero": {
+    "eyebrow": "The foundation",
+    "heading": "A Life by Design: {Wake Up to Your Purpose}",
+    "lede": "Everything I do, on stage, in a coaching conversation or on a yoga mat, comes back to this book. It's the floor plan. The rest are rooms.",
+    "text": "Most of us live reactively, shaped by outside noise, unconscious habits and buried fear. The book is a way back to intentional living: understanding the biological, neurological and psychological systems that run our lives without our permission, and taking the wheel back through deliberate practice. Each chapter builds on the last.",
+    "ctas": [
+      {
+        "label": "Get the book on Amazon",
+        "href": "link:amazon"
+      },
+      {
+        "label": "Start the 90-day yoga companion",
+        "href": "/yoga-challenge"
+      }
+    ],
+    "image": {
+      "key": "book_cover",
+      "alt": "A Life by Design: Wake Up to Your Purpose, by Derek McNulty"
+    }
+  },
+  "inside": {
+    "eyebrow": "What's inside",
+    "heading": "Philosophy, neuroscience and timeless wisdom. In plain English.",
+    "items": [
+      {
+        "meta": "Daily guidance",
+        "heading": "A daily practice",
+        "text": "Grounded in philosophy, neuroscience and timeless wisdom, to help you design each day on purpose."
+      },
+      {
+        "meta": "Dharma Discovery",
+        "heading": "Your purpose",
+        "text": "Tools and reflections to reconnect with your authentic purpose and live in line with it."
+      },
+      {
+        "meta": "Mind Mastery",
+        "heading": "Your brain",
+        "text": "How your brain works, and how to rewire the unconscious patterns that keep you stuck."
+      },
+      {
+        "meta": "Embodiment",
+        "heading": "Your body",
+        "text": "A free 90-day yoga series, so the ideas move from your head into your life."
+      }
+    ]
+  },
+  "chapters": {
+    "eyebrow": "What the chapters explore",
+    "heading": "Twenty-three steps, one direction",
+    "items": [
+      "Vision: what you focus on expands",
+      "The Word: say what you *do* want",
+      "Good or Bad: “we shall see”",
+      "Time: only now lets you choose",
+      "The Journey, not the destination",
+      "Attachment and letting go",
+      "Quitting what no longer serves you",
+      "Intuition: compass and map",
+      "Sleep and the roots of vitality",
+      "The Vortex: choose what fills it",
+      "Forgiveness is compassion",
+      "How to apologize",
+      "Perfectly imperfect",
+      "Vulnerability as courage",
+      "Mirroring: “tell me more”",
+      "Vision boards that feel real",
+      "Alone is not lonely",
+      "“Yes, and…”",
+      "Mind, body and spirit",
+      "Love the paddling, not just the wave",
+      "Newness and growth",
+      "What to expect when life changes",
+      "Everyday Yogi Journey"
+    ],
+    "note": "Short themes, not the chapter titles."
+  },
+  "quotes": [
+    {
+      "text": "Happiness is your current situation minus expectations.",
+      "source": "A Life by Design (book text: \"happiness is your current situation minus expectations\")"
+    },
+    {
+      "text": "Think of multitasking like a sofa bed; it's neither a good sofa nor a good bed.",
+      "source": "A Life by Design, Ch 20, p.220"
+    },
+    {
+      "text": "Yoga is not merely about touching your toes, but about what you learn on the way down.",
+      "source": "A Life by Design, Ch 23, p.243"
+    }
+  ],
+  "cta": {
+    "label": "Get the book on Amazon",
+    "href": "link:amazon"
+  }
+}

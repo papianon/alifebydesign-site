@@ -1,0 +1,124 @@
+---
+// Base layout: head (SEO: title, description, canonical, robots, Open Graph, Twitter, JSON-LD), header/nav, footer,
+// and the two tiny scripts (menu + video facade/reveal). Everything page-specific comes in as props.
+import "../styles/tokens.css";
+import "../styles/global.css";
+import { getImage } from "astro:assets";
+import { images, type ImageKey } from "../lib/images";
+import { getSiteData, linkAttrs } from "../lib/site";
+import Social from "../components/Social.astro";
+import { ldJson } from "../lib/jsonld";
+
+interface Props {
+  title: string;              // full <title>
+  description: string;        // meta description
+  ogImage?: ImageKey;         // photo used for the 1200x630 social card
+  jsonld?: object[];          // structured data blocks for this page
+  noindex?: boolean;          // e.g. the 404 page
+}
+const { title, description, ogImage = "hero", jsonld = [], noindex = false } = Astro.props;
+const site = await getSiteData();
+
+// build.format "file" makes the build-time pathname "/about.html"; the served URL is "/about" (cleanUrls).
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
+const canonical = new URL(path, Astro.site).href.replace(/\/$/, path === "/" ? "/" : "");
+// Indexing is OFF until the real domain goes live (INDEXABLE=true is set only then).
+const indexable = process.env.INDEXABLE === "true" && !noindex;
+const og = await getImage({ src: images[ogImage], width: 1200, height: 630, fit: "cover", format: "jpg" });
+const ogUrl = new URL(og.src, Astro.site).href;
+
+const nav = site.nav;
+const L = site.links as Record<string, string>;
+const isActive = (href: string) => (href === "/" ? path === "/" : path === href);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {!indexable && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#1a2332" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="A Life by Design" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogUrl} />
+  {jsonld.length > 0 && <script type="application/ld+json" set:html={ldJson(jsonld)} />}
+  <script is:inline>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="logo gold-text" href="/">A Life by Design</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="navlist">{site.menuLabel}</button>
+      <nav aria-label="Main">
+        <ul id="navlist">
+          {nav.map((n) => (
+            <li><a class:list={["link", { active: isActive(n.href) }]} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="fgrid">
+        <div><a class="logo gold-text" href="/">{site.name}</a><p class="small" style="margin-top:12px">{site.tagline}</p><Social links={site.socials} /></div>
+        {[site.footer.explore, site.footer.quick].map((col) => (
+          <div><h2 class="fh">{col.heading}</h2><ul>{col.links.map((l) => <li><a {...linkAttrs(l.href, L)}>{l.label}</a></li>)}</ul></div>
+        ))}
+        <div><h2 class="fh">{site.footer.newsletter.heading}</h2><p class="small">{site.footer.newsletter.text}</p><a class="btn btn-primary btn-sm" {...linkAttrs(site.footer.newsletter.cta.href, L)}>{site.footer.newsletter.cta.label}</a></div>
+      </div>
+      <div class="copy"><span>{site.footer.copyright}</span><span><a href={site.footer.privacy.href}>{site.footer.privacy.label}</a></span></div>
+    </div>
+  </footer>
+
+  <script is:inline>
+  (function(){
+    var b=document.querySelector(".menu-btn"),l=document.getElementById("navlist");
+    if(b&&l)b.addEventListener("click",function(){var o=l.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+    // Video facade: swap the link for a youtube-nocookie player on click (gated ones wait for the yoga disclaimer).
+    document.addEventListener("click",function(e){
+      var a=e.target.closest&&e.target.closest("a.vid[data-yt]");if(!a)return;
+      if(a.dataset.gated){var ok=false;try{ok=localStorage.getItem("eyj_ok")==="1"}catch(x){}
+        var cb=document.getElementById("agree");if(cb&&cb.checked)ok=true;
+        if(!ok){e.preventDefault();var h=document.getElementById("agreeHint");if(h)h.style.display="block";if(cb)cb.scrollIntoView({behavior:"smooth",block:"center"});return}}
+      e.preventDefault();var id=a.dataset.yt,f=document.createElement("iframe");
+      f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";f.title=a.getAttribute("aria-label")||"YouTube video";
+      f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";f.allowFullscreen=true;
+      var d=document.createElement("div");d.className=a.className;d.appendChild(f);a.replaceWith(d);
+    });
+    var cb=document.getElementById("agree");
+    if(cb){try{cb.checked=localStorage.getItem("eyj_ok")==="1"}catch(x){}
+      cb.addEventListener("change",function(){try{localStorage.setItem("eyj_ok",cb.checked?"1":"0")}catch(x){}var h=document.getElementById("agreeHint");if(h)h.style.display="none"})}
+    // Fade-in on scroll (content is visible without JS).
+    var els=document.querySelectorAll(".reveal");
+    if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}
+    else els.forEach(function(el){el.classList.add("in")});
+    // Contact form: pre-tick the reason from ?reason=…; forms are preview-only for now.
+    var r=new URLSearchParams(location.search).get("reason");
+    if(r)document.querySelectorAll('#reasons input[value="'+r.replace(/[^a-z]/g,"")+'"]').forEach(function(i){i.checked=true});
+    document.querySelectorAll("form[data-form]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var n=f.querySelector(".notice");if(n)n.classList.add("show")})});
+  })();
+  </script>
+</body>
+</html>

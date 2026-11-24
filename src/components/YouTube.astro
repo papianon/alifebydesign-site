@@ -1,0 +1,12 @@
+---
+// Click-to-load YouTube facade: a real link + lazy thumbnail in the HTML (works without JS, crawlable);
+// the inline script in Layout swaps in a youtube-nocookie iframe on click. Nothing loads from YouTube's player until then.
+interface Props { id: string; title: string; caption?: string; tall?: boolean; eager?: boolean; gated?: boolean }
+const { id, title, caption, tall = false, eager = false, gated = false } = Astro.props;
+if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error(`Bad YouTube id: ${id}`);
+---
+<a class:list={["vid", { tall }]} href={`https://www.youtube.com/watch?v=${id}`} data-yt={id} data-gated={gated ? "1" : undefined} aria-label={`Play: ${title}`}>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading={eager ? "eager" : "lazy"} decoding="async" />
+  <span class="play" aria-hidden="true"></span>
+  {caption && <span class="cap">{caption}</span>}
+</a>

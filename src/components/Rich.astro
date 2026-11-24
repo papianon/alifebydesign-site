@@ -1,0 +1,7 @@
+---
+// Renders a "rich" content string (*em*, {gold}, [label](href)) safely via renderInline (escapes first).
+import { renderInline } from "../lib/inline";
+interface Props { text: string; links: Record<string, string> }
+const { text, links } = Astro.props;
+---
+<Fragment set:html={renderInline(text, links)} />

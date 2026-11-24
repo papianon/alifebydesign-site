@@ -1,0 +1,95 @@
+---
+import { getEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import Rich from "../components/Rich.astro";
+import Ctas from "../components/Ctas.astro";
+import Cta from "../components/Cta.astro";
+import VideoBlock from "../components/VideoBlock.astro";
+import { getSiteData } from "../lib/site";
+import { pageJsonLd } from "../lib/jsonld";
+
+const site = await getSiteData();
+const L = site.links as Record<string, string>;
+const p = (await getEntry("home", "home"))!.data;
+const jsonld = await pageJsonLd("home", Astro.site!);
+---
+<Layout title={p.seo.title} description={p.seo.description} ogImage="hero" jsonld={jsonld}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{p.hero.eyebrow}</span>
+        <h1><Rich text={p.hero.heading} links={L} /></h1>
+        <p class="lede">{p.hero.lede}</p>
+        <div class="roles">{p.hero.roles.map((r) => <span class="tag">{r}</span>)}</div>
+        <Ctas ctas={p.hero.ctas} links={L} />
+      </div>
+      <div class="portrait-wrap reveal"><Img image={p.hero.image} class="portrait" eager sizes="(max-width: 780px) 90vw, 45vw" /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split wide-left">
+      <div class="reveal">
+        <span class="eyebrow">{p.question.eyebrow}</span>
+        <p class="big-quote">{p.question.quote}</p>
+        {p.question.paragraphs.map((t) => <p><Rich text={t} links={L} /></p>)}
+        <p class="sig">{p.question.sign}</p>
+      </div>
+      <div class="reveal"><VideoBlock block={p.question.video} /></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal"><Img image={p.philosophy.image} class="rounded" style="aspect-ratio:1/1" /></div>
+      <div class="reveal">
+        <span class="eyebrow">{p.philosophy.eyebrow}</span>
+        <h2><Rich text={p.philosophy.heading} links={L} /></h2>
+        {p.philosophy.paragraphs.map((t) => <p><Rich text={t} links={L} /></p>)}
+        <div class="btns"><Cta cta={p.philosophy.cta} links={L} variant="ghost" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="center narrow" style="margin:0 auto 40px">
+        <span class="eyebrow">{p.ways.eyebrow}</span>
+        <h2>{p.ways.heading}</h2>
+        <p>{p.ways.intro}</p>
+      </div>
+      <div class="ways">
+        {p.ways.items.map((w, i) => (
+          <a class:list={["way", "reveal", ["speak", "coach", "book", "yoga"][i]]} href={w.href}>
+            {w.image
+              ? <Img image={w.image} class="pic" sizes="(max-width: 780px) 100vw, 25vw" style={w.image.key === "book_cover" ? "object-fit:contain;background:#111823;padding:14px" : ""} />
+              : <div class="pic" style="background:radial-gradient(circle at 30% 30%,rgba(156,197,161,.45),transparent 60%),linear-gradient(160deg,#24334a,#1a2332);display:flex;align-items:center;justify-content:center;font-size:3rem" aria-hidden="true">{w.icon}</div>}
+            <div class="body"><span class="num">{w.num}</span><h3>{w.heading}</h3><p>{w.text}</p><span class="go">{w.go}</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">{p.featured.eyebrow}</span>
+        <h2>{p.featured.heading}</h2>
+        <p>{p.featured.text}</p>
+        <div class="btns"><Cta cta={p.featured.cta} links={L} variant="ghost" /></div>
+      </div>
+      <div class="reveal"><VideoBlock block={p.featured.video} /></div>
+    </div>
+  </section>
+
+  <section class="band center">
+    <div class="wrap narrow" style="margin:0 auto">
+      <span class="eyebrow">{p.newsletter.eyebrow}</span>
+      <h2>{p.newsletter.heading}</h2>
+      <p>{p.newsletter.text}</p>
+      <div class="btns"><Cta cta={p.newsletter.cta} links={L} /></div>
+    </div>
+  </section>
+</Layout>

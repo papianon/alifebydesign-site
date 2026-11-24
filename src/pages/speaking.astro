@@ -1,0 +1,111 @@
+---
+import { getEntry, getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import Rich from "../components/Rich.astro";
+import Ctas from "../components/Ctas.astro";
+import Cta from "../components/Cta.astro";
+import VideoBlock from "../components/VideoBlock.astro";
+import YouTube from "../components/YouTube.astro";
+import FromBook from "../components/FromBook.astro";
+import Social from "../components/Social.astro";
+import { getSiteData, linkAttrs } from "../lib/site";
+import { pageJsonLd } from "../lib/jsonld";
+const site = await getSiteData();
+const L = site.links as Record<string, string>;
+const p = (await getEntry("speaking", "speaking"))!.data;
+const talks = (await getCollection("talks")).sort((a, b) => a.data.order - b.data.order);
+const shorts = (await getCollection("shorts")).sort((a, b) => a.data.order - b.data.order);
+const keynotes = (await getCollection("keynotes")).sort((a, b) => a.data.order - b.data.order);
+const testimonials = (await getCollection("testimonials")).sort((a, b) => a.data.order - b.data.order);
+const vid = (v: any) => (typeof v === "string" ? v : v.id);
+const jsonld = await pageJsonLd("speaking", Astro.site!);
+---
+<Layout title={p.seo.title} description={p.seo.description} ogImage="speak" jsonld={jsonld}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{p.hero.eyebrow}</span>
+        <h1><Rich text={p.hero.heading} links={L} /></h1>
+        <blockquote class="pull">{p.hero.quote}</blockquote>
+        <p>{p.hero.text}</p>
+        <Ctas ctas={p.hero.ctas} links={L} />
+      </div>
+      <div class="reveal">
+        <VideoBlock block={p.hero.video} eager />
+        <span class="reel-note">{p.hero.reelNote}</span>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{p.talks.eyebrow}</span>
+      <h2>{p.talks.heading}</h2>
+      <p class="narrow">{p.talks.intro}</p>
+      <div class="grid2" style="margin-top:28px">
+        {talks.map((t) => (
+          <div class="reveal"><YouTube id={vid(t.data.video)} title={t.data.title} caption={`${t.data.minutes} min`} />
+            <div class="vmeta"><h3>{t.data.title}</h3><p class="muted">{t.data.text}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">{p.shorts.eyebrow}</span>
+      <h2>{p.shorts.heading}</h2>
+      <p class="narrow">{p.shorts.intro}</p>
+      <div class="shorts" style="margin-top:22px">
+        {shorts.map((s) => <div><YouTube id={vid(s.data.video)} title={s.data.caption} caption={s.data.caption} tall /></div>)}
+      </div>
+      <p class="small" style="margin-top:12px"><a {...linkAttrs(p.shorts.more.href, L)}>{p.shorts.more.label}</a></p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{p.keynotes.eyebrow}</span>
+      <h2>{p.keynotes.heading}</h2>
+      <p class="narrow">{p.keynotes.intro}</p>
+      <div class="grid2" style="margin-top:26px">
+        {keynotes.map((k) => <div class="card reveal"><span class="meta">{k.data.meta}</span><h3>{k.data.title}</h3><p>{k.data.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">{p.style.eyebrow}</span>
+        <h2>{p.style.heading}</h2>
+        {p.style.paragraphs.map((t) => <p><Rich text={t} links={L} /></p>)}
+        <span class="eyebrow" style="margin-top:22px">{p.style.idealForLabel}</span>
+        <div class="chips">{p.style.idealFor.map((x) => <span class="chip">{x}</span>)}</div>
+      </div>
+      <div class="reveal"><Img image={p.style.image} class="rounded" style="aspect-ratio:4/5" /></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{p.testimonials.eyebrow}</span>
+      <h2>{p.testimonials.heading}</h2>
+      {testimonials.length
+        ? <div class="grid3">{testimonials.map((t) => <blockquote class="pull">{t.data.quote}<br /><small>{t.data.name}{t.data.role ? `, ${t.data.role}` : ""}</small></blockquote>)}</div>
+        : <div class="ph">{p.testimonials.placeholder}</div>}
+    </div>
+  </section>
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">{p.kit.eyebrow}</span>
+        <h2>{p.kit.heading}</h2>
+        <p>{p.kit.text}</p>
+        <div class="btns"><Cta cta={p.kit.cta} links={L} variant="ghost" /></div>
+      </div>
+      <div class="card reveal center">
+        <h3>{p.kit.booking.heading}</h3>
+        <p>{p.kit.booking.text}</p>
+        <Ctas ctas={p.kit.booking.ctas} links={L} />
+      </div>
+    </div>
+    <div class="wrap"><FromBook item={p.fromBook} /></div>
+  </section>
+</Layout>

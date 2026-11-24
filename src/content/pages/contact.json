@@ -1,0 +1,61 @@
+{
+  "seo": {
+    "title": "Contact | Derek McNulty, A Life by Design",
+    "description": "Speaking, a coaching conversation, the newsletter, or just a question. Tell me what you're looking for and I'll get back to you."
+  },
+  "hero": {
+    "eyebrow": "Contact",
+    "heading": "Let's {connect}",
+    "lede": "Speaking, a coaching conversation, the newsletter, or just a question. Tell me what you're looking for and I'll get back to you."
+  },
+  "form": {
+    "firstNameLabel": "First name *",
+    "lastNameLabel": "Last name *",
+    "emailLabel": "Email *",
+    "orgLabel": "Organization (optional)",
+    "reasonsLabel": "What's this about? *",
+    "reasons": [
+      {
+        "value": "speaking",
+        "label": "Speaking"
+      },
+      {
+        "value": "coaching",
+        "label": "Coaching conversation"
+      },
+      {
+        "value": "newsletter",
+        "label": "Newsletter"
+      },
+      {
+        "value": "other",
+        "label": "Something else"
+      }
+    ],
+    "messageLabel": "Message",
+    "consent": "I'm happy to receive emails from A Life by Design. I can unsubscribe anytime.",
+    "submit": "Send message",
+    "notice": "Preview: this form gets connected before launch, so nothing was sent."
+  },
+  "cards": [
+    {
+      "meta": "Schedule directly",
+      "heading": "Pick a time",
+      "text": "Grab a slot on my calendar.",
+      "cta": {
+        "label": "Open my calendar",
+        "href": "link:schedule"
+      }
+    },
+    {
+      "meta": "Event planners",
+      "heading": "Speaker kit",
+      "text": "Bio, keynotes and audiences in one PDF.",
+      "cta": {
+        "label": "Download PDF",
+        "href": "link:kit"
+      }
+    }
+  ],
+  "followLabel": "Follow along"
+}

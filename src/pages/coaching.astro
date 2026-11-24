@@ -1,0 +1,68 @@
+---
+import { getEntry, getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import Rich from "../components/Rich.astro";
+import Ctas from "../components/Ctas.astro";
+import Cta from "../components/Cta.astro";
+import VideoBlock from "../components/VideoBlock.astro";
+import YouTube from "../components/YouTube.astro";
+import FromBook from "../components/FromBook.astro";
+import Social from "../components/Social.astro";
+import { getSiteData, linkAttrs } from "../lib/site";
+import { pageJsonLd } from "../lib/jsonld";
+const site = await getSiteData();
+const L = site.links as Record<string, string>;
+const p = (await getEntry("coaching", "coaching"))!.data;
+const jsonld = await pageJsonLd("coaching", Astro.site!);
+---
+<Layout title={p.seo.title} description={p.seo.description} ogImage="hero" jsonld={jsonld}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{p.hero.eyebrow}</span>
+        <h1><Rich text={p.hero.heading} links={L} /></h1>
+        <p class="lede">{p.hero.quote}</p>
+        <p class="sig">{p.hero.sign}</p>
+        <Ctas ctas={p.hero.ctas} links={L} />
+      </div>
+      <div class="portrait-wrap reveal"><Img image={p.hero.image} class="portrait" eager sizes="(max-width: 780px) 90vw, 45vw" /></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">{p.topics.eyebrow}</span>
+      <h2>{p.topics.heading}</h2>
+      <p class="narrow">{p.topics.intro}</p>
+      <div class="chips">{p.topics.chips.map((x) => <span class="chip">{x}</span>)}</div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">{p.steps.eyebrow}</span>
+      <h2>{p.steps.heading}</h2>
+      <div class="steps" style="margin-top:24px">{p.steps.items.map((s) => <div class="step reveal"><h3>{s.heading}</h3><p>{s.text}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="band" id="coach-form">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">{p.form.eyebrow}</span>
+        <h2>{p.form.heading}</h2>
+        <p>{p.form.text}</p>
+        <FromBook item={p.form.fromVideo} />
+      </div>
+      <form class="card reveal" data-form novalidate>
+        <div class="row">
+          <div class="field"><label for="c1">{p.form.nameLabel}</label><input id="c1" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="c2">{p.form.emailLabel}</label><input id="c2" name="email" type="email" autocomplete="email" required /></div>
+        </div>
+        <fieldset class="field" style="border:0;padding:0;margin:0 0 14px"><legend class="flabel">{p.form.topicsLabel}</legend>
+          <div class="checks">{p.form.topics.map((t) => <label><input type="checkbox" name="topics" value={t} />{t}</label>)}</div></fieldset>
+        <div class="field"><label for="c3">{p.form.messageLabel}</label><textarea id="c3" name="message"></textarea></div>
+        <div class="btns"><button class="btn btn-primary" type="submit">{p.form.submit}</button><Cta cta={p.form.alt} links={L} variant="ghost" /></div>
+        <div class="notice" role="status">{p.form.notice}</div>
+      </form>
+    </div>
+  </section>
+</Layout>

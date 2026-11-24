@@ -1,0 +1,10 @@
+---
+import { Image } from "astro:assets";
+import { images } from "../lib/images";
+interface Props { item: { source: string; text: string }; style?: string }
+const { item, style } = Astro.props;
+---
+<div class="from-book reveal" style={style}>
+  <Image src={images.book_cover} alt="" width={54} widths={[54, 108]} sizes="54px" loading="lazy" />
+  <p><small>{item.source}</small>{item.text}</p>
+</div>

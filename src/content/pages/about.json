@@ -1,0 +1,112 @@
+{
+  "seo": {
+    "title": "About Derek | Derek McNulty, A Life by Design",
+    "description": "From a childhood in Ireland to 16,000 conversations in the front seat of a car, my life has been one long experiment in figuring out what actually makes people happy."
+  },
+  "hero": {
+    "eyebrow": "About Derek",
+    "heading": "I didn't invent this wisdom. {I collected it.}",
+    "lede": "From a childhood in Ireland to 16,000 conversations in the front seat of a car, my life has been one long experiment in figuring out what actually makes people happy. Here's how it went.",
+    "image": {
+      "key": "about",
+      "alt": "Derek McNulty",
+      "position": "50% 20%"
+    }
+  },
+  "chapters": [
+    {
+      "label": "Three lenses",
+      "heading": "Ireland",
+      "paragraphs": [
+        "I was born and raised in Ireland, in a place the industrial revolution had mostly passed by. Clean air, fierce pride, and a patience that seemed to belong to another century. I grew up speaking Irish.",
+        "Our television came from three directions at once: Irish, British and American. Without knowing it, I was learning to look at the same world through three different lenses. That's where my fascination with perception started, and I've never really gotten over it."
+      ]
+    },
+    {
+      "label": "My father",
+      "heading": "The life he never got to live",
+      "paragraphs": [
+        "My father left school at twelve to help his family through the hard years after the war. He taught himself everything he knew. He died at forty-two, when I was eighteen.",
+        "Not long after, I left Ireland and began a journey that lasted forty years and took me through several countries before I settled in Florida. In many ways my life became the one he never had the chance to live. His early death is the reason I wrote the book."
+      ]
+    },
+    {
+      "label": "The work",
+      "heading": "Refineries, then America",
+      "paragraphs": [
+        "My first trade took me across Europe as a roving electrical technician, working in chemical plants and oil refineries. Then I came to the United States, a country built on optimism and the idea that imagination can actually meet action. I took that idea personally."
+      ]
+    },
+    {
+      "label": "A life of exploration",
+      "heading": "I said yes to almost everything",
+      "paragraphs": [
+        "If something made me curious, I tried it:"
+      ],
+      "lives": [
+        "electrical contractor",
+        "general contractor",
+        "structural building inspector",
+        "scuba instructor trainer",
+        "instrument-rated pilot",
+        "store owner",
+        "land developer",
+        "investor",
+        "restaurateur",
+        "sailor",
+        "marathon runner",
+        "mountaineer",
+        "musician",
+        "survivalist",
+        "public speaker"
+      ],
+      "note": "Each one was a new lens on what a life could be."
+    },
+    {
+      "label": "The question",
+      "heading": "Something was missing",
+      "paragraphs": [
+        "By most measures I'd reached the American dream. And something was missing. Not more of anything. Meaning, simplicity, connection.",
+        "So I sold everything. The houses, the cars, even the airplane. Then I set out to rediscover the human experience from the ground up."
+      ]
+    },
+    {
+      "label": "16,000 conversations",
+      "stat": "16,000",
+      "paragraphs": [
+        "For three years I lived minimally and drove for Uber, all across America. I talked with more than 16,000 passengers. The car became a kind of confessional, a safe space where people opened up and shared their truth.",
+        "In between rides I listened to audiobooks on psychology, philosophy, science, religion and the lives of remarkable people. And a pattern kept showing up, in every city and every kind of person: everyone wanted the same three things. Meaning, peace, and alignment."
+      ]
+    },
+    {
+      "label": "The realization",
+      "heading": "A living trilogy",
+      "paragraphs": [
+        "We're not just minds, and we're not just bodies. We're a living trilogy of mind, body and spirit. When the three are aligned, they unlock the design for a truly fulfilled life. When they're not, we live by accident.",
+        "That realization became [*A Life by Design*](/book), and its companion, the free [90-Day Yoga Challenge](/yoga-challenge)."
+      ]
+    },
+    {
+      "label": "Today",
+      "heading": "Author, yogi, speaker",
+      "paragraphs": [
+        "I live in Fort Lauderdale. I speak to universities, clubs and organizations, mentor people one conversation at a time, and post a short video almost every day. I'm a proud Toastmaster, and I still love comedy and improv, snowboarding through the trees, and a good long run.",
+        "My mission is simple: to help people live not by accident, but by design. I don't think I created this wisdom so much as received it. I'm just passing it on."
+      ]
+    }
+  ],
+  "closing": {
+    "heading": "Want to hear the rest of the story?",
+    "text": "Bring me to your event, or let's just talk.",
+    "ctas": [
+      {
+        "label": "Speaking",
+        "href": "/speaking"
+      },
+      {
+        "label": "Coaching & mentoring",
+        "href": "/coaching"
+      }
+    ]
+  }
+}

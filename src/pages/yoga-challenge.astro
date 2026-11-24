@@ -1,0 +1,47 @@
+---
+import { getEntry, getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import Rich from "../components/Rich.astro";
+import Ctas from "../components/Ctas.astro";
+import Cta from "../components/Cta.astro";
+import YouTube from "../components/YouTube.astro";
+import FromBook from "../components/FromBook.astro";
+import Social from "../components/Social.astro";
+import { getSiteData, linkAttrs } from "../lib/site";
+import { pageJsonLd } from "../lib/jsonld";
+import { Image } from "astro:assets";
+import { images } from "../lib/images";
+const site = await getSiteData();
+const L = site.links as Record<string, string>;
+const p = (await getEntry("yogaChallenge", "yoga-challenge"))!.data;
+const sessions = (await getCollection("yogaSessions")).sort((a, b) => a.data.n - b.data.n);
+const jsonld = await pageJsonLd("yoga-challenge", Astro.site!);
+---
+<Layout title={p.seo.title} description={p.seo.description} ogImage="puzzle" jsonld={jsonld}>
+  <section class="hero" style="padding-bottom:20px">
+    <div class="wrap split wide-left">
+      <div>
+        <span class="eyebrow">{p.hero.eyebrow}</span>
+        <h1><Rich text={p.hero.heading} links={L} /></h1>
+        <p class="lede">{p.hero.lede}</p>
+        <p>{p.hero.text}</p>
+      </div>
+      <FromBook item={p.fromBook} style="margin:0" />
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <div class="disclaimer" style="margin-bottom:26px"><b>{p.disclaimer.lead}</b> {p.disclaimer.text} <a {...linkAttrs(p.disclaimer.full.href, L)}>{p.disclaimer.full.label}</a>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer;color:var(--text)"><input type="checkbox" id="agree" /> {p.disclaimer.agree}</label>
+        <span id="agreeHint" style="display:none;color:var(--warm);margin-top:6px">{p.disclaimer.hint}</span></div>
+      <div class="lib-grid" id="lib">
+        {sessions.map((s) => (
+          <div><YouTube id={s.data.video} title={`${p.dayLabel} ${s.data.n}: ${s.data.title}`} caption={`${s.data.minutes} min`} gated />
+            <div class="vmeta"><h2 class="h3" style="font-size:1rem">{p.dayLabel} {s.data.n} · {s.data.title}</h2><p class="muted small">{s.data.level}</p></div></div>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:24px"><Rich text={p.more} links={L} /></p>
+    </div>
+  </section>
+</Layout>

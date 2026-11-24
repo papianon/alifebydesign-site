@@ -1,0 +1,26 @@
+---
+import { getEntry, getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import Img from "../components/Img.astro";
+import Rich from "../components/Rich.astro";
+import Ctas from "../components/Ctas.astro";
+import Cta from "../components/Cta.astro";
+import YouTube from "../components/YouTube.astro";
+import FromBook from "../components/FromBook.astro";
+import Social from "../components/Social.astro";
+import { getSiteData, linkAttrs } from "../lib/site";
+import { pageJsonLd } from "../lib/jsonld";
+import { Image } from "astro:assets";
+import { images } from "../lib/images";
+const site = await getSiteData();
+const L = site.links as Record<string, string>;
+const p = (await getEntry("privacy", "privacy"))!.data;
+const jsonld = await pageJsonLd("privacy", Astro.site!);
+---
+<Layout title={p.seo.title} description={p.seo.description} jsonld={jsonld}>
+  <section class="hero"><div class="wrap narrow">
+    <h1>{p.heading}</h1>
+    {p.paragraphs.map((t) => <p><Rich text={t} links={L} /></p>)}
+    <p class="muted small">{p.note}</p>
+  </div></section>
+</Layout>

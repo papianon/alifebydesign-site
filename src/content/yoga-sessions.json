@@ -1,0 +1,714 @@
+[
+  {
+    "id": "day-1",
+    "n": 1,
+    "title": "Welcome Back / To Yoga",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "z3ysw68eDNo"
+  },
+  {
+    "id": "day-2",
+    "n": 2,
+    "title": "The Chosen Path",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "m7xjdF8Mne0"
+  },
+  {
+    "id": "day-3",
+    "n": 3,
+    "title": "You Are The Artist Of Life",
+    "level": "Beginner",
+    "minutes": 11,
+    "video": "VMCExUP1QzA"
+  },
+  {
+    "id": "day-4",
+    "n": 4,
+    "title": "Expand Your Life",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "Rtasbz2te4U"
+  },
+  {
+    "id": "day-5",
+    "n": 5,
+    "title": "Learn New Things",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "fMSpEookzts"
+  },
+  {
+    "id": "day-6",
+    "n": 6,
+    "title": "Focus",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "qCzJBexeT5A"
+  },
+  {
+    "id": "day-7",
+    "n": 7,
+    "title": "Speak Into Truth",
+    "level": "Beginner",
+    "minutes": 17,
+    "video": "Nciv1EcG5d8"
+  },
+  {
+    "id": "day-8",
+    "n": 8,
+    "title": "Words Shape Reality",
+    "level": "Beginner",
+    "minutes": 9,
+    "video": "Yr8nkAUk16U"
+  },
+  {
+    "id": "day-9",
+    "n": 9,
+    "title": "New Thoughts, New Pathways",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "EldaFGlFDuw"
+  },
+  {
+    "id": "day-10",
+    "n": 10,
+    "title": "Yin and Yang",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "BZooXZ5u1_M"
+  },
+  {
+    "id": "day-11",
+    "n": 11,
+    "title": "Releasing Judgement",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "lnCPT9LE-SA"
+  },
+  {
+    "id": "day-12",
+    "n": 12,
+    "title": "Embracing Joy and Challenge",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "2pK4HC7szRw"
+  },
+  {
+    "id": "day-13",
+    "n": 13,
+    "title": "Resist Nothing",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "_MZ7Ynxa8pc"
+  },
+  {
+    "id": "day-14",
+    "n": 14,
+    "title": "Live In The Present",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "Aq_5NoQtgjw"
+  },
+  {
+    "id": "day-15",
+    "n": 15,
+    "title": "Allow the Future to Arrive",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "EeOTbF0C5ME"
+  },
+  {
+    "id": "day-16",
+    "n": 16,
+    "title": "You Are Exactly Where You Should Be",
+    "level": "Beginner",
+    "minutes": 11,
+    "video": "3tzhT4KVXFY"
+  },
+  {
+    "id": "day-17",
+    "n": 17,
+    "title": "Enjoy The Journey",
+    "level": "Beginner",
+    "minutes": 9,
+    "video": "QLe6SJbSUnU"
+  },
+  {
+    "id": "day-18",
+    "n": 18,
+    "title": "Patience",
+    "level": "Beginner",
+    "minutes": 12,
+    "video": "k8JOKdu-MfE"
+  },
+  {
+    "id": "day-19",
+    "n": 19,
+    "title": "Awareness",
+    "level": "Beginner",
+    "minutes": 17,
+    "video": "BZ_BIN8e62E"
+  },
+  {
+    "id": "day-20",
+    "n": 20,
+    "title": "Letting Go",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "uIwvw_sg0F8"
+  },
+  {
+    "id": "day-21",
+    "n": 21,
+    "title": "Freedom is Surrender Practice",
+    "level": "Beginner",
+    "minutes": 20,
+    "video": "SoG5jU0VEIY"
+  },
+  {
+    "id": "day-22",
+    "n": 22,
+    "title": "Pause Between Attachments",
+    "level": "Beginner",
+    "minutes": 12,
+    "video": "76pK014ntFM"
+  },
+  {
+    "id": "day-23",
+    "n": 23,
+    "title": "Quit What No Longer Serves You",
+    "level": "Beginner",
+    "minutes": 17,
+    "video": "9v0K1arOT5A"
+  },
+  {
+    "id": "day-24",
+    "n": 24,
+    "title": "Accept A Forced Quitting",
+    "level": "Beginner",
+    "minutes": 16,
+    "video": "V8fgLPdhl2w"
+  },
+  {
+    "id": "day-25",
+    "n": 25,
+    "title": "Thrive or Survive",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "rjDZRJwuTdk"
+  },
+  {
+    "id": "day-26",
+    "n": 26,
+    "title": "Understanding Intuition",
+    "level": "Beginner",
+    "minutes": 12,
+    "video": "HvlSGr9bFZE"
+  },
+  {
+    "id": "day-27",
+    "n": 27,
+    "title": "Truth Through Intuition",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "XZFy41jE5nY"
+  },
+  {
+    "id": "day-28",
+    "n": 28,
+    "title": "Trusting Intuition",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "HGtQpRYYMnk"
+  },
+  {
+    "id": "day-29",
+    "n": 29,
+    "title": "The Power Of Rest",
+    "level": "Beginner",
+    "minutes": 11,
+    "video": "EyCw3HcQt44"
+  },
+  {
+    "id": "day-30",
+    "n": 30,
+    "title": "Between Waking and Dreaming",
+    "level": "Beginner",
+    "minutes": 12,
+    "video": "MqSsk7feMME"
+  },
+  {
+    "id": "day-31",
+    "n": 31,
+    "title": "Learning Through Stillness",
+    "level": "Beginner",
+    "minutes": 19,
+    "video": "2631N2InKYU"
+  },
+  {
+    "id": "day-32",
+    "n": 32,
+    "title": "Vortex Awareness",
+    "level": "Beginner",
+    "minutes": 16,
+    "video": "ryBP6VQn-4U"
+  },
+  {
+    "id": "day-33",
+    "n": 33,
+    "title": "Effecting the Vortex",
+    "level": "Beginner",
+    "minutes": 17,
+    "video": "_gPwEpT3H4w"
+  },
+  {
+    "id": "day-34",
+    "n": 34,
+    "title": "Fill Your Vortex",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "0yVEHIF9NKY"
+  },
+  {
+    "id": "day-35",
+    "n": 35,
+    "title": "Discover Forgiveness",
+    "level": "Beginner",
+    "minutes": 15,
+    "video": "bI9A5-rQtVU"
+  },
+  {
+    "id": "day-36",
+    "n": 36,
+    "title": "Forgiveness Becomes Compassion",
+    "level": "Beginner",
+    "minutes": 10,
+    "video": "iGR37-pi0H8"
+  },
+  {
+    "id": "day-37",
+    "n": 37,
+    "title": "Empathy",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "NXqGT8sjosY"
+  },
+  {
+    "id": "day-38",
+    "n": 38,
+    "title": "Apology is Courage",
+    "level": "Beginner",
+    "minutes": 12,
+    "video": "BmxYR8x4rvM"
+  },
+  {
+    "id": "day-39",
+    "n": 39,
+    "title": "The Tools to Apologizing",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "fdAgTmEavAQ"
+  },
+  {
+    "id": "day-40",
+    "n": 40,
+    "title": "Apology is Healing",
+    "level": "Beginner",
+    "minutes": 10,
+    "video": "XH0-TyeF8hg"
+  },
+  {
+    "id": "day-41",
+    "n": 41,
+    "title": "Perfection is an Illusion",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "XZukRZqrQS0"
+  },
+  {
+    "id": "day-42",
+    "n": 42,
+    "title": "Imperfection is Creativity",
+    "level": "Beginner",
+    "minutes": 15,
+    "video": "JbEszarydcE"
+  },
+  {
+    "id": "day-43",
+    "n": 43,
+    "title": "Progress Not Perfection",
+    "level": "Beginner",
+    "minutes": 16,
+    "video": "n9yFRrv-IAA"
+  },
+  {
+    "id": "day-44",
+    "n": 44,
+    "title": "Vulnerability is Strength",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "GWmg5MBrbeI"
+  },
+  {
+    "id": "day-45",
+    "n": 45,
+    "title": "Deeper Relationships",
+    "level": "Beginner",
+    "minutes": 10,
+    "video": "RPSvX7rPo9s"
+  },
+  {
+    "id": "day-46",
+    "n": 46,
+    "title": "Power Through Vulnerability",
+    "level": "Beginner",
+    "minutes": 12,
+    "video": "vrEsNj0rMaY"
+  },
+  {
+    "id": "day-47",
+    "n": 47,
+    "title": "The Power of Mirroring",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "BA8zvAoCgyI"
+  },
+  {
+    "id": "day-48",
+    "n": 48,
+    "title": "Using the Mirror",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "YNfHumVynnM"
+  },
+  {
+    "id": "day-49",
+    "n": 49,
+    "title": "Authenticity",
+    "level": "Beginner",
+    "minutes": 16,
+    "video": "tAVTL-Pp3Do"
+  },
+  {
+    "id": "day-50",
+    "n": 50,
+    "title": "The Power of Vision Boards",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "AmEjpyMpJw4"
+  },
+  {
+    "id": "day-51",
+    "n": 51,
+    "title": "Emotion As Your Guide",
+    "level": "Beginner",
+    "minutes": 15,
+    "video": "BUMl-4YJ1i8"
+  },
+  {
+    "id": "day-52",
+    "n": 52,
+    "title": "Embodying Your Vision",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "m-zJ59yvTAk"
+  },
+  {
+    "id": "day-53",
+    "n": 53,
+    "title": "Being Alone is not Lonely",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "DDE08rEtdzk"
+  },
+  {
+    "id": "day-54",
+    "n": 54,
+    "title": "Be Self-ish",
+    "level": "Beginner",
+    "minutes": 18,
+    "video": "ugqnSZwEXME"
+  },
+  {
+    "id": "day-55",
+    "n": 55,
+    "title": "A Good Friend Reflects Our Truth",
+    "level": "Beginner",
+    "minutes": 22,
+    "video": "d9YuPyGKJ1o"
+  },
+  {
+    "id": "day-56",
+    "n": 56,
+    "title": "Yes,...and Creates Acceptance",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "wpuuOoORGbs"
+  },
+  {
+    "id": "day-57",
+    "n": 57,
+    "title": "Accept and Grow",
+    "level": "Beginner",
+    "minutes": 14,
+    "video": "HMY2Tp7OGl8"
+  },
+  {
+    "id": "day-58",
+    "n": 58,
+    "title": "Play in What Life Gives",
+    "level": "Beginner",
+    "minutes": 15,
+    "video": "lvV9D5ePlWo"
+  },
+  {
+    "id": "day-59",
+    "n": 59,
+    "title": "The Mind As One Part",
+    "level": "Beginner",
+    "minutes": 13,
+    "video": "gtr_0Mb2rWY"
+  },
+  {
+    "id": "day-60",
+    "n": 60,
+    "title": "The Body as a Temple",
+    "level": "Moderate",
+    "minutes": 12,
+    "video": "T0XLo2dwRaE"
+  },
+  {
+    "id": "day-61",
+    "n": 61,
+    "title": "Honor the Spirit",
+    "level": "Moderate",
+    "minutes": 17,
+    "video": "Mp_sERS3JnM"
+  },
+  {
+    "id": "day-62",
+    "n": 62,
+    "title": "Become Ready",
+    "level": "Moderate",
+    "minutes": 13,
+    "video": "C-GliWjzvs8"
+  },
+  {
+    "id": "day-63",
+    "n": 63,
+    "title": "Flow Into Life",
+    "level": "Moderate",
+    "minutes": 16,
+    "video": "BKD1539Go8I"
+  },
+  {
+    "id": "day-64",
+    "n": 64,
+    "title": "Focused Presence",
+    "level": "Moderate",
+    "minutes": 16,
+    "video": "8cLsYtpHVTQ"
+  },
+  {
+    "id": "day-65",
+    "n": 65,
+    "title": "The Doorway to Newness",
+    "level": "Moderate",
+    "minutes": 14,
+    "video": "XvyzDaulKj4"
+  },
+  {
+    "id": "day-66",
+    "n": 66,
+    "title": "Growth Mindset",
+    "level": "Moderate",
+    "minutes": 12,
+    "video": "EgclJH2tBds"
+  },
+  {
+    "id": "day-67",
+    "n": 67,
+    "title": "Evolution is Best Shared",
+    "level": "Moderate",
+    "minutes": 19,
+    "video": "Zu40zMDwMxc"
+  },
+  {
+    "id": "day-68",
+    "n": 68,
+    "title": "Allow the Common Cold",
+    "level": "Moderate",
+    "minutes": 15,
+    "video": "qdBKOtGUp6s"
+  },
+  {
+    "id": "day-69",
+    "n": 69,
+    "title": "Enjoy Solitude",
+    "level": "Moderate",
+    "minutes": 17,
+    "video": "XnjrZHSYypA"
+  },
+  {
+    "id": "day-70",
+    "n": 70,
+    "title": "Life Can Tease",
+    "level": "Moderate",
+    "minutes": 15,
+    "video": "2x4vBxiW2gY"
+  },
+  {
+    "id": "day-71",
+    "n": 71,
+    "title": "Abundance",
+    "level": "Moderate",
+    "minutes": 20,
+    "video": "MNwuA-s25LE"
+  },
+  {
+    "id": "day-72",
+    "n": 72,
+    "title": "Feel More of Life",
+    "level": "Moderate",
+    "minutes": 25,
+    "video": "u-1eU2G3KkU"
+  },
+  {
+    "id": "day-73",
+    "n": 73,
+    "title": "Welcome all visitors",
+    "level": "Moderate",
+    "minutes": 23,
+    "video": "fJUNmJyxTAA"
+  },
+  {
+    "id": "day-74",
+    "n": 74,
+    "title": "Finding Lifes Value",
+    "level": "Moderate",
+    "minutes": 23,
+    "video": "LbVwUB5aESk"
+  },
+  {
+    "id": "day-75",
+    "n": 75,
+    "title": "Projecting Life",
+    "level": "Moderate",
+    "minutes": 15,
+    "video": "GqPhkXYgXQ0"
+  },
+  {
+    "id": "day-76",
+    "n": 76,
+    "title": "Celebrating Lifes Metrics",
+    "level": "Moderate",
+    "minutes": 18,
+    "video": "qJMztKTsjLM"
+  },
+  {
+    "id": "day-77",
+    "n": 77,
+    "title": "The Grief Process",
+    "level": "Moderate",
+    "minutes": 21,
+    "video": "hXAlvq2r7es"
+  },
+  {
+    "id": "day-78",
+    "n": 78,
+    "title": "Synchronicity",
+    "level": "Moderate",
+    "minutes": 17,
+    "video": "NRmcJ5yQ9Yw"
+  },
+  {
+    "id": "day-79",
+    "n": 79,
+    "title": "Feel Everything",
+    "level": "Moderate",
+    "minutes": 16,
+    "video": "ujYxDKJNejg"
+  },
+  {
+    "id": "day-80",
+    "n": 80,
+    "title": "Letting Emotions Flourish",
+    "level": "Moderate",
+    "minutes": 20,
+    "video": "mIF38_C4ivA"
+  },
+  {
+    "id": "day-81",
+    "n": 81,
+    "title": "Arrival",
+    "level": "Moderate",
+    "minutes": 16,
+    "video": "QKUGqXuObtI"
+  },
+  {
+    "id": "day-82",
+    "n": 82,
+    "title": "Yoga",
+    "level": "Moderate",
+    "minutes": 15,
+    "video": "mTQlo80G0UQ"
+  },
+  {
+    "id": "day-83",
+    "n": 83,
+    "title": "Body Wisdom",
+    "level": "Moderate",
+    "minutes": 16,
+    "video": "NgQxYx0qGWQ"
+  },
+  {
+    "id": "day-84",
+    "n": 84,
+    "title": "Yoga Mat Wisdom",
+    "level": "Moderate",
+    "minutes": 13,
+    "video": "PmidYsfLeX0"
+  },
+  {
+    "id": "day-85",
+    "n": 85,
+    "title": "The Mirror Mat",
+    "level": "Moderate",
+    "minutes": 17,
+    "video": "KHumUFlehyc"
+  },
+  {
+    "id": "day-86",
+    "n": 86,
+    "title": "Yoga Reaches Me Outward",
+    "level": "Moderate",
+    "minutes": 17,
+    "video": "iafq3awxf4Q"
+  },
+  {
+    "id": "day-87",
+    "n": 87,
+    "title": "Practice Becomes Identity",
+    "level": "Moderate",
+    "minutes": 18,
+    "video": "Kgm9w7Iqwzk"
+  },
+  {
+    "id": "day-88",
+    "n": 88,
+    "title": "Everything Into The Everyday",
+    "level": "Moderate",
+    "minutes": 16,
+    "video": "JljX-PwZtEU"
+  },
+  {
+    "id": "day-89",
+    "n": 89,
+    "title": "Weave Mind Body Spirit Into Presence",
+    "level": "Moderate",
+    "minutes": 18,
+    "video": "sdvRjBkD82E"
+  }
+]

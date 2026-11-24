@@ -1,0 +1,85 @@
+{
+  "seo": {
+    "title": "Coaching & Mentoring | Derek McNulty, A Life by Design",
+    "description": "Sometimes all it takes is a different perspective to change the direction of your life."
+  },
+  "hero": {
+    "eyebrow": "Coaching & mentoring",
+    "heading": "Let's have a {conversation}",
+    "quote": "“Sometimes all it takes is a different perspective to change the direction of your life. Whether you're navigating a transition, looking for greater purpose, or simply ready to explore what's possible, I'd welcome the opportunity to have a conversation.”",
+    "sign": "Derek",
+    "ctas": [
+      {
+        "label": "Tell me what's on your mind",
+        "href": "#coach-form"
+      },
+      {
+        "label": "Book a conversation",
+        "href": "link:schedule"
+      }
+    ],
+    "image": {
+      "key": "hero",
+      "alt": "Derek McNulty",
+      "position": "50% 25%"
+    }
+  },
+  "topics": {
+    "eyebrow": "What we can talk about",
+    "heading": "One-on-one, about whatever matters most right now",
+    "intro": "No curriculum, no twelve-week program. Just you, me, and an honest conversation about:",
+    "chips": [
+      "Personal development",
+      "Communication",
+      "Confidence",
+      "Leadership",
+      "Finding direction",
+      "Public speaking for a presentation"
+    ]
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "heading": "Simple on purpose",
+    "items": [
+      {
+        "heading": "Tell me a little",
+        "text": "A few lines about where you are and what you'd like to change. Use the form below, or pick a time on my calendar."
+      },
+      {
+        "heading": "We talk",
+        "text": "A real conversation. I'll listen more than I talk, ask a few questions, and offer a different perspective."
+      },
+      {
+        "heading": "You decide what's next",
+        "text": "Maybe one conversation is enough. Maybe we keep going. Either way, you leave with a clearer view of the road."
+      }
+    ]
+  },
+  "form": {
+    "eyebrow": "Start here",
+    "heading": "What's on your mind?",
+    "text": "You don't need to have it figured out. That's sort of the point.",
+    "fromVideo": {
+      "source": "From Derek's video “Reinvention Has No Limit”",
+      "text": "You're not stuck. You are simply one new decision away from a different life."
+    },
+    "nameLabel": "Name *",
+    "emailLabel": "Email *",
+    "topicsLabel": "I'd like to talk about",
+    "topics": [
+      "Personal development",
+      "Communication",
+      "Confidence",
+      "Leadership",
+      "Finding direction",
+      "Public speaking"
+    ],
+    "messageLabel": "A few words about where you are",
+    "submit": "Send",
+    "alt": {
+      "label": "Or book a time",
+      "href": "link:schedule"
+    },
+    "notice": "Preview: this form gets connected before launch, so nothing was sent."
+  }
+}

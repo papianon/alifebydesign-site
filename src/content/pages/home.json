@@ -1,0 +1,132 @@
+{
+  "seo": {
+    "title": "Derek McNulty | Speaker, Mentor and Author of A Life by Design",
+    "description": "Most of us don't choose our lives. We react our way through them, on autopilot, and call it normal."
+  },
+  "hero": {
+    "eyebrow": "Derek McNulty · Speaker · Storyteller · Mentor",
+    "heading": "A Life {by Design}",
+    "lede": "Most of us don't choose our lives. We react our way through them, on autopilot, and call it normal. I spend my days helping people do the opposite: live by design, not by accident.",
+    "roles": [
+      "Speaker",
+      "Coach & Mentor",
+      "Author",
+      "Yogi"
+    ],
+    "ctas": [
+      {
+        "label": "Book Derek to speak",
+        "href": "/speaking"
+      },
+      {
+        "label": "Start a conversation",
+        "href": "/coaching"
+      }
+    ],
+    "image": {
+      "key": "hero",
+      "alt": "Derek McNulty"
+    }
+  },
+  "question": {
+    "eyebrow": "Let me ask you something",
+    "quote": "“Are you happy?”",
+    "paragraphs": [
+      "Not busy. Not fine. Happy. I had to ask myself that after years of what looked like success: houses, cars, even an airplane. They were real achievements, and they weren't fulfilling. So I asked a better question: *what makes me feel deeply alive?*",
+      "The answer turned out to be understanding life itself. What actually makes people happy, and why so many of us drift away from it. Everything on this site comes from that question."
+    ],
+    "sign": "Think about that. Then come and have a look around.",
+    "video": {
+      "video": "KeQxXTq8wWE",
+      "label": "Welcome to A Life by Design",
+      "caption": "Welcome to A Life by Design · 1:29"
+    }
+  },
+  "philosophy": {
+    "eyebrow": "The philosophy behind everything",
+    "heading": "We are a living {trilogy}: mind, body and spirit.",
+    "paragraphs": [
+      "When the three are out of step, life happens *to* you. When they're aligned, you start designing it. That's the whole idea, and it's the foundation of my book, *A Life by Design: Wake Up to Your Purpose*.",
+      "The speaking, the coaching and the yoga aren't separate products. They're different doors into the same house. The book is the floor plan."
+    ],
+    "cta": {
+      "label": "Read about the book",
+      "href": "/book"
+    },
+    "image": {
+      "key": "puzzle",
+      "alt": "Two hands holding a glowing sphere, the cover artwork of A Life by Design"
+    }
+  },
+  "ways": {
+    "eyebrow": "Four ways in",
+    "heading": "Where would you like to begin?",
+    "intro": "Pick the door that fits where you are today. They all lead to the same place.",
+    "items": [
+      {
+        "num": "01 · Speaking",
+        "heading": "On stage",
+        "text": "Stories, humor and a few uncomfortable questions about the assumptions we carry. Keynotes and workshops.",
+        "go": "See Derek speak →",
+        "href": "/speaking",
+        "image": {
+          "key": "speak",
+          "alt": "Derek speaking to an audience"
+        }
+      },
+      {
+        "num": "02 · Coaching",
+        "heading": "One conversation",
+        "text": "Sometimes a different perspective is all it takes to change direction. Let's talk.",
+        "go": "Start a conversation →",
+        "href": "/coaching",
+        "image": {
+          "key": "about",
+          "alt": "Derek McNulty portrait"
+        }
+      },
+      {
+        "num": "03 · The Book",
+        "heading": "The foundation",
+        "text": "The philosophy, the science and the practice behind everything I teach. Not just another self-help book.",
+        "go": "Explore the book →",
+        "href": "/book",
+        "image": {
+          "key": "book_cover",
+          "alt": "A Life by Design book cover"
+        }
+      },
+      {
+        "num": "04 · Everyday Yogi Journey",
+        "heading": "On the mat",
+        "text": "A free 90-day yoga challenge that puts the book into your body, one day at a time.",
+        "go": "Start Day 1 →",
+        "href": "/yoga-challenge",
+        "icon": "🧘"
+      }
+    ]
+  },
+  "featured": {
+    "eyebrow": "Watch Derek on stage",
+    "heading": "The power of being yourself",
+    "text": "“Breaking the Spell” is a recent talk that audiences really responded to. Watch a few minutes and you'll know whether I'm the right speaker for your room.",
+    "cta": {
+      "label": "More talks and workshops",
+      "href": "/speaking"
+    },
+    "video": {
+      "video": "FkAVbVDL89M",
+      "label": "Breaking the Spell",
+      "caption": "The Power of Being Yourself · Breaking the Spell · 7:42"
+    }
+  },
+  "newsletter": {
+    "eyebrow": "Stay in the loop",
+    "heading": "A little nugget in your inbox",
+    "text": "New talks, reflections, and the occasional little nugget. No noise. Unsubscribe anytime.",
+    "cta": {
+      "label": "Join the newsletter",
+      "href": "/contact?reason=newsletter"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+---
+// Content image: {key, alt, position?} -> optimised <picture> (avif/webp, sized, lazy unless eager).
+import { Picture } from "astro:assets";
+import { images, type ImageKey } from "../lib/images";
+interface Props { image: { key: string; alt: string; position?: string }; class?: string; widths?: number[]; sizes?: string; eager?: boolean; style?: string }
+const { image, class: cls, widths = [400, 800, 1200], sizes = "(max-width: 780px) 100vw, 50vw", eager = false, style = "" } = Astro.props;
+const src = images[image.key as ImageKey];
+if (!src) throw new Error(`Unknown image key: ${image.key}`);
+const pos = image.position ? `object-position:${image.position};` : "";
+---
+<Picture src={src} alt={image.alt} formats={["avif", "webp"]} widths={widths.filter((w) => w <= src.width)} sizes={sizes}
+  class={cls} style={pos + style} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} decoding="async" />
