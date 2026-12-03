@@ -103,9 +103,9 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path === href)
         var cb=document.getElementById("agree");if(cb&&cb.checked)ok=true;
         if(!ok){e.preventDefault();var h=document.getElementById("agreeHint");if(h)h.style.display="block";if(cb)cb.scrollIntoView({behavior:"smooth",block:"center"});return}}
       e.preventDefault();var id=a.dataset.yt,f=document.createElement("iframe");
-      f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";f.title=a.getAttribute("aria-label")||"YouTube video";
+      f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";f.title=a.getAttribute("aria-label")||"YouTube video";
       f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";f.allowFullscreen=true;
-      var d=document.createElement("div");d.className=a.className;d.appendChild(f);a.replaceWith(d);
+      var d=document.createElement("div");d.className=a.className+" playing";d.appendChild(f);a.replaceWith(d);
     });
     var cb=document.getElementById("agree");
     if(cb){try{cb.checked=localStorage.getItem("eyj_ok")==="1"}catch(x){}
