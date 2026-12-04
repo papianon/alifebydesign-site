@@ -63,7 +63,7 @@ const jsonld = await pageJsonLd("home", Astro.site!);
         {p.ways.items.map((w, i) => (
           <a class:list={["way", "reveal", ["speak", "coach", "book", "yoga"][i]]} href={w.href}>
             {w.image
-              ? <Img image={w.image} class="pic" sizes="(max-width: 780px) 100vw, 25vw" style={w.image.key === "book_cover" ? "object-fit:contain;background:#111823;padding:14px" : ""} />
+              ? <Img image={w.image} class="pic" sizes="(max-width: 780px) 100vw, 25vw" style={w.image.key === "book_cover" ? "object-fit:contain;background:#111823;padding:14px" : w.image.key === "yogi_logo" ? "object-fit:contain;background:#415683" : ""} />
               : <div class="pic" style="background:radial-gradient(circle at 30% 30%,rgba(156,197,161,.45),transparent 60%),linear-gradient(160deg,#24334a,#1a2332);display:flex;align-items:center;justify-content:center;font-size:3rem" aria-hidden="true">{w.icon}</div>}
             <div class="body"><span class="num">{w.num}</span><h3>{w.heading}</h3><p>{w.text}</p><span class="go">{w.go}</span></div>
           </a>

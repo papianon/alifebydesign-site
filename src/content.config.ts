@@ -11,7 +11,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // ---------- shared rules
-export const IMAGE_KEYS = ['hero', 'hero_sm', 'about', 'speak', 'puzzle', 'book_cover'] as const;
+export const IMAGE_KEYS = ['hero', 'hero_sm', 'about', 'speak', 'puzzle', 'book_cover', 'yogi_logo'] as const;
 export const LINK_KEYS = ['amazon', 'kit', 'schedule', 'eyj', 'eyjYoutube', 'eyjDisclaimer', 'youtube', 'youtubeShorts'] as const;
 const ALLOWED_HOSTS = [
   'www.amazon.com', 'amazon.com', 'alifebydesign.online', 'everydayyogijourney.com', 'www.youtube.com', 'youtube.com',
