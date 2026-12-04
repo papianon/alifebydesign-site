@@ -103,8 +103,19 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path === href)
         var cb=document.getElementById("agree");if(cb&&cb.checked)ok=true;
         if(!ok){e.preventDefault();var h=document.getElementById("agreeHint");if(h)h.style.display="block";if(cb)cb.scrollIntoView({behavior:"smooth",block:"center"});return}}
       e.preventDefault();var id=a.dataset.yt,f=document.createElement("iframe");
-      f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";f.title=a.getAttribute("aria-label")||"YouTube video";
-      f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";f.allowFullscreen=true;
+      f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1&controls=1&fs=1";f.title=a.getAttribute("aria-label")||"YouTube video";
+      f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";f.allowFullscreen=true;
+      // Shorts and small cards: YouTube's player is cut down (and links out to YouTube) when tiny, so play them large in an on-page overlay.
+      if(a.classList.contains("tall")||a.offsetWidth<300){
+        var m=document.createElement("div");m.className="ytmodal"+(a.classList.contains("tall")?" tall":"");m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label",f.title);
+        var box=document.createElement("div");box.className="ytbox";box.appendChild(f);
+        var x=document.createElement("button");x.type="button";x.className="ytclose";x.setAttribute("aria-label","Close video");x.innerHTML="&times;";
+        m.appendChild(box);m.appendChild(x);document.body.appendChild(m);document.documentElement.style.overflow="hidden";
+        var close=function(){m.remove();document.documentElement.style.overflow="";document.removeEventListener("keydown",esc);a.focus()};
+        var esc=function(k){if(k.key==="Escape")close()};
+        x.onclick=close;m.onclick=function(k){if(k.target===m)close()};document.addEventListener("keydown",esc);x.focus();
+        return;
+      }
       var d=document.createElement("div");d.className=a.className+" playing";d.appendChild(f);a.replaceWith(d);
     });
     var cb=document.getElementById("agree");
