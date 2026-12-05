@@ -40,6 +40,17 @@ const jsonld = await pageJsonLd("home", Astro.site!);
     </div>
   </section>
 
+  <section class="impact">
+    <div class="wrap">
+      <div class="impact-card center reveal">
+        <h2>{p.impact.heading.map((l, n) => <span class:list={["line", { "gold-text": n === 1 }]}>{l}</span>)}</h2>
+        <span class="rule" aria-hidden="true"></span>
+        {p.impact.paragraphs.map((t) => <p><Rich text={t} links={L} /></p>)}
+        <div class="btns"><Cta cta={p.impact.cta} links={L} /></div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap split">
       <div class="reveal"><Img image={p.philosophy.image} class="rounded" style="aspect-ratio:1/1" /></div>

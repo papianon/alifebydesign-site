@@ -200,3 +200,14 @@ img.portrait,img.rounded,img.pic,img.cover{height:auto}
 .ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ytclose{position:absolute;top:10px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.5);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 .ytclose:hover{background:rgba(244,162,97,.9);color:#111823}
+
+/* home: impact statement card (between "Let me ask you something" and the philosophy) */
+section.impact{padding:84px 0 0}
+.impact-card{max-width:860px;margin:0 auto;padding:56px 48px;border:1px solid var(--gold);border-radius:22px;background:linear-gradient(180deg,rgba(244,162,97,.06),rgba(244,162,97,.015));box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.impact-card h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:.6em}
+.impact-card h2 .line{display:block}
+.impact-card .rule{display:block;width:64px;height:2px;margin:0 auto 1.6rem;background:var(--gold);border-radius:2px}
+.impact-card p{max-width:680px;margin-left:auto;margin-right:auto}
+.impact-card .btns{margin-top:1.6rem}
+@media (max-width:640px){.impact-card{padding:40px 22px}}
+@media (max-width:780px){section.impact{padding-top:60px}}

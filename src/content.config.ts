@@ -77,6 +77,7 @@ const home = page('home', z.object({
   seo,
   hero: z.object({ eyebrow: text(80), heading: rich(80), lede: rich(300), roles: z.array(text(30)).max(6), ctas: z.array(cta).max(3), image }).strict(),
   question: z.object({ eyebrow: text(60), quote: text(60), paragraphs: paragraphs(4), sign: text(120), video: videoRef }).strict(),
+  impact: z.object({ heading: z.array(text(80)).min(1).max(2), paragraphs: paragraphs(3, 400), cta }).strict(),
   philosophy: z.object({ eyebrow: text(60), heading: rich(100), paragraphs: paragraphs(4), cta, image }).strict(),
   ways: z.object({
     eyebrow: text(60), heading: text(80), intro: text(200),

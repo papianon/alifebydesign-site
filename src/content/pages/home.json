@@ -42,6 +42,20 @@
       "caption": "Welcome to A Life by Design · 1:49"
     }
   },
+  "impact": {
+    "heading": [
+      "Helping individuals live intentionally.",
+      "Helping organizations lead differently."
+    ],
+    "paragraphs": [
+      "Through storytelling, humor, science and practical wisdom, Derek McNulty challenges the assumptions that limit human potential, transforming how people communicate, collaborate, lead and experience their lives.",
+      "Available for corporate events, leadership conferences, university programs, keynote presentations and interactive workshops."
+    ],
+    "cta": {
+      "label": "Explore speaking & workshops",
+      "href": "/speaking"
+    }
+  },
   "philosophy": {
     "eyebrow": "The philosophy behind everything",
     "heading": "We are a living {trilogy}: mind, body and spirit.",
