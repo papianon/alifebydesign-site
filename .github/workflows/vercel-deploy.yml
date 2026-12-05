@@ -1,7 +1,9 @@
 # Deploys every push to Derek's Vercel project (team ALBD).
 # main -> Production; any other branch (e.g. web/<job> from the website workflow) -> Preview.
 # The job's `environment` makes GitHub record a deployment + deployment_status (success/failure, with the URL),
-# which the GitHub webhook sends to the board's WEB DEPLOY WATCH. Secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
+# which the GitHub webhook sends to the board's WEB DEPLOY WATCH.
+# Secrets VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID live in the Production and Preview ENVIRONMENTS;
+# Production only accepts branch main. Actions and the Vercel CLI are pinned (update deliberately).
 name: Vercel deploy
 on:
   push:
@@ -11,6 +13,8 @@ concurrency:
   # Previews: a newer push replaces an older build. main: queue, never cancel, so every merge's production
   # deploy finishes and WEB DEPLOY WATCH sees its merge_sha.
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+permissions:
+  contents: read
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -22,13 +26,21 @@ jobs:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - run: npm install --global vercel@latest
+      - run: npm install --global vercel@68.6.0
       - run: vercel pull --yes --environment=$TARGET --token=${{ secrets.VERCEL_TOKEN }}
-      - run: vercel build $([ "$TARGET" = production ] && echo --prod) --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Build
+        run: |
+          set -o pipefail
+          vercel build $([ "$TARGET" = production ] && echo --prod) --token=${{ secrets.VERCEL_TOKEN }} 2>&1 | tee build.log
+      - name: Report build errors as an annotation (read by WEB DEPLOY WATCH)
+        if: failure()
+        run: |
+          msg=$(grep -iE 'error|failed' build.log 2>/dev/null | tail -n 20 | tr '\n' ' ' | cut -c1-3000)
+          echo "::error title=Build failed::${msg:-the build failed (no error lines captured)}"
       - id: deploy
         run: |
           url=$(vercel deploy --prebuilt $([ "$TARGET" = production ] && echo --prod) --token=${{ secrets.VERCEL_TOKEN }})
