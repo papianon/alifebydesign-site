@@ -168,6 +168,13 @@ const contact = page('contact', z.object({
   followLabel: text(40),
 }).strict());
 
+const testimonialsPage = page('testimonials', z.object({
+  seo,
+  hero: z.object({ eyebrow: text(60), heading: rich(100), lede: rich(300) }).strict(),
+  list: z.object({ eyebrow: text(60), heading: text(80), placeholder: text(300) }).strict(),
+  closing: z.object({ heading: text(80), text: text(200), ctas: z.array(cta).max(3) }).strict(),
+}).strict());
+
 const privacy = page('privacy', z.object({
   seo, heading: text(40), paragraphs: paragraphs(10, 1200), note: text(200),
 }).strict());
@@ -211,6 +218,6 @@ const yogaSessions = defineCollection({
 });
 
 export const collections = {
-  site, home, about, speaking, coaching, book, yogaChallenge, resources, contact, privacy,
+  site, home, about, speaking, coaching, book, yogaChallenge, resources, testimonialsPage, contact, privacy,
   videos, talks, shorts, keynotes, testimonials, yogaSessions,
 };

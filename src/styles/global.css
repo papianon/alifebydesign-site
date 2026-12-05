@@ -211,3 +211,10 @@ section.impact{padding:84px 0 0}
 .impact-card .btns{margin-top:1.6rem}
 @media (max-width:640px){.impact-card{padding:40px 22px}}
 @media (max-width:780px){section.impact{padding-top:60px}}
+
+/* testimonials page */
+.testi{margin:0;display:flex;flex-direction:column;gap:18px}
+.testi blockquote{margin:0;font-style:italic;color:var(--text);position:relative;padding-top:28px}
+.testi blockquote::before{content:"\201C";position:absolute;top:-14px;left:-4px;font-size:3.4rem;line-height:1;color:var(--gold);font-style:normal}
+.testi figcaption{margin-top:auto;font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.testi figcaption strong{display:block;color:var(--warm);letter-spacing:.04em}

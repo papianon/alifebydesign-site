@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Testimonials | Derek McNulty, A Life by Design",
+    "description": "What event organizers, audiences and clients say about working with Derek McNulty."
+  },
+  "hero": {
+    "eyebrow": "Testimonials",
+    "heading": "What people are {saying}",
+    "lede": "Words from the event organizers, audiences and clients Derek has worked with."
+  },
+  "list": {
+    "eyebrow": "In their words",
+    "heading": "Kind words",
+    "placeholder": "Preview: testimonials from Derek's event organizers, audiences and clients go here as they come in."
+  },
+  "closing": {
+    "heading": "Want to experience it for yourself?",
+    "text": "Bring Derek to your event, or start a conversation about coaching.",
+    "ctas": [
+      {
+        "label": "Request Derek for your event",
+        "href": "/contact?reason=speaking"
+      },
+      {
+        "label": "Explore coaching",
+        "href": "/coaching"
+      }
+    ]
+  }
+}
