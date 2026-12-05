@@ -33,15 +33,22 @@ jobs:
       - run: npm install --global vercel@68.6.0
       - run: vercel pull --yes --environment=$TARGET --token=${{ secrets.VERCEL_TOKEN }}
       - name: Build
+        id: build
         run: |
           set -o pipefail
           vercel build $([ "$TARGET" = production ] && echo --prod) --token=${{ secrets.VERCEL_TOKEN }} 2>&1 | tee build.log
-      - name: Report build errors as an annotation (read by WEB DEPLOY WATCH)
-        if: failure()
-        run: |
-          msg=$(grep -iE 'error|failed' build.log 2>/dev/null | tail -n 20 | tr '\n' ' ' | cut -c1-3000)
-          echo "::error title=Build failed::${msg:-the build failed (no error lines captured)}"
       - id: deploy
         run: |
           url=$(vercel deploy --prebuilt $([ "$TARGET" = production ] && echo --prod) --token=${{ secrets.VERCEL_TOKEN }})
           echo "url=$url" >> "$GITHUB_OUTPUT"
+      # Failure notes for the board's WEB DEPLOY WATCH (read as check-run annotations):
+      # "Build failed" = the site's code didn't build (the agent may fix it);
+      # "Deploy setup failed" = anything else (install, vercel pull/deploy, token, outage); NOT a code problem.
+      - name: Report build errors
+        if: failure() && steps.build.outcome == 'failure'
+        run: |
+          msg=$(grep -iE 'error|failed' build.log 2>/dev/null | tail -n 20 | sed ':a;N;$!ba;s/\n/%0A/g' | cut -c1-3000)
+          echo "::error title=Build failed::${msg:-the build failed (no error lines captured)}"
+      - name: Report deploy setup failure
+        if: failure() && steps.build.outcome != 'failure'
+        run: echo "::error title=Deploy setup failed::a deploy step other than the site build failed (install, vercel pull or vercel deploy); this is not a problem in the site's code"
