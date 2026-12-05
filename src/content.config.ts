@@ -217,6 +217,7 @@ const testimonials = defineCollection({
       fb: z.string().regex(/^https:\/\/www\.facebook\.com\/(reel\/\d+|[A-Za-z0-9.]+\/videos\/[^\s"<>]+)\/?$/),
       thumb: z.string().regex(/^\/img\/testimonials\/[a-z0-9-]+\.(jpg|webp|png)$/), label: text(100),
     }).strict().optional(),
+    logo: z.string().regex(/^\/img\/testimonials\/[a-z0-9-]+\.(jpg|webp|png)$/).optional(),
     speaking: z.boolean().optional(),
   }).strict().refine((t) => !!(t.quote || t.fbVideo), 'a testimonial needs a quote or a video'),
 });

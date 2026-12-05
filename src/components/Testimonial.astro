@@ -1,5 +1,5 @@
 ---
-interface Props { t: { quote?: string; name: string; role?: string; fbVideo?: { fb: string; thumb: string; label: string } } }
+interface Props { t: { quote?: string; name: string; role?: string; logo?: string; fbVideo?: { fb: string; thumb: string; label: string } } }
 const { t } = Astro.props;
 ---
 <figure class:list={["card testi reveal", { "has-video": !!t.fbVideo }]}>
@@ -10,6 +10,7 @@ const { t } = Astro.props;
     </a>
   )}
   <div class="testi-body">
+    {t.logo && <img src={t.logo} alt="" loading="lazy" decoding="async" style="height:48px;width:auto;max-width:180px;margin-bottom:14px;display:block" />}
     {t.quote && <blockquote>{t.quote}</blockquote>}
     <figcaption><strong>{t.name}</strong>{t.role && <span>{t.role}</span>}</figcaption>
   </div>
