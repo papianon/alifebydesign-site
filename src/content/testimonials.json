@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "johnny-kimber",
+    "order": 1,
+    "name": "Johnny Kimber",
+    "role": "Reader, A Life by Design",
+    "quote": "Live by design, not by default.",
+    "fbVideo": {
+      "fb": "https://www.facebook.com/reel/2607732189754301/",
+      "thumb": "/img/testimonials/johnny-kimber.jpg",
+      "label": "Johnny Kimber on A Life by Design"
+    },
+    "speaking": true
+  }
+]

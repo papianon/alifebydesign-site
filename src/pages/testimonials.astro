@@ -3,6 +3,7 @@ import { getEntry, getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Rich from "../components/Rich.astro";
 import Ctas from "../components/Ctas.astro";
+import Testimonial from "../components/Testimonial.astro";
 import { getSiteData } from "../lib/site";
 import { pageJsonLd } from "../lib/jsonld";
 const site = await getSiteData();
@@ -27,7 +28,7 @@ const jsonld = await pageJsonLd("testimonials", Astro.site!);
         <h2>{p.list.heading}</h2>
       </div>
       {items.length
-        ? <div class="grid2">{items.map((t) => <figure class="card testi reveal"><blockquote>{t.data.quote}</blockquote><figcaption><strong>{t.data.name}</strong>{t.data.role && <span>{t.data.role}</span>}</figcaption></figure>)}</div>
+        ? <div class:list={["testi-list", { solo: items.length === 1 }]}>{items.map((t) => <Testimonial t={t.data} />)}</div>
         : <div class="ph center narrow" style="margin:0 auto">{p.list.placeholder}</div>}
     </div>
   </section>

@@ -206,7 +206,16 @@ const keynotes = defineCollection({
 
 const testimonials = defineCollection({
   loader: file('src/content/testimonials.json'),
-  schema: z.object({ id: z.string().regex(/^[a-z0-9-]+$/), order: z.number().int().min(1).max(99), quote: text(500), name: text(80), role: text(120).optional() }).strict(),
+  // quote and/or fbVideo. fbVideo.fb = a public Facebook video/reel URL (played in the on-page overlay); thumb = a file in public/img/testimonials/.
+  // speaking: true = also shown in the Speaking page's Testimonials section (the Testimonials page shows all).
+  schema: z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/), order: z.number().int().min(1).max(99), quote: text(500).optional(), name: text(80), role: text(120).optional(),
+    fbVideo: z.object({
+      fb: z.string().regex(/^https:\/\/www\.facebook\.com\/(reel\/\d+|[A-Za-z0-9.]+\/videos\/[^\s"<>]+)\/?$/),
+      thumb: z.string().regex(/^\/img\/testimonials\/[a-z0-9-]+\.(jpg|webp|png)$/), label: text(100),
+    }).strict().optional(),
+    speaking: z.boolean().optional(),
+  }).strict().refine((t) => !!(t.quote || t.fbVideo), 'a testimonial needs a quote or a video'),
 });
 
 const yogaSessions = defineCollection({

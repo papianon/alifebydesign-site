@@ -1,0 +1,16 @@
+---
+interface Props { t: { quote?: string; name: string; role?: string; fbVideo?: { fb: string; thumb: string; label: string } } }
+const { t } = Astro.props;
+---
+<figure class:list={["card testi reveal", { "has-video": !!t.fbVideo }]}>
+  {t.fbVideo && (
+    <a class="vid tall" href={t.fbVideo.fb} data-fb={t.fbVideo.fb} aria-label={`Play: ${t.fbVideo.label}`} target="_blank" rel="noopener">
+      <img src={t.fbVideo.thumb} alt="" width="360" height="640" loading="lazy" decoding="async" />
+      <span class="play" aria-hidden="true"></span>
+    </a>
+  )}
+  <div class="testi-body">
+    {t.quote && <blockquote>{t.quote}</blockquote>}
+    <figcaption><strong>{t.name}</strong>{t.role && <span>{t.role}</span>}</figcaption>
+  </div>
+</figure>

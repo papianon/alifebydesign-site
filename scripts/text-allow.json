@@ -20,15 +20,17 @@
     ]
   },
   "page /speaking": {
-    "_why": "7407ce6 hero video is the 'Power of Words' showreel (was 'Highlight · Being Yourself · Breaking the Spell'); keynotes 05-10 from Matt's workshop table (IMG_5686).",
+    "_why": "7407ce6 hero video is the 'Power of Words' showreel (was 'Highlight · Being Yourself · Breaking the Spell'); keynotes 05-10 from Matt's workshop table (IMG_5686). Testimonials section: v3 placeholder replaced by the Johnny Kimber FB reel testimonial (Matt).",
     "del": [
       "Highlight",
-      "Being Yourself · Breaking the Spell"
+      "Being Yourself · Breaking the Spell",
+      "Preview: testimonials from event organizers and attendees"
     ],
     "add": [
       "Showreel",
       "Words",
-      "Keynote 05 The Power of Yes…And"
+      "Keynote 05 The Power of Yes…And",
+      "Johnny Kimber"
     ]
   },
   "header": {

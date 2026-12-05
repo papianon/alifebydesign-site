@@ -5,6 +5,7 @@ import Img from "../components/Img.astro";
 import Rich from "../components/Rich.astro";
 import Ctas from "../components/Ctas.astro";
 import Cta from "../components/Cta.astro";
+import Testimonial from "../components/Testimonial.astro";
 import VideoBlock from "../components/VideoBlock.astro";
 import YouTube from "../components/YouTube.astro";
 import FromBook from "../components/FromBook.astro";
@@ -17,7 +18,7 @@ const p = (await getEntry("speaking", "speaking"))!.data;
 const talks = (await getCollection("talks")).sort((a, b) => a.data.order - b.data.order);
 const shorts = (await getCollection("shorts")).sort((a, b) => a.data.order - b.data.order);
 const keynotes = (await getCollection("keynotes")).sort((a, b) => a.data.order - b.data.order);
-const testimonials = (await getCollection("testimonials")).sort((a, b) => a.data.order - b.data.order);
+const testimonials = (await getCollection("testimonials")).filter((t) => t.data.speaking).sort((a, b) => a.data.order - b.data.order);
 const vid = (v: any) => (typeof v === "string" ? v : v.id);
 const jsonld = await pageJsonLd("speaking", Astro.site!);
 ---
@@ -88,7 +89,7 @@ const jsonld = await pageJsonLd("speaking", Astro.site!);
       <span class="eyebrow">{p.testimonials.eyebrow}</span>
       <h2>{p.testimonials.heading}</h2>
       {testimonials.length
-        ? <div class="grid3">{testimonials.map((t) => <blockquote class="pull">{t.data.quote}<br /><small>{t.data.name}{t.data.role ? `, ${t.data.role}` : ""}</small></blockquote>)}</div>
+        ? <div class:list={["testi-list left", { solo: testimonials.length === 1 }]} style="margin-top:26px">{testimonials.map((t) => <Testimonial t={t.data} />)}</div>
         : <div class="ph">{p.testimonials.placeholder}</div>}
     </div>
   </section>
