@@ -8,7 +8,9 @@ on:
     branches: ["**"]
 concurrency:
   group: vercel-${{ github.ref }}
-  cancel-in-progress: true
+  # Previews: a newer push replaces an older build. main: queue, never cancel, so every merge's production
+  # deploy finishes and WEB DEPLOY WATCH sees its merge_sha.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   deploy:
     runs-on: ubuntu-latest
