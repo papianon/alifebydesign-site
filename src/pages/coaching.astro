@@ -31,10 +31,22 @@ const jsonld = await pageJsonLd("coaching", Astro.site!);
   </section>
   <section class="band">
     <div class="wrap">
-      <span class="eyebrow">{p.topics.eyebrow}</span>
-      <h2>{p.topics.heading}</h2>
-      <p class="narrow">{p.topics.intro}</p>
-      <div class="chips">{p.topics.chips.map((x) => <span class="chip">{x}</span>)}</div>
+      <div class="center narrow" style="margin:0 auto 36px">
+        <span class="eyebrow">{p.tracks.eyebrow}</span>
+        <h2>{p.tracks.heading}</h2>
+        <p>{p.tracks.intro}</p>
+      </div>
+      <div class="tracks">
+        {p.tracks.items.map((t) => (
+          <div class="card track reveal">
+            <span class="meta">{t.num}</span>
+            <h3>{t.heading}</h3>
+            <p>{t.text}</p>
+            <ul class="track-focus">{t.focus.map((f) => <li>{f}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="btns" style="justify-content:center;margin-top:34px"><Cta cta={p.tracks.cta} links={L} /></div>
     </div>
   </section>
   <section>

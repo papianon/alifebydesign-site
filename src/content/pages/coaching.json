@@ -24,18 +24,46 @@
       "position": "50% 25%"
     }
   },
-  "topics": {
-    "eyebrow": "What we can talk about",
-    "heading": "One-on-one, about whatever matters most right now",
-    "intro": "No curriculum, no twelve-week program. Just you, me, and an honest conversation about:",
-    "chips": [
-      "Personal development",
-      "Communication",
-      "Confidence",
-      "Leadership",
-      "Finding direction",
-      "Public speaking for a presentation"
-    ]
+  "tracks": {
+    "eyebrow": "Ways we can work together",
+    "heading": "Three focused paths",
+    "intro": "Choose the one that fits where you are right now.",
+    "items": [
+      {
+        "num": "01",
+        "heading": "Personal Mentoring",
+        "text": "One-on-one conversations about where you are, where you want to go and what's in the way.",
+        "focus": [
+          "Personal development",
+          "Confidence",
+          "Finding direction"
+        ]
+      },
+      {
+        "num": "02",
+        "heading": "Leadership & Executive Communication Coaching",
+        "text": "For leaders who want to communicate with more clarity, presence and intention.",
+        "focus": [
+          "Leadership",
+          "Executive presence",
+          "Communication"
+        ]
+      },
+      {
+        "num": "03",
+        "heading": "Professional Speaker Development",
+        "text": "For speakers who want stronger talks and a stage presence that connects with the room.",
+        "focus": [
+          "Public speaking",
+          "Storytelling",
+          "Stage presence"
+        ]
+      }
+    ],
+    "cta": {
+      "label": "Start a conversation",
+      "href": "#coach-form"
+    }
   },
   "steps": {
     "eyebrow": "How it works",
@@ -67,12 +95,10 @@
     "emailLabel": "Email *",
     "topicsLabel": "I'd like to talk about",
     "topics": [
-      "Personal development",
-      "Communication",
-      "Confidence",
-      "Leadership",
-      "Finding direction",
-      "Public speaking"
+      "Personal Mentoring",
+      "Leadership & Executive Communication",
+      "Professional Speaker Development",
+      "Not sure yet"
     ],
     "messageLabel": "A few words about where you are",
     "submit": "Send",

@@ -118,7 +118,10 @@ const speaking = page('speaking', z.object({
 const coaching = page('coaching', z.object({
   seo,
   hero: z.object({ eyebrow: text(60), heading: rich(80), quote: text(400), sign: text(40), ctas: z.array(cta).max(3), image }).strict(),
-  topics: z.object({ eyebrow: text(60), heading: text(100), intro: text(200), chips: z.array(text(50)).max(10) }).strict(),
+  tracks: z.object({
+    eyebrow: text(60), heading: text(100), intro: text(200), cta,
+    items: z.array(z.object({ num: text(4), heading: text(60), text: text(200), focus: z.array(text(40)).max(4) }).strict()).min(1).max(3),
+  }).strict(),
   steps: z.object({ eyebrow: text(60), heading: text(80), items: z.array(z.object({ heading: text(60), text: text(300) }).strict()).max(5) }).strict(),
   form: z.object({
     eyebrow: text(40), heading: text(80), text: text(200), fromVideo: quoteBlock,
