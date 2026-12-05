@@ -2,5 +2,16 @@
   "_note": "Intended text changes vs reference/v3.html. Keys: 'page /path', 'header', 'footer'. Types: add, del, altAdd, altDel. Each entry is matched as a substring of the differing run. Keep this list short and explain each.",
   "page /yoga": {
     "add": ["Read the full disclaimer"]
+  },
+  "page /": {
+    "_why": "0133de1 'Are you happy?' video swapped (1:29 -> 1:49); 12a5a78 Everyday Yogi Journey logo replaces the yoga emoji; 8d14eca impact section (Matt, from IMG_6521).",
+    "del": ["1:29", "🧘"],
+    "add": ["1:49", "Helping individuals live intentionally. Helping organizations lead differently."],
+    "altAdd": ["Everyday Yogi Journey logo"]
+  },
+  "page /speaking": {
+    "_why": "7407ce6 hero video is the 'Power of Words' showreel (was 'Highlight · Being Yourself · Breaking the Spell'); keynotes 05-10 from Matt's workshop table (IMG_5686).",
+    "del": ["Highlight", "Being Yourself · Breaking the Spell"],
+    "add": ["Showreel", "Words", "Keynote 05 The Power of Yes…And"]
   }
 }

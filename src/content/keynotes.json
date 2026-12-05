@@ -26,5 +26,47 @@
     "meta": "Keynote 04",
     "title": "Purpose Is a Practice",
     "text": "Daily habits that create meaningful lives. Purpose isn't something you find once. It's something you practice, a little, every day."
+  },
+  {
+    "id": "keynote-05",
+    "order": 5,
+    "meta": "Keynote 05",
+    "title": "The Power of Yes…And",
+    "text": "Corporate benefit: Collaboration, innovation and psychological safety."
+  },
+  {
+    "id": "keynote-06",
+    "order": 6,
+    "meta": "Keynote 06",
+    "title": "Love the Paddling, Not Just the Wave",
+    "text": "Corporate benefit: Employee engagement and intrinsic motivation."
+  },
+  {
+    "id": "keynote-07",
+    "order": 7,
+    "meta": "Keynote 07",
+    "title": "The Perfection Trap",
+    "text": "Corporate benefit: Productivity, decision-making and execution."
+  },
+  {
+    "id": "keynote-08",
+    "order": 8,
+    "meta": "Keynote 08",
+    "title": "Speak Your Mind",
+    "text": "Corporate benefit: Confident, spontaneous communication."
+  },
+  {
+    "id": "keynote-09",
+    "order": 9,
+    "meta": "Keynote 09",
+    "title": "Create a Winning Stage Presence",
+    "text": "Corporate benefit: Executive presence and presentation skills."
+  },
+  {
+    "id": "keynote-10",
+    "order": 10,
+    "meta": "Keynote 10",
+    "title": "Leadership by Design",
+    "text": "Corporate benefit: Self-awareness and intentional leadership."
   }
 ]
