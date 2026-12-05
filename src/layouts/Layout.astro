@@ -22,8 +22,8 @@ const site = await getSiteData();
 // build.format "file" makes the build-time pathname "/about.html"; the served URL is "/about" (cleanUrls).
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "") || "/";
 const canonical = new URL(path, Astro.site).href.replace(/\/$/, path === "/" ? "/" : "");
-// Indexing is OFF until the real domain goes live (INDEXABLE=true is set only then).
-const indexable = process.env.INDEXABLE === "true" && !noindex;
+// The site is live: every page is indexable except ones that pass noindex (e.g. the 404 page).
+const indexable = !noindex;
 const og = await getImage({ src: images[ogImage], width: 1200, height: 630, fit: "cover", format: "jpg" });
 const ogUrl = new URL(og.src, Astro.site).href;
 

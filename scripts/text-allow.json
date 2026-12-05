@@ -41,5 +41,11 @@
     "add": [
       "Testimonials"
     ]
+  },
+  "page /privacy": {
+    "_why": "Matt: site is live, all preview language removed (privacy preview note).",
+    "del": [
+      "Preview: final policy text to be reviewed before launch."
+    ]
   }
 }

@@ -22,8 +22,7 @@
       "video": "MNCEk1ViOOA",
       "label": "The Power of Words",
       "caption": "Showreel · The Power of Words"
-    },
-    "reelNote": "Preview: Derek's highlight reel replaces this video when it's ready."
+    }
   },
   "talks": {
     "eyebrow": "Watch full talks",
@@ -69,8 +68,7 @@
   },
   "testimonials": {
     "eyebrow": "What people are saying",
-    "heading": "Testimonials",
-    "placeholder": "Preview: testimonials from event organizers and attendees go here as they come in. This section stays hidden on the live site until the first one is added."
+    "heading": "Testimonials"
   },
   "kit": {
     "eyebrow": "For event planners",

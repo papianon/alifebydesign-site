@@ -34,7 +34,6 @@ const jsonld = await pageJsonLd("speaking", Astro.site!);
       </div>
       <div class="reveal">
         <VideoBlock block={p.hero.video} eager />
-        <span class="reel-note">{p.hero.reelNote}</span>
       </div>
     </div>
   </section>
@@ -84,15 +83,15 @@ const jsonld = await pageJsonLd("speaking", Astro.site!);
       <div class="reveal"><Img image={p.style.image} class="rounded" style="aspect-ratio:4/5" /></div>
     </div>
   </section>
+  {testimonials.length > 0 && (
   <section class="band">
     <div class="wrap">
       <span class="eyebrow">{p.testimonials.eyebrow}</span>
       <h2>{p.testimonials.heading}</h2>
-      {testimonials.length
-        ? <div class:list={["testi-list left", { solo: testimonials.length === 1 }]} style="margin-top:26px">{testimonials.map((t) => <Testimonial t={t.data} />)}</div>
-        : <div class="ph">{p.testimonials.placeholder}</div>}
+      <div class:list={["testi-list left", { solo: testimonials.length === 1 }]} style="margin-top:26px">{testimonials.map((t) => <Testimonial t={t.data} />)}</div>
     </div>
   </section>
+  )}
   <section>
     <div class="wrap split">
       <div class="reveal">

@@ -28,8 +28,7 @@ const jsonld = await pageJsonLd("testimonials", Astro.site!);
         <h2>{p.list.heading}</h2>
       </div>
       {items.length
-        ? <div class:list={["testi-list", { solo: items.length === 1 }]}>{items.map((t) => <Testimonial t={t.data} />)}</div>
-        : <div class="ph center narrow" style="margin:0 auto">{p.list.placeholder}</div>}
+        ? <div class:list={["testi-list", { solo: items.length === 1 }]}>{items.map((t) => <Testimonial t={t.data} />)}</div> : null}
     </div>
   </section>
 

@@ -102,12 +102,12 @@ const about = page('about', z.object({
 
 const speaking = page('speaking', z.object({
   seo,
-  hero: z.object({ eyebrow: text(40), heading: rich(80), quote: text(300), text: rich(400), ctas: z.array(cta).max(3), video: videoRef, reelNote: text(160) }).strict(),
+  hero: z.object({ eyebrow: text(40), heading: rich(80), quote: text(300), text: rich(400), ctas: z.array(cta).max(3), video: videoRef }).strict(),
   talks: z.object({ eyebrow: text(60), heading: text(80), intro: text(300) }).strict(),
   shorts: z.object({ eyebrow: text(60), heading: text(80), intro: text(300), more: cta }).strict(),
   keynotes: z.object({ eyebrow: text(60), heading: text(80), intro: text(300) }).strict(),
   style: z.object({ eyebrow: text(60), heading: text(80), paragraphs: paragraphs(4), idealForLabel: text(40), idealFor: z.array(text(40)).max(12), image }).strict(),
-  testimonials: z.object({ eyebrow: text(60), heading: text(60), placeholder: text(300) }).strict(),
+  testimonials: z.object({ eyebrow: text(60), heading: text(60) }).strict(),
   kit: z.object({
     eyebrow: text(60), heading: text(80), text: text(300), cta,
     booking: z.object({ heading: text(80), text: text(200), ctas: z.array(cta).max(3) }).strict(),
@@ -171,12 +171,12 @@ const contact = page('contact', z.object({
 const testimonialsPage = page('testimonials', z.object({
   seo,
   hero: z.object({ eyebrow: text(60), heading: rich(100), lede: rich(300) }).strict(),
-  list: z.object({ eyebrow: text(60), heading: text(80), placeholder: text(300) }).strict(),
+  list: z.object({ eyebrow: text(60), heading: text(80) }).strict(),
   closing: z.object({ heading: text(80), text: text(200), ctas: z.array(cta).max(3) }).strict(),
 }).strict());
 
 const privacy = page('privacy', z.object({
-  seo, heading: text(40), paragraphs: paragraphs(10, 1200), note: text(200),
+  seo, heading: text(40), paragraphs: paragraphs(10, 1200),
 }).strict());
 
 // ---------- list collections (arrays with unique "id")
