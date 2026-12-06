@@ -11,7 +11,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // ---------- shared rules
-export const IMAGE_KEYS = ['hero', 'hero_sm', 'about', 'speak', 'puzzle', 'book_cover', 'yogi_logo'] as const;
+export const IMAGE_KEYS = ['hero', 'hero_sm', 'about', 'speak', 'puzzle', 'book_cover', 'yogi_logo', 'sunday_001'] as const;
 export const LINK_KEYS = ['amazon', 'kitOneSheet', 'kitPortfolio', 'schedule', 'eyj', 'eyjYoutube', 'eyjDisclaimer', 'youtube', 'youtubeShorts'] as const;
 const ALLOWED_HOSTS = [
   'www.amazon.com', 'amazon.com', 'alifebydesign.online', 'everydayyogijourney.com', 'www.youtube.com', 'youtube.com',
@@ -186,7 +186,7 @@ const newsletterPage = page('newsletter', z.object({
   hero: z.object({ eyebrow: text(40), heading: rich(60), subheading: text(80), text: text(300), subscribe: cta, slogan: text(80) }).strict(),
   editions: z.object({
     eyebrow: text(40), heading: text(40), label: text(20),
-    items: z.array(z.object({ number: text(6), date: text(30), title: text(80), text: text(600) }).strict()).min(1).max(30),
+    items: z.array(z.object({ number: text(6), date: text(30), title: text(80), text: text(600), image: image.optional() }).strict()).min(1).max(30),
   }).strict(),
 }).strict());
 
