@@ -67,12 +67,12 @@ const jsonld = await pageJsonLd("coaching", Astro.site!);
       <form class="card reveal" data-form="coaching" data-error={p.form.error} data-invalid={p.form.invalid} novalidate>
         <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
         <div class="row">
-          <div class="field"><label for="c1">{p.form.nameLabel}</label><input id="c1" name="name" autocomplete="name" required /></div>
-          <div class="field"><label for="c2">{p.form.emailLabel}</label><input id="c2" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="c1">{p.form.nameLabel}</label><input id="c1" name="name" autocomplete="name" maxlength="200" required /></div>
+          <div class="field"><label for="c2">{p.form.emailLabel}</label><input id="c2" name="email" type="email" autocomplete="email" maxlength="254" required /></div>
         </div>
         <fieldset class="field" style="border:0;padding:0;margin:0 0 14px"><legend class="flabel">{p.form.topicsLabel}</legend>
           <div class="checks">{p.form.topics.map((t) => <label><input type="checkbox" name="topics" value={t} />{t}</label>)}</div></fieldset>
-        <div class="field"><label for="c3">{p.form.messageLabel}</label><textarea id="c3" name="message"></textarea></div>
+        <div class="field"><label for="c3">{p.form.messageLabel}</label><textarea id="c3" name="message" maxlength="5000"></textarea></div>
         <div class="btns"><button class="btn btn-primary" type="submit">{p.form.submit}</button><Cta cta={p.form.alt} links={L} variant="ghost" /></div>
         <div class="notice" role="status">{p.form.notice}</div>
       </form>

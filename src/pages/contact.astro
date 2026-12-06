@@ -30,16 +30,16 @@ const jsonld = await pageJsonLd("contact", Astro.site!);
       <form class="card" data-form="contact" data-error={p.form.error} data-invalid={p.form.invalid} novalidate>
         <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
         <div class="row">
-          <div class="field"><label for="f1">{p.form.firstNameLabel}</label><input id="f1" name="first" autocomplete="given-name" required /></div>
-          <div class="field"><label for="f2">{p.form.lastNameLabel}</label><input id="f2" name="last" autocomplete="family-name" required /></div>
+          <div class="field"><label for="f1">{p.form.firstNameLabel}</label><input id="f1" name="first" autocomplete="given-name" maxlength="100" required /></div>
+          <div class="field"><label for="f2">{p.form.lastNameLabel}</label><input id="f2" name="last" autocomplete="family-name" maxlength="100" required /></div>
         </div>
         <div class="row">
-          <div class="field"><label for="f3">{p.form.emailLabel}</label><input id="f3" name="email" type="email" autocomplete="email" required /></div>
-          <div class="field"><label for="f4">{p.form.orgLabel}</label><input id="f4" name="org" autocomplete="organization" /></div>
+          <div class="field"><label for="f3">{p.form.emailLabel}</label><input id="f3" name="email" type="email" autocomplete="email" maxlength="254" required /></div>
+          <div class="field"><label for="f4">{p.form.orgLabel}</label><input id="f4" name="org" autocomplete="organization" maxlength="200" /></div>
         </div>
         <fieldset class="field" style="border:0;padding:0;margin:0 0 14px"><legend class="flabel">{p.form.reasonsLabel}</legend>
           <div class="checks" id="reasons" data-required-group>{p.form.reasons.map((r) => <label><input type="checkbox" name="reason" value={r.value} />{r.label}</label>)}</div></fieldset>
-        <div class="field"><label for="f5">{p.form.messageLabel}</label><textarea id="f5" name="message"></textarea></div>
+        <div class="field"><label for="f5">{p.form.messageLabel}</label><textarea id="f5" name="message" maxlength="5000"></textarea></div>
         <label class="small" style="display:flex;gap:10px;font-family:var(--sans);margin-bottom:16px"><input type="checkbox" name="consent" />{p.form.consent}</label>
         <button class="btn btn-primary" type="submit">{p.form.submit}</button>
         <div class="notice" role="status">{p.form.notice}</div>
