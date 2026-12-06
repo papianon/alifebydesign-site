@@ -64,7 +64,8 @@ const jsonld = await pageJsonLd("coaching", Astro.site!);
         <p>{p.form.text}</p>
         <FromBook item={p.form.fromVideo} />
       </div>
-      <form class="card reveal" data-form novalidate>
+      <form class="card reveal" data-form="coaching" data-error={p.form.error} data-invalid={p.form.invalid} novalidate>
+        <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
         <div class="row">
           <div class="field"><label for="c1">{p.form.nameLabel}</label><input id="c1" name="name" autocomplete="name" required /></div>
           <div class="field"><label for="c2">{p.form.emailLabel}</label><input id="c2" name="email" type="email" autocomplete="email" required /></div>

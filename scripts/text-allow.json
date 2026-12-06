@@ -49,13 +49,24 @@
     ]
   },
   "page /coaching": {
-    "_why": "Derek: coaching split into 3 tracks (Personal Mentoring; Leadership & Executive Communication Coaching; Professional Speaker Development). Topics chips + form topics replaced. Whole old/new section text listed so every word-diff fragment matches.",
+    "_why": "Derek: coaching split into 3 tracks (Personal Mentoring; Leadership & Executive Communication Coaching; Professional Speaker Development). Topics chips + form topics replaced. Whole old/new section text listed so every word-diff fragment matches. Dec 2026: the form now really sends (to the Derek HQ board), so the 'Preview… nothing was sent' notice became the success message.",
     "del": [
-      "What we can talk about One-on-one, about whatever matters most right now No curriculum, no twelve-week program. Just you, me, and an honest conversation about: Personal development Communication Confidence Leadership Finding direction Public speaking for a presentation"
+      "What we can talk about One-on-one, about whatever matters most right now No curriculum, no twelve-week program. Just you, me, and an honest conversation about: Personal development Communication Confidence Leadership Finding direction Public speaking for a presentation",
+      "Preview: this form gets connected before launch, so nothing was"
     ],
     "add": [
       "Ways we can work together Three focused paths Choose the one that fits where you are right now. 01 Personal Mentoring One-on-one conversations about where you are, where you want to go and what's in the way. Personal development Confidence Finding direction 02 Leadership & Executive Communication Coaching For leaders who want to communicate with more clarity, presence and intention. Leadership Executive presence Communication 03 Professional Speaker Development For speakers who want stronger talks and a stage presence that connects with the room. Public speaking Storytelling Stage presence Start a conversation",
-      "Personal Mentoring Leadership & Executive Communication Professional Speaker Development Not sure yet"
+      "Personal Mentoring Leadership & Executive Communication Professional Speaker Development Not sure yet",
+      "Thank you. Your message has been"
+    ]
+  },
+  "page /contact": {
+    "_why": "Dec 2026: the form now really sends (to the Derek HQ board), so the 'Preview… nothing was sent' notice became the success message.",
+    "del": [
+      "Preview: this form gets connected before launch, so nothing was"
+    ],
+    "add": [
+      "Thank you. Your message has been"
     ]
   }
 }

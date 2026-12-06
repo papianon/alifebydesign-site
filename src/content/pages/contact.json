@@ -35,7 +35,9 @@
     "messageLabel": "Message",
     "consent": "I'm happy to receive emails from A Life by Design. I can unsubscribe anytime.",
     "submit": "Send message",
-    "notice": "Preview: this form gets connected before launch, so nothing was sent."
+    "notice": "Thank you. Your message has been sent.",
+    "error": "Sorry, that didn't send. Please check your connection and try again in a moment.",
+    "invalid": "Please fill in the fields marked *."
   },
   "cards": [
     {

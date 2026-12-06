@@ -27,6 +27,9 @@ const indexable = !noindex;
 const og = await getImage({ src: images[ogImage], width: 1200, height: 630, fit: "cover", format: "jpg" });
 const ogUrl = new URL(og.src, Astro.site).href;
 
+// Where the contact + coaching forms send to: the Derek HQ board's contact-form webhook (stored in a board table, read in the app's Messages page).
+// The ONE place this URL lives. Not in src/content, so website edits made through the app can't change it.
+const FORM_ENDPOINT = "https://mechanicalfalcon491047.swarms.getyoke.com/webhook/contact-form";
 const nav = site.nav;
 const L = site.links as Record<string, string>;
 const isActive = (href: string) => (href === "/" ? path === "/" : path === href);
@@ -59,7 +62,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path === href)
   {jsonld.length > 0 && <script type="application/ld+json" set:html={ldJson(jsonld)} />}
   <script is:inline>document.documentElement.classList.add("js")</script>
 </head>
-<body>
+<body data-form-endpoint={FORM_ENDPOINT}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="wrap nav">
@@ -125,10 +128,40 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path === href)
     var els=document.querySelectorAll(".reveal");
     if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}
     else els.forEach(function(el){el.classList.add("in")});
-    // Contact form: pre-tick the reason from ?reason=…; forms are preview-only for now.
+    // Contact form: pre-tick the reason from ?reason=…
     var r=new URLSearchParams(location.search).get("reason");
     if(r)document.querySelectorAll('#reasons input[value="'+r.replace(/[^a-z]/g,"")+'"]').forEach(function(i){i.checked=true});
-    document.querySelectorAll("form[data-form]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var n=f.querySelector(".notice");if(n)n.classList.add("show")})});
+    // Contact + coaching forms: check required fields, then POST JSON to the board (FORM_ENDPOINT above).
+    // Sent as text/plain so the browser makes a "simple" request (no CORS preflight). "website" is a honeypot; t = ms on the page.
+    var EP=document.body.getAttribute("data-form-endpoint"),T0=Date.now(),EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    document.querySelectorAll("form[data-form]").forEach(function(f){
+      var okN=f.querySelector(".notice"),btn=f.querySelector('button[type="submit"]'),errN=document.createElement("div");
+      errN.className="notice err";errN.setAttribute("role","alert");if(okN)okN.after(errN);else f.appendChild(errN);
+      var show=function(n,msg){if(okN)okN.classList.remove("show");errN.classList.remove("show");if(msg)n.textContent=msg;n.classList.add("show")};
+      f.addEventListener("submit",function(e){
+        e.preventDefault();if(f.dataset.busy)return;
+        var miss=null;
+        f.querySelectorAll("[required]").forEach(function(i){var v=i.value.trim(),bad=!v||(i.type==="email"&&!EMAIL.test(v));
+          i.setAttribute("aria-invalid",bad?"true":"false");if(bad&&!miss)miss=i});
+        f.querySelectorAll("[data-required-group]").forEach(function(g){var bad=!g.querySelector("input:checked");
+          if(bad)g.setAttribute("aria-invalid","true");else g.removeAttribute("aria-invalid");if(bad&&!miss)miss=g.querySelector("input")});
+        if(miss){show(errN,f.dataset.invalid);miss.focus();return}
+        var fields={};
+        f.querySelectorAll("input[name],textarea[name]").forEach(function(i){
+          if(i.name==="website")return;
+          if(i.type==="checkbox"){var grp=f.querySelectorAll('input[type="checkbox"][name="'+i.name+'"]').length>1;
+            if(grp){fields[i.name]=fields[i.name]||[];if(i.checked)fields[i.name].push(i.value)}else fields[i.name]=i.checked}
+          else fields[i.name]=i.value.trim()});
+        var hp=f.querySelector('input[name="website"]'),ac=window.AbortController?new AbortController():null,
+            tm=setTimeout(function(){if(ac)ac.abort()},15000);
+        f.dataset.busy="1";if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true")}
+        fetch(EP,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},signal:ac?ac.signal:undefined,
+          body:JSON.stringify({form:f.dataset.form,page:location.pathname,fields:fields,hp:hp?hp.value:"",t:Date.now()-T0})})
+          .then(function(res){return res.json().catch(function(){return{}}).then(function(j){if(!res.ok||!j||j.ok!==true)throw new Error("not sent")})})
+          .then(function(){f.reset();show(okN)},function(){show(errN,f.dataset.error)})
+          .then(function(){clearTimeout(tm);delete f.dataset.busy;if(btn){btn.disabled=false;btn.removeAttribute("aria-busy")}});
+      });
+    });
   })();
   </script>
 </body>

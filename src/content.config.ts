@@ -126,7 +126,7 @@ const coaching = page('coaching', z.object({
   form: z.object({
     eyebrow: text(40), heading: text(80), text: text(200), fromVideo: quoteBlock,
     nameLabel: text(40), emailLabel: text(40), topicsLabel: text(60), topics: z.array(text(40)).max(10),
-    messageLabel: text(80), submit: text(30), alt: cta, notice: text(160),
+    messageLabel: text(80), submit: text(30), alt: cta, notice: text(160), error: text(160), invalid: text(160),
   }).strict(),
 }).strict());
 
@@ -165,7 +165,7 @@ const contact = page('contact', z.object({
   form: z.object({
     firstNameLabel: text(40), lastNameLabel: text(40), emailLabel: text(40), orgLabel: text(40), reasonsLabel: text(60),
     reasons: z.array(z.object({ value: z.enum(['speaking', 'coaching', 'newsletter', 'other']), label: text(40) }).strict()).max(4),
-    messageLabel: text(40), consent: text(200), submit: text(30), notice: text(160),
+    messageLabel: text(40), consent: text(200), submit: text(30), notice: text(160), error: text(160), invalid: text(160),
   }).strict(),
   cards: z.array(z.object({ meta: text(40), heading: text(40), text: text(120), cta }).strict()).max(4),
   followLabel: text(40),
