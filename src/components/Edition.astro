@@ -1,0 +1,192 @@
+---
+// The reusable layout for one edition of The Sunday Perspective. Content comes from src/content/editions.json.
+// A new edition = a new entry in editions.json + a one-line page src/pages/<id>.astro that renders <Edition id="<id>" />.
+import { getEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Img from "./Img.astro";
+import Cta from "./Cta.astro";
+import { images } from "../lib/images";
+import { getSiteData } from "../lib/site";
+import { pageJsonLd } from "../lib/jsonld";
+
+interface Props { id: string }
+const { id } = Astro.props;
+const entry = await getEntry("editions", id);
+if (!entry) throw new Error(`Unknown edition: ${id}`);
+const e = entry.data;
+const site = await getSiteData();
+const L = site.links as Record<string, string>;
+const p = (await getEntry("newsletterPage", "newsletter"))!.data;
+
+const base = Astro.site!;
+const url = new URL(`/${e.id}`, base).href;
+const heroImg = await getImage({ src: images[e.image.key as keyof typeof images], format: "jpg", width: 1200 });
+const imageUrl = new URL(heroImg.src, base).href;
+const personId = new URL("/#person", base).href;
+const baseNodes = (await pageJsonLd("newsletter", base)).filter((n: any) => n["@type"] !== "BreadcrumbList");
+const jsonld = [
+  ...baseNodes,
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", base).href },
+      { "@type": "ListItem", position: 2, name: "The Sunday Perspective", item: new URL("/newsletter", base).href },
+      { "@type": "ListItem", position: 3, name: e.title, item: url },
+    ],
+  },
+  {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: e.title,
+    description: e.description,
+    image: [imageUrl],
+    datePublished: e.isoDate,
+    dateModified: e.isoDate,
+    author: { "@id": personId },
+    publisher: { "@id": personId },
+    mainEntityOfPage: url,
+    isPartOf: { "@type": "CreativeWorkSeries", name: "The Sunday Perspective", url: new URL("/newsletter", base).href },
+    inLanguage: "en",
+  },
+];
+
+const shareTitle = `${e.title} | The Sunday Perspective`;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(shareTitle);
+const shares = [
+  { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { label: "X", href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+  { label: "Email", href: `mailto:?subject=${t}&body=${encodeURIComponent(`${e.title}\n${url}`)}` },
+];
+---
+<Layout title={shareTitle} description={e.description} ogImage={e.image.key as any} jsonld={jsonld}>
+  <article class="ed">
+    <header class="ed-head">
+      <div class="wrap ed-narrow center">
+        <span class="eyebrow">A Life by Design</span>
+        <p class="ed-pub gold-text">The Sunday Perspective</p>
+        <p class="ed-tag">{p.hero.subheading}.</p>
+        <p class="ed-meta">Edition {e.number} | <time datetime={e.isoDate}>{e.date}</time></p>
+        <h1>{e.title}</h1>
+        <p class="ed-by">By {e.author}</p>
+      </div>
+      <div class="ed-hero-wrap">
+        <Img image={e.image} class="ed-hero" eager widths={[640, 960, 1280, 1600]} sizes="(max-width: 1030px) 94vw, 980px" />
+      </div>
+    </header>
+
+    <div class="wrap ed-narrow ed-body">
+      {e.intro.map((txt, i) => <p class:list={[{ "ed-lead": i === 0 }]}>{txt}</p>)}
+      {e.sections.map((s) => (
+        <>
+          {s.kicker && <span class="eyebrow ed-kicker">{s.kicker}</span>}
+          <h2>{s.heading}</h2>
+          {s.blocks.map((b) => b.type === "quote"
+            ? <blockquote class="ed-pq">{b.text}</blockquote>
+            : <p>{b.text}</p>)}
+        </>
+      ))}
+    </div>
+
+    <section class="ed-challenge">
+      <div class="wrap ed-narrow">
+        <h2>Your Sunday Challenge</h2>
+        {e.challenge.map((txt) => <p>{txt}</p>)}
+      </div>
+    </section>
+
+    <section class="ed-question">
+      <div class="wrap ed-narrow">
+        <h2 class="ed-label">A Question to Take With You</h2>
+        <p class="ed-q">{e.question}</p>
+      </div>
+    </section>
+
+    <div class="wrap ed-narrow ed-close">
+      {e.closing.map((txt) => <p>{txt}</p>)}
+      <p class="ed-sign"><strong>{e.signoff.name}</strong><span>{e.signoff.roles}</span></p>
+
+      <div class="card ed-outro center">
+        <p class="ed-outro-title gold-text">{e.outro.title}</p>
+        <p class="ed-outro-sub">{e.outro.subtitle}</p>
+        <p>{e.outro.text}</p>
+        <p><a href="/">{e.outro.site}</a></p>
+        <p class="sig" style="margin:0">{e.outro.tagline}</p>
+      </div>
+
+      <div class="card ed-sub center">
+        <span class="eyebrow">{p.hero.eyebrow}</span>
+        <h2>{p.hero.slogan}</h2>
+        <p>{p.hero.text}</p>
+        <div class="btns" style="justify-content:center"><Cta cta={p.hero.subscribe} links={L} /></div>
+      </div>
+
+      <div class="ed-actions center">
+        <h2 class="ed-label">Share this edition</h2>
+        <div class="btns" style="justify-content:center">
+          {shares.map((s) => <a class="btn btn-ghost btn-sm" href={s.href} target={s.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer">{s.label}</a>)}
+        </div>
+        <div class="btns" style="justify-content:center;margin-top:22px">
+          {e.pdf
+            ? <a class="btn btn-primary btn-sm" href={e.pdf} download>Download PDF</a>
+            : <button type="button" class="btn btn-primary btn-sm" data-print>Save as PDF</button>}
+          <a class="btn btn-ghost btn-sm" href="/newsletter">&larr; All editions</a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <script is:inline>
+  document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("[data-print]"))window.print()});
+  </script>
+</Layout>
+
+<style is:global>
+  .ed section{padding:0}
+  .wrap.ed-narrow{max-width:740px}
+  .ed-head{padding:64px 0 24px}
+  .ed-pub{font-size:clamp(1.9rem,4.4vw,3rem);letter-spacing:.14em;text-transform:uppercase;font-weight:300;margin:0 0 .15em;line-height:1.1}
+  .ed-tag{font-style:italic;color:var(--warm);margin:0 0 1.4em;font-size:1.1rem}
+  .ed-meta{font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 1.6em}
+  .ed-head h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:.35em}
+  .ed-by{font-family:var(--sans);color:var(--muted);letter-spacing:.06em;margin:0}
+  .ed-hero-wrap{max-width:980px;margin:40px auto 0;padding:0 24px}
+  .ed-hero{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .ed-body{padding-top:56px;padding-bottom:72px}
+  .ed-body p,.ed-close p{font-size:1.14rem;line-height:1.85;color:var(--text);margin:0 0 1.35em}
+  .ed-body .ed-lead{font-size:1.32rem;color:#fff}
+  .ed-body h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:2.4em 0 .7em}
+  .ed-body h2:first-of-type{margin-top:1.6em}
+  .ed-kicker{margin:2.8em 0 .4em}
+  .ed-kicker + h2{margin-top:0}
+  .ed-pq{margin:2em 0;padding:6px 0 6px 26px;border-left:3px solid var(--gold);font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.4;font-style:italic;color:#fff}
+  .ed-challenge{padding:72px 0;background:linear-gradient(135deg,#f4a261 0%,#e9c46a 50%,#daa520 100%)}
+  .ed-challenge h2{color:var(--navy);text-align:center;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 .8em}
+  .ed-challenge p{color:var(--navy);font-size:1.15rem;line-height:1.8;margin:0 0 1.2em}
+  .ed-challenge p:last-child{margin-bottom:0}
+  .ed-question{padding:84px 0;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.1));border-bottom:1px solid var(--line)}
+  .ed-label{font-family:var(--sans);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--warm);margin:0 0 1.4rem}
+  .ed-q{position:relative;margin:0;padding-top:34px;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.35;font-style:italic;color:#fff}
+  .ed-question .ed-q::before{content:"\201C";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:4.5rem;line-height:1;color:var(--gold);font-style:normal}
+  .ed-close{padding-top:64px;padding-bottom:84px}
+  .ed-sign{margin:2rem 0 2.6rem}
+  .ed-sign strong{display:block;font-size:1.5rem;font-weight:400;font-style:italic;color:#fff}
+  .ed-sign span{font-family:var(--sans);font-size:.85rem;letter-spacing:.04em;color:var(--muted)}
+  .ed-outro,.ed-sub{padding:34px 26px;margin:0 0 28px}
+  .ed-outro p{margin:0 0 .6em}
+  .ed-outro .ed-outro-title{font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300;margin:0 0 .2em}
+  .ed-outro .ed-outro-sub{font-size:1.15rem;color:#fff;font-style:italic}
+  .ed-sub h2{font-size:clamp(1.3rem,3vw,1.8rem)}
+  .ed-actions{margin-top:44px}
+  @media (max-width:780px){.ed-head{padding-top:44px}.ed-challenge,.ed-question{padding:56px 0}.ed-pq{padding-left:18px}}
+  @media print{
+    header.site,footer.site,.skip,.ed-actions,.ed-sub{display:none!important}
+    html,body{background:#fff!important}
+    .ed h1,.ed h2,.ed p,.ed blockquote,.ed time,.ed strong,.ed span,.ed a{color:#111!important;-webkit-text-fill-color:#111!important;background:none!important}
+    .ed-challenge{background:#e9c46a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .ed-question{background:none}
+    .ed-hero{box-shadow:none}
+    .ed-body p,.ed-close p{font-size:11.5pt}
+  }
+</style>

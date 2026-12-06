@@ -33,12 +33,15 @@ const jsonld = await pageJsonLd("newsletter", Astro.site!);
         {p.editions.items.map((e) => (
           <article class="card reveal" style="display:flex;flex-direction:column;gap:22px">
             {e.image
-              ? <Img image={e.image} widths={[480, 800, 1200]} sizes="(max-width: 860px) 90vw, 770px" style="display:block;width:100%;height:auto;border-radius:14px" />
+              ? (e.href
+                ? <a href={e.href} tabindex="-1" aria-hidden="true"><Img image={e.image} widths={[480, 800, 1200]} sizes="(max-width: 860px) 90vw, 770px" style="display:block;width:100%;height:auto;border-radius:14px" /></a>
+                : <Img image={e.image} widths={[480, 800, 1200]} sizes="(max-width: 860px) 90vw, 770px" style="display:block;width:100%;height:auto;border-radius:14px" />)
               : <div aria-hidden="true" style="aspect-ratio:21/9;border-radius:14px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:2.6rem;color:var(--gold)">{e.number}</div>}
             <div>
               <span class="meta">{p.editions.label} {e.number} · {e.date}</span>
-              <h3>{e.title}</h3>
+              <h3>{e.href ? <a href={e.href} style="color:inherit;text-decoration:none">{e.title}</a> : e.title}</h3>
               <p>{e.text}</p>
+              {e.href && <div class="btns"><a class="btn btn-primary btn-sm" href={e.href}>Read this edition</a></div>}
             </div>
           </article>
         ))}
