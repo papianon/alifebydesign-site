@@ -90,10 +90,10 @@ export function ldJson(nodes: object[]): string {
 
 // ---------- page assembler (called by the Layout)
 
-export type PageKey = 'home' | 'about' | 'speaking' | 'coaching' | 'book' | 'yoga-challenge' | 'resources' | 'testimonials' | 'contact' | 'privacy';
+export type PageKey = 'home' | 'about' | 'speaking' | 'coaching' | 'book' | 'yoga-challenge' | 'resources' | 'testimonials' | 'newsletter' | 'contact' | 'privacy';
 const PATHS: Record<PageKey, string> = {
   home: '/', about: '/about', speaking: '/speaking', coaching: '/coaching', book: '/book',
-  'yoga-challenge': '/yoga-challenge', resources: '/resources', testimonials: '/testimonials', contact: '/contact', privacy: '/privacy',
+  'yoga-challenge': '/yoga-challenge', resources: '/resources', testimonials: '/testimonials', newsletter: '/newsletter', contact: '/contact', privacy: '/privacy',
 };
 
 async function absImage(key: keyof typeof images, base: string): Promise<string> {
