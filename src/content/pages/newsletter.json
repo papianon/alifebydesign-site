@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "The Sunday Perspective | Derek McNulty, A Life by Design",
+    "description": "A few minutes every Sunday to challenge your assumptions, explore new perspectives and live a little more deliberately."
+  },
+  "hero": {
+    "eyebrow": "Newsletter",
+    "heading": "The Sunday {Perspective}",
+    "subheading": "A different way of seeing the world",
+    "text": "A few minutes every Sunday to challenge your assumptions, explore new perspectives and live a little more deliberately.",
+    "subscribe": {
+      "label": "Subscribe for free",
+      "href": "/contact?reason=newsletter"
+    },
+    "slogan": "One perspective. Every Sunday. No noise."
+  },
+  "editions": {
+    "eyebrow": "Past editions",
+    "heading": "Editions",
+    "label": "Edition",
+    "items": [
+      {
+        "number": "001",
+        "date": "December 6, 2026",
+        "title": "Love the Paddling, Not Just the Wave",
+        "text": "What if happiness isn't something we achieve, but something we learn to experience along the way? In this inaugural edition of The Sunday Perspective, Derek McNulty explores how a simple shift in awareness can transform our everyday lives, unlock creativity in the workplace and help us find joy in the journey rather than just the destination."
+      }
+    ]
+  }
+}

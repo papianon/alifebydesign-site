@@ -181,6 +181,15 @@ const testimonialsPage = page('testimonials', z.object({
   closing: z.object({ heading: text(80), text: text(200), ctas: z.array(cta).max(3) }).strict(),
 }).strict());
 
+const newsletterPage = page('newsletter', z.object({
+  seo,
+  hero: z.object({ eyebrow: text(40), heading: rich(60), subheading: text(80), text: text(300), subscribe: cta, slogan: text(80) }).strict(),
+  editions: z.object({
+    eyebrow: text(40), heading: text(40), label: text(20),
+    items: z.array(z.object({ number: text(6), date: text(30), title: text(80), text: text(600) }).strict()).min(1).max(30),
+  }).strict(),
+}).strict());
+
 const privacy = page('privacy', z.object({
   seo, heading: text(40), paragraphs: paragraphs(10, 1200),
 }).strict());
@@ -236,6 +245,6 @@ const yogaSessions = defineCollection({
 });
 
 export const collections = {
-  site, home, about, speaking, coaching, book, yogaChallenge, resources, testimonialsPage, contact, privacy,
+  site, home, about, speaking, coaching, book, yogaChallenge, resources, testimonialsPage, newsletterPage, contact, privacy,
   videos, talks, shorts, keynotes, testimonials, yogaSessions,
 };
