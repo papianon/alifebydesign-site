@@ -32,6 +32,16 @@ const jsonld = await pageJsonLd("yoga-challenge", Astro.site!);
   </section>
   <section class="tight">
     <div class="wrap">
+      <div class="center narrow" style="margin:0 auto 24px">
+        <span class="eyebrow">{p.intro.eyebrow}</span>
+        <h2>{p.intro.heading}</h2>
+        <p>{p.intro.text}</p>
+      </div>
+      <div class="reveal" style="max-width:720px;margin:0 auto"><YouTube id={p.intro.video} title={p.intro.label} /></div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
       <div class="disclaimer" style="margin-bottom:26px"><b>{p.disclaimer.lead}</b> {p.disclaimer.text} <a {...linkAttrs(p.disclaimer.full.href, L)}>{p.disclaimer.full.label}</a>
         <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer;color:var(--text)"><input type="checkbox" id="agree" /> {p.disclaimer.agree}</label>
         <span id="agreeHint" style="display:none;color:var(--warm);margin-top:6px">{p.disclaimer.hint}</span></div>

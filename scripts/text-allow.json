@@ -2,7 +2,8 @@
   "_note": "Intended text changes vs reference/v3.html. Keys: 'page /path', 'header', 'footer'. Types: add, del, altAdd, altDel. Each entry is matched as a substring of the differing run. Keep this list short and explain each.",
   "page /yoga": {
     "add": [
-      "Read the full disclaimer"
+      "Read the full disclaimer",
+      "Meet your yoga instructor A word from Sarah Sarah, your yoga instructor, says a few words about the 90-day program."
     ]
   },
   "page /": {

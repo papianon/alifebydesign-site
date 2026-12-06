@@ -146,6 +146,7 @@ const yogaChallenge = page('yoga-challenge', z.object({
   seo,
   hero: z.object({ eyebrow: text(60), heading: rich(80), lede: rich(300), text: rich(400) }).strict(),
   fromBook: quoteBlock,
+  intro: z.object({ eyebrow: text(60), heading: text(80), text: text(200), video: z.string().regex(YT_ID), label: text(100) }).strict(),
   disclaimer: z.object({ lead: text(40), text: text(400), agree: text(80), hint: text(100), full: cta }).strict(),
   dayLabel: text(10),
   more: rich(300),
