@@ -83,6 +83,10 @@
       }
     ]
   },
+  "testimonials": {
+    "eyebrow": "In their words",
+    "heading": "What mentoring looks like"
+  },
   "form": {
     "eyebrow": "Start here",
     "heading": "What's on your mind?",

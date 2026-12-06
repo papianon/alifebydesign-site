@@ -123,6 +123,7 @@ const coaching = page('coaching', z.object({
     items: z.array(z.object({ num: text(4), heading: text(60), text: text(200), focus: z.array(text(40)).max(4) }).strict()).min(1).max(3),
   }).strict(),
   steps: z.object({ eyebrow: text(60), heading: text(80), items: z.array(z.object({ heading: text(60), text: text(300) }).strict()).max(5) }).strict(),
+  testimonials: z.object({ eyebrow: text(60), heading: text(80) }).strict(),
   form: z.object({
     eyebrow: text(40), heading: text(80), text: text(200), fromVideo: quoteBlock,
     nameLabel: text(40), emailLabel: text(40), topicsLabel: text(60), topics: z.array(text(40)).max(10),
@@ -219,6 +220,7 @@ const testimonials = defineCollection({
     }).strict().optional(),
     logo: z.string().regex(/^\/img\/testimonials\/[a-z0-9-]+\.(jpg|webp|png)$/).optional(),
     speaking: z.boolean().optional(),
+    coaching: z.boolean().optional(),
   }).strict().refine((t) => !!(t.quote || t.fbVideo), 'a testimonial needs a quote or a video'),
 });
 

@@ -9,11 +9,13 @@ import VideoBlock from "../components/VideoBlock.astro";
 import YouTube from "../components/YouTube.astro";
 import FromBook from "../components/FromBook.astro";
 import Social from "../components/Social.astro";
+import Testimonial from "../components/Testimonial.astro";
 import { getSiteData, linkAttrs } from "../lib/site";
 import { pageJsonLd } from "../lib/jsonld";
 const site = await getSiteData();
 const L = site.links as Record<string, string>;
 const p = (await getEntry("coaching", "coaching"))!.data;
+const testimonials = (await getCollection("testimonials")).filter((t) => t.data.coaching).sort((a, b) => a.data.order - b.data.order);
 const jsonld = await pageJsonLd("coaching", Astro.site!);
 ---
 <Layout title={p.seo.title} description={p.seo.description} ogImage="hero" jsonld={jsonld}>
@@ -56,6 +58,17 @@ const jsonld = await pageJsonLd("coaching", Astro.site!);
       <div class="steps" style="margin-top:24px">{p.steps.items.map((s) => <div class="step reveal"><h3>{s.heading}</h3><p>{s.text}</p></div>)}</div>
     </div>
   </section>
+  {testimonials.length > 0 && (
+  <section>
+    <div class="wrap">
+      <div class="center narrow" style="margin:0 auto 34px">
+        <span class="eyebrow">{p.testimonials.eyebrow}</span>
+        <h2>{p.testimonials.heading}</h2>
+      </div>
+      <div class:list={["testi-list", { solo: testimonials.length === 1 }]}>{testimonials.map((t) => <Testimonial t={t.data} />)}</div>
+    </div>
+  </section>
+  )}
   <section class="band" id="coach-form">
     <div class="wrap split">
       <div class="reveal">
