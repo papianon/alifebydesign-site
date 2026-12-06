@@ -12,7 +12,7 @@ import { z } from 'astro/zod';
 
 // ---------- shared rules
 export const IMAGE_KEYS = ['hero', 'hero_sm', 'about', 'speak', 'puzzle', 'book_cover', 'yogi_logo'] as const;
-export const LINK_KEYS = ['amazon', 'kit', 'schedule', 'eyj', 'eyjYoutube', 'eyjDisclaimer', 'youtube', 'youtubeShorts'] as const;
+export const LINK_KEYS = ['amazon', 'kitOneSheet', 'kitPortfolio', 'schedule', 'eyj', 'eyjYoutube', 'eyjDisclaimer', 'youtube', 'youtubeShorts'] as const;
 const ALLOWED_HOSTS = [
   'www.amazon.com', 'amazon.com', 'alifebydesign.online', 'everydayyogijourney.com', 'www.youtube.com', 'youtube.com',
   'www.instagram.com', 'www.facebook.com', 'www.linkedin.com', 'www.tiktok.com', 'calendly.com',
@@ -63,7 +63,7 @@ const site = defineCollection({
       copyright: text(80), privacy: cta,
     }).strict(),
     links: z.object({
-      amazon: https, kit: z.string().regex(/^\/[a-z0-9-]+\.pdf$/), schedule: https, eyj: https, eyjYoutube: https,
+      amazon: https, kitOneSheet: z.string().regex(/^\/[a-z0-9-]+\.pdf$/), kitPortfolio: z.string().regex(/^\/[a-z0-9-]+\.pdf$/), schedule: https, eyj: https, eyjYoutube: https,
       eyjDisclaimer: https, youtube: https, youtubeShorts: https,
     }).strict(),
     socials: z.array(z.object({ name: z.enum(['YouTube', 'Instagram', 'Facebook', 'LinkedIn', 'TikTok']), url: https }).strict()).max(5),
@@ -109,7 +109,7 @@ const speaking = page('speaking', z.object({
   style: z.object({ eyebrow: text(60), heading: text(80), paragraphs: paragraphs(4), idealForLabel: text(40), idealFor: z.array(text(40)).max(12), image }).strict(),
   testimonials: z.object({ eyebrow: text(60), heading: text(60) }).strict(),
   kit: z.object({
-    eyebrow: text(60), heading: text(80), text: text(300), cta,
+    eyebrow: text(60), heading: text(80), text: text(300), ctas: z.array(cta).min(1).max(3),
     booking: z.object({ heading: text(80), text: text(200), ctas: z.array(cta).max(3) }).strict(),
   }).strict(),
   fromBook: quoteBlock,

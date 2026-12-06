@@ -51,11 +51,20 @@
     },
     {
       "meta": "Event planners",
-      "heading": "Speaker kit",
-      "text": "Bio, keynotes and audiences in one PDF.",
+      "heading": "Speaker one-sheet",
+      "text": "Bio, keynotes and audiences at a glance. PDF.",
       "cta": {
         "label": "Download PDF",
-        "href": "link:kit"
+        "href": "link:kitOneSheet"
+      }
+    },
+    {
+      "meta": "Event planners",
+      "heading": "Speaker portfolio",
+      "text": "The full speaker portfolio. PDF.",
+      "cta": {
+        "label": "Download PDF",
+        "href": "link:kitPortfolio"
       }
     }
   ],

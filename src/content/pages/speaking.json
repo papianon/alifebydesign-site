@@ -14,8 +14,12 @@
         "href": "/contact?reason=speaking"
       },
       {
-        "label": "Download the speaker kit",
-        "href": "link:kit"
+        "label": "Speaker one-sheet (PDF)",
+        "href": "link:kitOneSheet"
+      },
+      {
+        "label": "Speaker portfolio (PDF)",
+        "href": "link:kitPortfolio"
       }
     ],
     "video": {
@@ -72,12 +76,18 @@
   },
   "kit": {
     "eyebrow": "For event planners",
-    "heading": "The speaker kit",
-    "text": "Bio, signature keynotes, audiences and contact details in one short PDF. Share it with your committee, read it on your own time, and reach out when you're ready to talk dates.",
-    "cta": {
-      "label": "Download the speaker kit (PDF)",
-      "href": "link:kit"
-    },
+    "heading": "The speaker package",
+    "text": "A quick one-sheet and a full speaker portfolio: bio, signature keynotes, audiences and contact details. Share them with your committee, read them on your own time, and reach out when you're ready to talk dates.",
+    "ctas": [
+      {
+        "label": "Download the one-sheet (PDF)",
+        "href": "link:kitOneSheet"
+      },
+      {
+        "label": "Download the portfolio (PDF)",
+        "href": "link:kitPortfolio"
+      }
+    ],
     "booking": {
       "heading": "Bring Derek to your event",
       "text": "Conferences, universities, corporate retreats and community events.",

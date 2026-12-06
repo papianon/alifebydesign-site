@@ -74,11 +74,21 @@
     {
       "category": "read",
       "icon": "📄",
-      "title": "Speaker kit",
-      "text": "Bio, signature keynotes and audiences for event planners. PDF.",
+      "title": "Speaker one-sheet",
+      "text": "Derek at a glance for event planners: bio, keynotes and audiences. PDF.",
       "cta": {
         "label": "Download",
-        "href": "link:kit"
+        "href": "link:kitOneSheet"
+      }
+    },
+    {
+      "category": "read",
+      "icon": "📄",
+      "title": "Speaker portfolio",
+      "text": "The full speaker portfolio: talks, topics, audiences and more. PDF.",
+      "cta": {
+        "label": "Download",
+        "href": "link:kitPortfolio"
       }
     },
     {

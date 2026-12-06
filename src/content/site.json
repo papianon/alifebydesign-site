@@ -71,8 +71,12 @@
           "href": "link:amazon"
         },
         {
-          "label": "Speaker kit (PDF)",
-          "href": "link:kit"
+          "label": "Speaker one-sheet (PDF)",
+          "href": "link:kitOneSheet"
+        },
+        {
+          "label": "Speaker portfolio (PDF)",
+          "href": "link:kitPortfolio"
         },
         {
           "label": "everydayyogijourney.com",
@@ -100,7 +104,8 @@
   },
   "links": {
     "amazon": "https://www.amazon.com/dp/B0FYHVR348",
-    "kit": "/speaker-kit.pdf",
+    "kitOneSheet": "/speaker-one-sheet.pdf",
+    "kitPortfolio": "/speaker-portfolio.pdf",
     "schedule": "https://calendly.com/derekmcnulty/30min",
     "eyj": "https://everydayyogijourney.com",
     "eyjYoutube": "https://www.youtube.com/@everydayyogijourney",
