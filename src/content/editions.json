@@ -1,0 +1,78 @@
+[
+  {
+    "id": "sunday-perspective-001",
+    "number": "001",
+    "date": "December 6, 2026",
+    "isoDate": "2026-12-06",
+    "title": "Love the Paddling, Not Just the Wave",
+    "description": "What if happiness isn't something we achieve, but something we learn to experience along the way? Edition 001 of The Sunday Perspective by Derek McNulty.",
+    "author": "Derek McNulty",
+    "image": {
+      "key": "sunday_001",
+      "alt": "Featured image for Edition 001: Love the Paddling, Not Just the Wave"
+    },
+    "intro": [
+      "Good morning, and welcome to the very first edition of The Sunday Perspective.",
+      "Each Sunday, I invite you to spend a few minutes with me exploring a different way of seeing the world. Not necessarily to change what you do, but perhaps to change how you experience what you do."
+    ],
+    "sections": [
+      {
+        "heading": "The pursuit of the wave",
+        "blocks": [
+          { "type": "p", "text": "Imagine a surfer heading out into the ocean. He paddles through the breaking waves, finds his position, waits, watches the horizon and eventually catches a wave." },
+          { "type": "p", "text": "For a few glorious seconds, everything comes together. Then he paddles out again." },
+          { "type": "p", "text": "Now imagine that this surfer dislikes paddling. He resents the waiting. He becomes frustrated when the waves aren't quite right." },
+          { "type": "p", "text": "How much of his surfing experience is he actually enjoying? More importantly, how many of us are living our lives exactly this way?" },
+          { "type": "p", "text": "We look forward to Friday. We count the days until our vacation. We anticipate the promotion, the new house, the next relationship or the achievement of some carefully constructed goal." },
+          { "type": "p", "text": "And somewhere along the way, the time between these experiences becomes something to endure." },
+          { "type": "quote", "text": "We have inadvertently designed a life in which happiness is intermittent." }
+        ]
+      },
+      {
+        "heading": "Happiness is not a destination",
+        "blocks": [
+          { "type": "p", "text": "There is nothing wrong with pursuing extraordinary experiences. I have spent much of my life doing precisely that." },
+          { "type": "p", "text": "But what if the extraordinary didn't have to come at the expense of the ordinary?" },
+          { "type": "p", "text": "What if making your morning coffee, driving to work, preparing a meal or learning a new skill could become enjoyable experiences in their own right?" },
+          { "type": "quote", "text": "The circumstances need not change. Only our relationship with them." },
+          { "type": "p", "text": "Of course, knowing that what we are doing today is taking us in the direction we wish to go makes it considerably easier to enjoy the journey. This is where living a life by design comes into play. When we consciously establish our direction, we can relax into the present moment, comfortable in the knowledge that we are moving toward the future we have envisioned. We no longer need to postpone our happiness until we arrive. We have given ourselves permission to be happy now." },
+          { "type": "p", "text": "When we learn to enjoy the process, achieving the goal becomes a wonderful addition to an already enjoyable life, rather than a temporary escape from one we are tolerating." },
+          { "type": "quote", "text": "Don't spend your life waiting for the moments that make life worth living." }
+        ]
+      },
+      {
+        "kicker": "The Workplace Perspective",
+        "heading": "Could enjoyment be a productivity tool?",
+        "blocks": [
+          { "type": "p", "text": "Consider the implications of this philosophy within an organization." },
+          { "type": "p", "text": "When employees view their daily responsibilities merely as obstacles between arriving at work and going home, their attention naturally shifts toward getting through the day." },
+          { "type": "p", "text": "But when we become genuinely engaged in the process, something interesting can happen." },
+          { "type": "p", "text": "Curiosity returns. We notice opportunities for improvement. We become more receptive to new ideas and create the conditions in which creativity and flow can emerge." },
+          { "type": "p", "text": "Enjoyment and productivity need not be competing objectives. Perhaps one can help facilitate the other." }
+        ]
+      }
+    ],
+    "challenge": [
+      "This week, identify one ordinary activity that you habitually rush through, resent or simply tolerate.",
+      "Don't change the activity. Instead, explore whether you can change your experience of it. Become curious about it. Give it your attention. Discover something within it that you hadn't noticed before.",
+      "You may find that a small change in perspective creates a surprisingly large change in your day.",
+      "Rather than seeking new resources to find happiness, become more resourceful with what you already have. Happiness need not wait."
+    ],
+    "question": "How much more of your life would you enjoy if you stopped waiting for the wave?",
+    "closing": [
+      "Thank you for sharing a little of your Sunday with me.",
+      "Until next week, enjoy the paddling."
+    ],
+    "signoff": {
+      "name": "Derek McNulty",
+      "roles": "Author | Speaker | Mentor | Workshop Facilitator"
+    },
+    "outro": {
+      "title": "A Life by Design",
+      "subtitle": "Wake Up to Your Purpose",
+      "text": "Explore the book, speaking, workshops and mentoring.",
+      "site": "alifebydesign.online",
+      "tagline": "Live deliberately. Live consciously. Live by design."
+    }
+  }
+]

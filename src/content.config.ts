@@ -186,9 +186,33 @@ const newsletterPage = page('newsletter', z.object({
   hero: z.object({ eyebrow: text(40), heading: rich(60), subheading: text(80), text: text(300), subscribe: cta, slogan: text(80) }).strict(),
   editions: z.object({
     eyebrow: text(40), heading: text(40), label: text(20),
-    items: z.array(z.object({ number: text(6), date: text(30), title: text(80), text: text(600), image: image.optional() }).strict()).min(1).max(30),
+    items: z.array(z.object({ number: text(6), date: text(30), title: text(80), text: text(600), image: image.optional(), href: href.optional() }).strict()).min(1).max(30),
   }).strict(),
 }).strict());
+
+// One entry per issue of The Sunday Perspective; rendered by src/components/Edition.astro on its own page /<id>.
+const editions = defineCollection({
+  loader: file('src/content/editions.json'),
+  schema: z.object({
+    id: z.string().regex(/^sunday-perspective-\d{3}$/), number: z.string().regex(/^\d{3}$/),
+    date: text(30), isoDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    title: text(80), description: text(200), author: text(60), image,
+    pdf: z.string().regex(/^\/[a-z0-9-]+\.pdf$/).optional(),
+    intro: z.array(text(1500)).min(1).max(6),
+    sections: z.array(z.object({
+      kicker: text(60).optional(), heading: text(100),
+      blocks: z.array(z.discriminatedUnion('type', [
+        z.object({ type: z.literal('p'), text: text(1500) }).strict(),
+        z.object({ type: z.literal('quote'), text: text(300) }).strict(),
+      ])).min(1).max(30),
+    }).strict()).min(1).max(8),
+    challenge: z.array(text(1500)).min(1).max(6),
+    question: text(300),
+    closing: z.array(text(300)).min(1).max(4),
+    signoff: z.object({ name: text(60), roles: text(120) }).strict(),
+    outro: z.object({ title: text(60), subtitle: text(80), text: text(200), site: text(60), tagline: text(120) }).strict(),
+  }).strict(),
+});
 
 const privacy = page('privacy', z.object({
   seo, heading: text(40), paragraphs: paragraphs(10, 1200),
@@ -246,5 +270,5 @@ const yogaSessions = defineCollection({
 
 export const collections = {
   site, home, about, speaking, coaching, book, yogaChallenge, resources, testimonialsPage, newsletterPage, contact, privacy,
-  videos, talks, shorts, keynotes, testimonials, yogaSessions,
+  videos, talks, shorts, keynotes, testimonials, yogaSessions, editions,
 };
