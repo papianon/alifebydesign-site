@@ -15,7 +15,7 @@ export const IMAGE_KEYS = ['hero', 'hero_sm', 'about', 'speak', 'puzzle', 'book_
 export const LINK_KEYS = ['amazon', 'kit', 'schedule', 'eyj', 'eyjYoutube', 'eyjDisclaimer', 'youtube', 'youtubeShorts'] as const;
 const ALLOWED_HOSTS = [
   'www.amazon.com', 'amazon.com', 'alifebydesign.online', 'everydayyogijourney.com', 'www.youtube.com', 'youtube.com',
-  'www.instagram.com', 'www.facebook.com', 'www.linkedin.com', 'www.tiktok.com',
+  'www.instagram.com', 'www.facebook.com', 'www.linkedin.com', 'www.tiktok.com', 'calendly.com',
 ];
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 const NO_HTML = (s: string) => !/[<>]/.test(s);

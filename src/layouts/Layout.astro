@@ -128,6 +128,20 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path === href)
     var els=document.querySelectorAll(".reveal");
     if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}
     else els.forEach(function(el){el.classList.add("in")});
+    // Booking links (site.json links.schedule = Derek's Calendly): open Calendly as a pop-up over the page. Calendly's script
+    // and stylesheet load only on the first click, so pages stay light. If it can't load within 6 s (blocked, offline),
+    // the link opens Calendly in a new tab instead, as it did before.
+    var CAL_JS="https://assets.calendly.com/assets/external/widget.js",CAL_CSS="https://assets.calendly.com/assets/external/widget.css",calP=null;
+    function loadCal(){if(window.Calendly)return Promise.resolve();if(calP)return calP;
+      calP=new Promise(function(ok,no){var l=document.createElement("link");l.rel="stylesheet";l.href=CAL_CSS;document.head.appendChild(l);
+        var s=document.createElement("script");s.src=CAL_JS;s.async=true;s.onload=function(){window.Calendly?ok():no()};s.onerror=no;document.head.appendChild(s);
+        setTimeout(no,6000)}).catch(function(e){calP=null;throw e});return calP}
+    document.addEventListener("click",function(e){
+      var a=e.target.closest&&e.target.closest('a[href^="https://calendly.com/"]');
+      if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();var url=a.href;
+      loadCal().then(function(){window.Calendly.initPopupWidget({url:url});},function(){window.open(url,"_blank","noopener")});
+    });
     // Contact form: pre-tick the reason from ?reason=…
     var r=new URLSearchParams(location.search).get("reason");
     if(r)document.querySelectorAll('#reasons input[value="'+r.replace(/[^a-z]/g,"")+'"]').forEach(function(i){i.checked=true});
