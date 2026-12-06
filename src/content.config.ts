@@ -138,6 +138,7 @@ const book = page('book', z.object({
   chapters: z.object({ eyebrow: text(60), heading: text(80), items: z.array(rich(80)).length(23), note: text(100) }).strict(),
   // pull quotes must be verbatim and carry their source (not displayed)
   quotes: z.array(z.object({ text: text(200), source: text(200) }).strict()).max(6),
+  testimonials: z.object({ eyebrow: text(60), heading: text(80) }).strict(),
   cta,
 }).strict());
 
@@ -221,6 +222,7 @@ const testimonials = defineCollection({
     logo: z.string().regex(/^\/img\/testimonials\/[a-z0-9-]+\.(jpg|webp|png)$/).optional(),
     speaking: z.boolean().optional(),
     coaching: z.boolean().optional(),
+    book: z.boolean().optional(),
   }).strict().refine((t) => !!(t.quote || t.fbVideo), 'a testimonial needs a quote or a video'),
 });
 

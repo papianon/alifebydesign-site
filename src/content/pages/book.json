@@ -93,6 +93,10 @@
       "source": "A Life by Design, Ch 23, p.243"
     }
   ],
+  "testimonials": {
+    "eyebrow": "In their words",
+    "heading": "What readers say"
+  },
   "cta": {
     "label": "Get the book on Amazon",
     "href": "link:amazon"
