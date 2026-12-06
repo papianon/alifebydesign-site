@@ -6,7 +6,8 @@ import speak from "../assets/img/speak.jpg";
 import puzzle from "../assets/img/puzzle.jpg";
 import bookCover from "../assets/img/book-cover.jpg";
 import yogiLogo from "../assets/img/yogi-logo.jpg";
+import sunday001 from "../assets/img/sunday-001.jpg";
 
-export const images = { hero, hero_sm: heroSm, about, speak, puzzle, book_cover: bookCover, yogi_logo: yogiLogo } as const;
+export const images = { hero, hero_sm: heroSm, about, speak, puzzle, book_cover: bookCover, yogi_logo: yogiLogo, sunday_001: sunday001 } as const;
 export type ImageKey = keyof typeof images;
 export const imageKeys = Object.keys(images) as [ImageKey, ...ImageKey[]];
