@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/speaker-kit.pdf",
+      "source": "/speaker-(one-sheet|portfolio).pdf",
       "headers": [
         {
           "key": "Cache-Control",
@@ -13,5 +13,12 @@
       ]
     }
   ],
-  "buildCommand": "node scripts/check-content.mjs && astro build"
+  "buildCommand": "node scripts/check-content.mjs && astro build",
+  "redirects": [
+    {
+      "source": "/speaker-kit.pdf",
+      "destination": "/speaking#speaker-package",
+      "permanent": false
+    }
+  ]
 }
