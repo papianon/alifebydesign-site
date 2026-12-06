@@ -36,5 +36,13 @@
     "role": "Director of Operations and Leadership & Talent Development, Summit Ridge Leadership",
     "quote": "Derek and I know each other from Toastmasters. I don’t say this lightly: he’s one of the best presenters I’ve seen. He’s polished and engaging, and he has a real zest for life that gets a room going. Fun fact: he holds the most ribbons/awards won in our club! He also has hands-on experience in general contracting and as a building inspector, among countless other life experiences that contribute to his credibility and overall perspective on life.",
     "speaking": true
+  },
+  {
+    "id": "heather-hines-book",
+    "order": 5,
+    "name": "Heather Hines",
+    "role": "Reader, A Life by Design",
+    "quote": "Derek’s book is brilliantly laid out. The first section helps you recognize the tools you already have but may be unaware of or using in ways that work against you. The second section shows you how to take that understanding and actually use it to design the life you want. It goes beyond simply changing your habits. It changes the way you see life and what you realize is possible.",
+    "book": true
   }
 ]
