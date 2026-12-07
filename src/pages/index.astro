@@ -20,7 +20,7 @@ const jsonld = await pageJsonLd("home", Astro.site!);
       <div>
         <span class="eyebrow">{p.hero.eyebrow}</span>
         <h1><Rich text={p.hero.heading} links={L} /></h1>
-        <p class="lede">{p.hero.lede}</p>
+        {p.hero.lede.split(/\n\n/).map((t) => <p class="lede">{t}</p>)}
         <div class="roles">{p.hero.roles.map((r) => <span class="tag">{r}</span>)}</div>
         <Ctas ctas={p.hero.ctas} links={L} />
       </div>
