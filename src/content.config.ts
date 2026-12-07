@@ -86,7 +86,6 @@ const home = page('home', z.object({
       image: image.optional(), icon: z.string().max(4).optional(),
     }).strict().refine((w) => !!w.image !== !!w.icon, 'exactly one of image or icon')).min(1).max(4),
   }).strict(),
-  featured: z.object({ eyebrow: text(60), heading: text(80), text: rich(300), cta, video: videoRef }).strict(),
   newsletter: z.object({ eyebrow: text(60), heading: text(80), text: text(200), cta }).strict(),
 }).strict());
 
