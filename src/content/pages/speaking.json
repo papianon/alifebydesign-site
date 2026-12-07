@@ -78,8 +78,9 @@
   },
   "kit": {
     "eyebrow": "For event planners",
-    "heading": "The speaker package",
-    "text": "A quick one-sheet and a full speaker portfolio: bio, signature keynotes, audiences and contact details. Share them with your committee, read them on your own time, and reach out when you're ready to talk dates.",
+    "heading": "Speaker resources",
+    "text": "Everything you need to consider Derek for your next event. Download his speaker one-sheet or comprehensive speaking portfolio, featuring his biography, signature keynotes, workshops, speaking style and audience applications.",
+    "text2": "Whether you are planning a conference, corporate retreat, university event or leadership development program, these resources are designed to make your selection process easier.",
     "ctas": [
       {
         "label": "Download the one-sheet (PDF)",
