@@ -29,13 +29,17 @@
     }
   },
   "question": {
-    "eyebrow": "Let me ask you something",
-    "quote": "“Are you happy?”",
+    "eyebrow": "Let me ask you something.",
+    "quote": "Are you happy?",
     "paragraphs": [
-      "Not busy. Not fine. Happy. I had to ask myself that after years of what looked like success: houses, cars, even an airplane. They were real achievements, and they weren't fulfilling. So I asked a better question: *what makes me feel deeply alive?*",
-      "The answer turned out to be understanding life itself. What actually makes people happy, and why so many of us drift away from it. Everything on this site comes from that question."
+      "Not successful. Not comfortable. Not busy. Happy.",
+      "For years, I pursued what many of us are conditioned to believe will bring us happiness. The houses, the cars, even an airplane. I enjoyed those achievements, but somewhere along the way, I began to question the relationship between achievement and happiness.",
+      "What if happiness isn't something we need to pursue, find or achieve? What if it is already within us, waiting to be uncovered once we remove the unnecessary suffering we unknowingly bring into our lives?",
+      "That question led me on an extraordinary journey of discovery into human nature, the way we think, the beliefs we inherit, and the extraordinary possibilities that open up when we become more aware of how we experience life.",
+      "Everything you'll find on this website grew out of that exploration.",
+      "Perhaps the secret to happiness lies not in what we add to our lives, but in what we learn to let go of."
     ],
-    "sign": "Think about that. Then come and have a look around.",
+    "sign": "Come on in. Let's explore.",
     "video": {
       "video": "_RXNuVZeHpI",
       "label": "Welcome to A Life by Design",
