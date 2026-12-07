@@ -81,12 +81,12 @@
   "ways": {
     "eyebrow": "Four ways in",
     "heading": "Where would you like to begin?",
-    "intro": "Pick the door that fits where you are today. They all lead to the same place.",
+    "intro": "Four different experiences. One underlying philosophy. Choose what resonates with you.",
     "items": [
       {
         "num": "01 · Speaking",
         "heading": "On stage",
-        "text": "Stories, humor and a few uncomfortable questions about the assumptions we carry. Keynotes and workshops.",
+        "text": "Stories, science, humor and thought-provoking questions that invite us to reconsider what we think we know about life. Keynotes and interactive workshops.",
         "go": "See Derek speak →",
         "href": "/speaking",
         "image": {
@@ -97,7 +97,7 @@
       {
         "num": "02 · Coaching",
         "heading": "One conversation",
-        "text": "Sometimes a different perspective is all it takes to change direction. Let's talk.",
+        "text": "Sometimes we don't need more answers. We simply need a different way of seeing. A conversation can open up possibilities we never knew existed.",
         "go": "Start a conversation →",
         "href": "/coaching",
         "image": {
@@ -108,7 +108,7 @@
       {
         "num": "03 · The Book",
         "heading": "The foundation",
-        "text": "The philosophy, the science and the practice behind everything I teach. Not just another self-help book.",
+        "text": "An exploration of the human experience, the tools we already possess and how understanding them allows us to live by design rather than by accident.",
         "go": "Explore the book →",
         "href": "/book",
         "image": {
@@ -119,7 +119,7 @@
       {
         "num": "04 · Everyday Yogi Journey",
         "heading": "On the mat",
-        "text": "A free 90-day yoga challenge that puts the book into your body, one day at a time.",
+        "text": "A free 90-day yoga journey that brings awareness, balance and the connection between mind, body and spirit into everyday life.",
         "go": "Start Day 1 →",
         "href": "/yoga-challenge",
         "image": {
