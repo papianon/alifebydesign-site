@@ -83,19 +83,7 @@ const jsonld = await pageJsonLd("home", Astro.site!);
     </div>
   </section>
 
-  <section>
-    <div class="wrap split">
-      <div class="reveal">
-        <span class="eyebrow">{p.featured.eyebrow}</span>
-        <h2>{p.featured.heading}</h2>
-        <p>{p.featured.text}</p>
-        <div class="btns"><Cta cta={p.featured.cta} links={L} variant="ghost" /></div>
-      </div>
-      <div class="reveal"><VideoBlock block={p.featured.video} /></div>
-    </div>
-  </section>
-
-  <section class="band center">
+  <section class="center">
     <div class="wrap narrow" style="margin:0 auto">
       <span class="eyebrow">{p.newsletter.eyebrow}</span>
       <h2>{p.newsletter.heading}</h2>
