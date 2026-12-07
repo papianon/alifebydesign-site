@@ -98,6 +98,7 @@ const jsonld = await pageJsonLd("speaking", Astro.site!);
         <span class="eyebrow">{p.kit.eyebrow}</span>
         <h2>{p.kit.heading}</h2>
         <p>{p.kit.text}</p>
+        {p.kit.text2 && <p>{p.kit.text2}</p>}
         <div class="btns">{p.kit.ctas.map((c) => <Cta cta={c} links={L} variant="ghost" />)}</div>
       </div>
       <div class="card reveal center">

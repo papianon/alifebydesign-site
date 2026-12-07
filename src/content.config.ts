@@ -109,7 +109,7 @@ const speaking = page('speaking', z.object({
   style: z.object({ eyebrow: text(60), heading: text(80), paragraphs: paragraphs(4), idealForLabel: text(40), idealFor: z.array(text(60)).max(12), image }).strict(),
   testimonials: z.object({ eyebrow: text(60), heading: text(60) }).strict(),
   kit: z.object({
-    eyebrow: text(60), heading: text(80), text: text(300), ctas: z.array(cta).min(1).max(3),
+    eyebrow: text(60), heading: text(80), text: text(300), text2: text(300).optional(), ctas: z.array(cta).min(1).max(3),
     booking: z.object({ heading: text(80), text: text(200), ctas: z.array(cta).max(3) }).strict(),
   }).strict(),
   fromBook: quoteBlock,
