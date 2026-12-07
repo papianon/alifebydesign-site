@@ -63,7 +63,7 @@ const site = defineCollection({
       copyright: text(80), privacy: cta,
     }).strict(),
     links: z.object({
-      amazon: https, kitOneSheet: z.union([z.string().regex(/^\/[a-z0-9-]+\.pdf$/), https]), kitPortfolio: z.string().regex(/^\/[a-z0-9-]+\.pdf$/), schedule: https, eyj: https, eyjYoutube: https,
+      amazon: https, kitOneSheet: z.union([z.string().regex(/^\/[a-z0-9-]+\.pdf$/), https]), kitPortfolio: z.union([z.string().regex(/^\/[a-z0-9-]+\.pdf$/), https]), schedule: https, eyj: https, eyjYoutube: https,
       eyjDisclaimer: https, youtube: https, youtubeShorts: https,
     }).strict(),
     socials: z.array(z.object({ name: z.enum(['YouTube', 'Instagram', 'Facebook', 'LinkedIn', 'TikTok']), url: https }).strict()).max(5),
