@@ -15,7 +15,7 @@ export const IMAGE_KEYS = ['hero', 'hero_sm', 'about', 'speak', 'puzzle', 'book_
 export const LINK_KEYS = ['amazon', 'kitOneSheet', 'kitPortfolio', 'schedule', 'eyj', 'eyjYoutube', 'eyjDisclaimer', 'youtube', 'youtubeShorts'] as const;
 const ALLOWED_HOSTS = [
   'www.amazon.com', 'amazon.com', 'alifebydesign.online', 'everydayyogijourney.com', 'www.youtube.com', 'youtube.com',
-  'www.instagram.com', 'www.facebook.com', 'www.linkedin.com', 'www.tiktok.com', 'calendly.com',
+  'www.instagram.com', 'www.facebook.com', 'www.linkedin.com', 'www.tiktok.com', 'calendly.com', 'drive.google.com',
 ];
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 const NO_HTML = (s: string) => !/[<>]/.test(s);
@@ -63,7 +63,7 @@ const site = defineCollection({
       copyright: text(80), privacy: cta,
     }).strict(),
     links: z.object({
-      amazon: https, kitOneSheet: z.string().regex(/^\/[a-z0-9-]+\.pdf$/), kitPortfolio: z.string().regex(/^\/[a-z0-9-]+\.pdf$/), schedule: https, eyj: https, eyjYoutube: https,
+      amazon: https, kitOneSheet: z.union([z.string().regex(/^\/[a-z0-9-]+\.pdf$/), https]), kitPortfolio: z.string().regex(/^\/[a-z0-9-]+\.pdf$/), schedule: https, eyj: https, eyjYoutube: https,
       eyjDisclaimer: https, youtube: https, youtubeShorts: https,
     }).strict(),
     socials: z.array(z.object({ name: z.enum(['YouTube', 'Instagram', 'Facebook', 'LinkedIn', 'TikTok']), url: https }).strict()).max(5),
