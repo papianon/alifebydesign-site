@@ -40,36 +40,39 @@
     },
     {
       "label": "A life of exploration",
-      "heading": "There were so many opportunities and I wanted to live them all",
+      "heading": "One life. So many ways to live it.",
       "paragraphs": [
-        "If something made me curious, I tried it:"
+        "I have always been fascinated by what life has to offer. If something made me curious, I explored it. If something captured my imagination, I pursued it. I never felt the need to define myself by any one profession, pursuit or identity."
       ],
       "lives": [
-        "electrical contractor",
-        "general contractor",
-        "structural building inspector",
-        "scuba instructor trainer",
-        "instrument-rated pilot",
-        "store owner",
-        "land developer",
-        "investor",
-        "restaurateur",
-        "sailor",
-        "marathon runner",
-        "musician",
-        "public speaker",
-        "snowboarder",
-        "mentor",
-        "coach",
-        "bar owner",
-        "triathlete",
-        "entrepreneur",
-        "lecturer",
-        "mechanic",
-        "appliance repair",
-        "A/C tech"
+        "Electrical contractor",
+        "General contractor",
+        "Structural building inspector",
+        "Scuba instructor trainer",
+        "Instrument-rated pilot",
+        "Store owner",
+        "Land developer",
+        "Investor",
+        "Restaurateur",
+        "Sailor",
+        "Marathon runner",
+        "Musician",
+        "Public speaker",
+        "Snowboarder",
+        "Mentor",
+        "Coach",
+        "Bar owner",
+        "Triathlete",
+        "Entrepreneur",
+        "Lecturer",
+        "Mechanic",
+        "Appliance repair technician",
+        "A/C technician"
       ],
-      "note": "Each one was a new lens on what a life could be."
+      "after": [
+        "Each experience offered a different lens through which to see the world, understand people and discover something about myself.",
+        "I wasn't collecting accomplishments. I was exploring the human experience."
+      ]
     },
     {
       "label": "The question",

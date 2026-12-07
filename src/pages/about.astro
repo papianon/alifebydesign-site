@@ -35,6 +35,7 @@ const jsonld = await pageJsonLd("about", Astro.site!);
           {c.stat && <p class="stat gold-text">{c.stat}</p>}
           {c.paragraphs.map((t) => <p><Rich text={t} links={L} /></p>)}
           {c.lives && <div class="lives">{c.lives.map((x) => <span>{x}</span>)}</div>}
+          {c.after && c.after.map((t) => <p><Rich text={t} links={L} /></p>)}
           {c.note && <p class="muted small">{c.note}</p>}
         </div></div>
       ))}

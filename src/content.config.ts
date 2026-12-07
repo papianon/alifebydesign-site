@@ -95,7 +95,7 @@ const about = page('about', z.object({
   hero: z.object({ eyebrow: text(60), heading: rich(100), lede: rich(300), image }).strict(),
   chapters: z.array(z.object({
     label: text(40), heading: text(80).optional(), stat: text(20).optional(),
-    paragraphs: paragraphs(10), lives: z.array(text(40)).max(30).optional(), note: text(160).optional(),
+    paragraphs: paragraphs(10), lives: z.array(text(40)).max(30).optional(), after: paragraphs(4).optional(), note: text(160).optional(),
   }).strict()).min(1).max(12),
   closing: z.object({ heading: text(80), text: text(200), ctas: z.array(cta).max(3) }).strict(),
 }).strict());
