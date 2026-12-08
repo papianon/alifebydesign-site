@@ -34,6 +34,7 @@ const jsonld = await pageJsonLd("speaking", Astro.site!);
       </div>
       <div class="reveal">
         <VideoBlock block={p.hero.video} eager />
+        <p class="muted" style="margin-top:12px">{p.hero.videoText}</p>
       </div>
     </div>
   </section>
