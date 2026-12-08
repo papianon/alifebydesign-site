@@ -1,7 +1,15 @@
 [
   {
-    "id": "master-stage-presence",
+    "id": "biggest-project-yourself",
     "order": 1,
+    "video": "sWFkt_4r24s",
+    "title": "The Biggest Project You'll Ever Build Is Yourself | A Life by Design",
+    "minutes": 3,
+    "text": "Discover how questioning inherited beliefs and living intentionally can create a happier, healthier, and more authentic life."
+  },
+  {
+    "id": "master-stage-presence",
+    "order": 2,
     "video": "XI76Hsmgzg4",
     "title": "Master Stage Presence",
     "minutes": 35,
@@ -9,7 +17,7 @@
   },
   {
     "id": "power-of-communication",
-    "order": 2,
+    "order": 3,
     "video": "DLlEg8yDtTs",
     "title": "The Power of Communication",
     "minutes": 22,
@@ -17,7 +25,7 @@
   },
   {
     "id": "lost-in-the-right-direction",
-    "order": 3,
+    "order": 4,
     "video": "QS-L_wR67l0",
     "title": "Lost in the Right Direction",
     "minutes": 19,
@@ -25,7 +33,7 @@
   },
   {
     "id": "mind-body-spirit-panel",
-    "order": 4,
+    "order": 5,
     "video": "5Y-vVaEnoj8",
     "title": "Mind, Body & Spirit",
     "minutes": 38,
