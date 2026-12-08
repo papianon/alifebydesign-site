@@ -101,7 +101,7 @@ const about = page('about', z.object({
 
 const speaking = page('speaking', z.object({
   seo,
-  hero: z.object({ eyebrow: text(40), heading: rich(80), quote: text(300), text: rich(400), ctas: z.array(cta).max(3), video: videoRef }).strict(),
+  hero: z.object({ eyebrow: text(40), heading: rich(80), quote: text(300), text: rich(400), ctas: z.array(cta).max(3), video: videoRef, videoText: text(300) }).strict(),
   talks: z.object({ eyebrow: text(60), heading: text(80), intro: text(300) }).strict(),
   shorts: z.object({ eyebrow: text(60), heading: text(80), intro: text(300), more: cta }).strict(),
   keynotes: z.object({ eyebrow: text(60), heading: text(80), intro: text(300) }).strict(),
