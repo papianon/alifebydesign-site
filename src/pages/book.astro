@@ -6,6 +6,7 @@ import Rich from "../components/Rich.astro";
 import Ctas from "../components/Ctas.astro";
 import Cta from "../components/Cta.astro";
 import YouTube from "../components/YouTube.astro";
+import VideoBlock from "../components/VideoBlock.astro";
 import FromBook from "../components/FromBook.astro";
 import Social from "../components/Social.astro";
 import Testimonial from "../components/Testimonial.astro";
@@ -30,6 +31,15 @@ const jsonld = await pageJsonLd("book", Astro.site!);
         <Ctas ctas={p.hero.ctas} links={L} />
       </div>
       <div class="reveal center"><Img image={p.hero.image} class="cover" eager widths={[360, 720]} sizes="360px" style="margin:0 auto" /></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap split wide-left">
+      <div class="reveal">
+        <h2>{p.video.heading}</h2>
+        <p class="lede">{p.video.text}</p>
+      </div>
+      <div class="reveal"><VideoBlock block={p.video.video} /></div>
     </div>
   </section>
   <section class="band">

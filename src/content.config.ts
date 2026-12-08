@@ -133,6 +133,7 @@ const coaching = page('coaching', z.object({
 const book = page('book', z.object({
   seo,
   hero: z.object({ eyebrow: text(40), heading: rich(100), lede: rich(300), text: rich(600), ctas: z.array(cta).max(3), image }).strict(),
+  video: z.object({ heading: text(100), text: text(300), video: videoRef }).strict(),
   inside: z.object({ eyebrow: text(60), heading: text(100), items: z.array(z.object({ meta: text(40), heading: text(40), text: text(200) }).strict()).max(6) }).strict(),
   chapters: z.object({ eyebrow: text(60), heading: text(80), items: z.array(rich(80)).length(23), note: text(100) }).strict(),
   // pull quotes must be verbatim and carry their source (not displayed)
