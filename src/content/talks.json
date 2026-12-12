@@ -8,8 +8,16 @@
     "text": "In this fun, interactive workshop, Derek McNulty shares practical techniques for mastering impromptu speaking, building confidence and turning unexpected questions into clear, compelling responses."
   },
   {
-    "id": "master-stage-presence",
+    "id": "power-of-being-yourself",
     "order": 2,
+    "video": "FkAVbVDL89M",
+    "title": "The Power of Being Yourself | Breaking the Spell",
+    "minutes": 7,
+    "text": "In this powerful, humorous and deeply moving speech, Derek explores how an unexpected moment of human connection can break the spell of limiting beliefs and remind us that we don't need to become someone new—we simply need to remember who we are."
+  },
+  {
+    "id": "master-stage-presence",
+    "order": 3,
     "video": "XI76Hsmgzg4",
     "title": "Master Stage Presence",
     "minutes": 35,
@@ -17,7 +25,7 @@
   },
   {
     "id": "power-of-communication",
-    "order": 3,
+    "order": 4,
     "video": "DLlEg8yDtTs",
     "title": "The Power of Communication",
     "minutes": 22,
@@ -25,7 +33,7 @@
   },
   {
     "id": "lost-in-the-right-direction",
-    "order": 4,
+    "order": 5,
     "video": "QS-L_wR67l0",
     "title": "Lost in the Right Direction",
     "minutes": 19,
@@ -33,7 +41,7 @@
   },
   {
     "id": "mind-body-spirit-panel",
-    "order": 5,
+    "order": 6,
     "video": "5Y-vVaEnoj8",
     "title": "Mind, Body & Spirit",
     "minutes": 38,

@@ -230,7 +230,7 @@ const videos = defineCollection({
 
 const talks = defineCollection({
   loader: file('src/content/talks.json'),
-  schema: z.object({ id: z.string().regex(/^[a-z0-9-]+$/), order: z.number().int().min(1).max(99), video: reference('videos'), title: text(80), minutes: z.number().int().min(1).max(300), text: text(240) }).strict(),
+  schema: z.object({ id: z.string().regex(/^[a-z0-9-]+$/), order: z.number().int().min(1).max(99), video: reference('videos'), title: text(80), minutes: z.number().int().min(1).max(300), text: text(300) }).strict(),
 });
 
 const shorts = defineCollection({
