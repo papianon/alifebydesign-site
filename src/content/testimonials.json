@@ -60,5 +60,13 @@
     "role": "Residential Realtor & Environmental Activist",
     "quote": "Derek is an inspiring and captivating speaker. Every time he steps on stage, he commands the room and draws you in. You genuinely want to hear what he has to say because his delivery is always engaging, thought-provoking, and packed with valuable insights.\n\nHis talks leave you with so much to reflect on, often thinking about his message for days afterward. And when he walks off that stage, you can't help but feel inspired and motivated.\n\nA true world-class speaker who doesn't just deliver a presentation but leaves a lasting impression on his audience!",
     "speaking": true
+  },
+  {
+    "id": "tara-schaeler-book",
+    "order": 8,
+    "name": "Tara Schaeler",
+    "role": "Operating Room Registered Nurse and Visionary",
+    "quote": "Derek McNulty’s book, A Life by Design, is such an interesting and fun read. Derek has many great stories about his life and the way he learned how to become the amazing person he has become today. Life is a journey and Derek’s book offers teaching on how to become the best person that your heart, body and soul yearns. I listened to his audiobook on Audible and Derek is an excellent narrator and has such a calm and intriguing voice. I would listen to it in my car on my way to work and it was always such a great way to start my mornings with his teachings. I would share what I learned with my coworkers and it always brought such great energy and positivity to the day. I highly recommend reading or listening to his book and then you will say, “It’s time to celebrate!”",
+    "book": true
   }
 ]
