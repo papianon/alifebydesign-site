@@ -34,9 +34,10 @@
     "order": 4,
     "name": "Johnny Kimber",
     "role": "Founder, Kimber Real Estate Group | Certified Bikram Yoga Teacher",
+    "quote": "Why not learn from the best?",
     "fbVideo": {
       "fb": "https://www.facebook.com/reel/1495518711952086/",
-      "thumb": "/img/testimonials/johnny-kimber.jpg",
+      "thumb": "/img/testimonials/johnny-kimber-coaching.png",
       "label": "Johnny Kimber on working with Derek"
     },
     "coaching": true
