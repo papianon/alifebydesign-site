@@ -30,8 +30,20 @@
     "coaching": true
   },
   {
-    "id": "hannah-petro",
+    "id": "johnny-kimber-coaching",
     "order": 4,
+    "name": "Johnny Kimber",
+    "role": "Founder, Kimber Real Estate Group | Certified Bikram Yoga Teacher",
+    "fbVideo": {
+      "fb": "https://www.facebook.com/reel/1495518711952086/",
+      "thumb": "/img/testimonials/johnny-kimber.jpg",
+      "label": "Johnny Kimber on working with Derek"
+    },
+    "coaching": true
+  },
+  {
+    "id": "hannah-petro",
+    "order": 5,
     "name": "Hannah Petro",
     "role": "Director of Operations and Leadership & Talent Development, Summit Ridge Leadership",
     "quote": "Derek and I know each other from Toastmasters. I don’t say this lightly: he’s one of the best presenters I’ve seen. He’s polished and engaging, and he has a real zest for life that gets a room going. Fun fact: he holds the most ribbons/awards won in our club! He also has hands-on experience in general contracting and as a building inspector, among countless other life experiences that contribute to his credibility and overall perspective on life.",
@@ -39,7 +51,7 @@
   },
   {
     "id": "heather-hines-book",
-    "order": 5,
+    "order": 6,
     "name": "Heather Hines",
     "role": "Reader, A Life by Design",
     "quote": "Derek’s book is brilliantly laid out. The first section helps you recognize the tools you already have but may be unaware of or using in ways that work against you. The second section shows you how to take that understanding and actually use it to design the life you want. It goes beyond simply changing your habits. It changes the way you see life and what you realize is possible.",
@@ -47,7 +59,7 @@
   },
   {
     "id": "julia-poliadis-book",
-    "order": 6,
+    "order": 7,
     "name": "Julia Poliadis",
     "role": "Residential Realtor & Environmental Activist",
     "quote": "Derek is an incredible writer, and A Life by Design is a fantastic resource for anyone interested in personal growth and self-development. It brings together the essential tools, principles, and strategies of personal development into one easy-to-understand, approachable read.\n\nIf you're just beginning your personal development journey and aren't sure where to start, this is the book I'd recommend. It's the perfect blueprint to help you take ownership of your growth and start designing the life you truly want!",
@@ -55,7 +67,7 @@
   },
   {
     "id": "julia-poliadis-speaking",
-    "order": 7,
+    "order": 8,
     "name": "Julia Poliadis",
     "role": "Residential Realtor & Environmental Activist",
     "quote": "Derek is an inspiring and captivating speaker. Every time he steps on stage, he commands the room and draws you in. You genuinely want to hear what he has to say because his delivery is always engaging, thought-provoking, and packed with valuable insights.\n\nHis talks leave you with so much to reflect on, often thinking about his message for days afterward. And when he walks off that stage, you can't help but feel inspired and motivated.\n\nA true world-class speaker who doesn't just deliver a presentation but leaves a lasting impression on his audience!",
@@ -63,7 +75,7 @@
   },
   {
     "id": "tara-schaeler-book",
-    "order": 8,
+    "order": 9,
     "name": "Tara Schaeler",
     "role": "Operating Room Registered Nurse and Visionary",
     "quote": "Derek McNulty’s book, A Life by Design, is such an interesting and fun read. Derek has many great stories about his life and the way he learned how to become the amazing person he has become today. Life is a journey and Derek’s book offers teaching on how to become the best person that your heart, body and soul yearns. I listened to his audiobook on Audible and Derek is an excellent narrator and has such a calm and intriguing voice. I would listen to it in my car on my way to work and it was always such a great way to start my mornings with his teachings. I would share what I learned with my coworkers and it always brought such great energy and positivity to the day. I highly recommend reading or listening to his book and then you will say, “It’s time to celebrate!”",
